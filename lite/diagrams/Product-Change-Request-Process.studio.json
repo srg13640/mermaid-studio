@@ -1,0 +1,3237 @@
+{
+  "schemaVersion": 1,
+  "id": "product-change-request-process-v1",
+  "title": "Product Change Request Process — End-to-End Change Lifecycle",
+  "fontFamily": "Inter",
+  "fontSize": 16,
+  "direction": "LR",
+  "layoutMode": "smart-snake",
+  "density": "comfortable",
+  "layout": {
+    "algorithm": "smart-snake",
+    "autoRepair": true,
+    "maxRowWidth": 4200,
+    "clearance": {
+      "horizontal": 56,
+      "vertical": 76
+    },
+    "routing": {
+      "forward": "reserved-corridors",
+      "backward": "outer-side-margins"
+    }
+  },
+  "exportSettings": {
+    "rasterDpi": 300,
+    "minRasterBounds": 3600,
+    "maxRasterSide": 30000,
+    "maxRasterPixels": 64000000
+  },
+  "phases": [
+    {
+      "id": "ph_1",
+      "title": "1. Strategic Direction & Continuous Analysis",
+      "sequence": 1
+    },
+    {
+      "id": "ph_2",
+      "title": "2. Solution Identification, Experimentation & Trade Space",
+      "sequence": 2
+    },
+    {
+      "id": "ph_3",
+      "title": "3. Document Framework, Architecture & Development",
+      "sequence": 3
+    },
+    {
+      "id": "ph_4",
+      "title": "4. Standards Office Review & Technical Review Board",
+      "sequence": 4
+    },
+    {
+      "id": "ph_5",
+      "title": "5. Register Circulation & Governance Synchronization",
+      "sequence": 5
+    },
+    {
+      "id": "ph_6",
+      "title": "6. Executive Decision Forums & Approval Routing",
+      "sequence": 6
+    },
+    {
+      "id": "ph_7",
+      "title": "7. Post-Approval Publication & Partner Review",
+      "sequence": 7
+    },
+    {
+      "id": "ph_8",
+      "title": "8. Transition, Innovation & Continuous Feedback",
+      "sequence": 8
+    }
+  ],
+  "steps": [
+    {
+      "id": "nd_1",
+      "label": "Executive Modernization Directive",
+      "shape": "callout",
+      "sequence": 1,
+      "phaseId": "ph_1",
+      "details": [
+        "Reexamine and retire unnecessary requirements",
+        "Prioritize customer impact and core products",
+        "Unify intake, design and delivery"
+      ]
+    },
+    {
+      "id": "nd_2",
+      "label": "Strategy & Portfolio Guidance Bundle",
+      "shape": "multidocument",
+      "sequence": 2,
+      "phaseId": "ph_1",
+      "details": [
+        "Corporate strategy, annual plan and objectives",
+        "Portfolio roadmap and prioritized business problems",
+        "Product strategy and required outcomes"
+      ]
+    },
+    {
+      "id": "nd_3",
+      "label": "Market & Competitive Environment",
+      "shape": "cloud",
+      "sequence": 3,
+      "phaseId": "ph_1"
+    },
+    {
+      "id": "nd_4",
+      "label": "Business Unit Prioritized Need Inputs",
+      "shape": "parallelogram",
+      "sequence": 4,
+      "phaseId": "ph_1",
+      "details": [
+        "Business unit prioritized need lists",
+        "Annual needs assessment",
+        "Portfolio traceability into the running estimate"
+      ]
+    },
+    {
+      "id": "nd_5",
+      "label": "Research, Modeling, Pilots & Lessons Learned",
+      "shape": "multidocument",
+      "sequence": 5,
+      "phaseId": "ph_1",
+      "details": [
+        "Research and analytic studies",
+        "Modeling and simulations",
+        "Observations, insights, findings and implications"
+      ]
+    },
+    {
+      "id": "nd_6",
+      "label": "Continuous Needs Analysis Running Estimate",
+      "shape": "subroutine",
+      "sequence": 6,
+      "phaseId": "ph_1",
+      "details": [
+        "Integrate business-critical tasks and scenarios",
+        "Assess business risk against market conditions",
+        "Maintain needs and recommended impact approaches"
+      ]
+    },
+    {
+      "id": "nd_7",
+      "label": "Needs Backlog — System of Record",
+      "shape": "cylinder",
+      "sequence": 7,
+      "phaseId": "ph_1",
+      "details": [
+        "Vetted business-need record",
+        "Recommended solution-approach record",
+        "Enterprise system-of-record traceability"
+      ]
+    },
+    {
+      "id": "nd_8",
+      "label": "Concept Framing & Functional Area Analysis",
+      "shape": "rectangle",
+      "sequence": 8,
+      "phaseId": "ph_1",
+      "details": [
+        "Define what the organization must be able to do",
+        "Derive tasks, conditions and standards",
+        "Prioritize concept-required outcomes"
+      ]
+    },
+    {
+      "id": "nd_9",
+      "label": "Gap Identification & Functional Needs Analysis",
+      "shape": "rectangle",
+      "sequence": 9,
+      "phaseId": "ph_1",
+      "details": [
+        "Compare required outcomes to current and planned systems",
+        "Identify achievable tasks to sustain in the plan",
+        "Characterize tasks not achieved as gaps"
+      ]
+    },
+    {
+      "id": "nd_10",
+      "label": "Characterize Business Risk & Prioritize Needs",
+      "shape": "rectangle",
+      "sequence": 10,
+      "phaseId": "ph_1"
+    },
+    {
+      "id": "nd_11",
+      "label": "Business Need Validated for Further Development?",
+      "shape": "diamond",
+      "sequence": 11,
+      "phaseId": "ph_1"
+    },
+    {
+      "id": "nd_12",
+      "label": "Sustain Current / Planned Systems",
+      "shape": "stadium",
+      "sequence": 12,
+      "phaseId": "ph_1"
+    },
+    {
+      "id": "nd_13",
+      "label": "Initial Cross-Functional Impact Assessment",
+      "shape": "hexagon",
+      "sequence": 13,
+      "phaseId": "ph_2",
+      "details": [
+        "Process, structure, training and tooling",
+        "Ownership, staffing and infrastructure",
+        "Policy and implementation resources"
+      ]
+    },
+    {
+      "id": "nd_14",
+      "label": "Acceptable Process-Only Fix Exists?",
+      "shape": "diamond",
+      "sequence": 14,
+      "phaseId": "ph_2"
+    },
+    {
+      "id": "nd_15",
+      "label": "Implement & Monitor Process-Only Mitigation",
+      "shape": "rounded",
+      "sequence": 15,
+      "phaseId": "ph_2"
+    },
+    {
+      "id": "nd_16",
+      "label": "Record Rejected Options; Identify Build Concepts",
+      "shape": "document",
+      "sequence": 16,
+      "phaseId": "ph_2"
+    },
+    {
+      "id": "nd_17",
+      "label": "Solution Identification & Options Analysis",
+      "shape": "subroutine",
+      "sequence": 17,
+      "phaseId": "ph_2",
+      "details": [
+        "Identify suitable, feasible and acceptable approaches",
+        "Integrate build and process-only options",
+        "Preserve platform and partner interoperability"
+      ]
+    },
+    {
+      "id": "nd_18",
+      "label": "Compare Approaches Across Time Horizons",
+      "shape": "subroutine",
+      "sequence": 18,
+      "phaseId": "ph_2",
+      "details": [
+        "Near term: 0–1 years",
+        "Mid term: 1–3 years",
+        "Long term: 3–5 years"
+      ]
+    },
+    {
+      "id": "nd_19",
+      "label": "Solution Assessment Against Demanding Scenarios",
+      "shape": "subroutine",
+      "sequence": 19,
+      "phaseId": "ph_2",
+      "details": [
+        "Compare option packages and configurations",
+        "Link alternatives to business problems and required outcomes",
+        "Test optionality, flexibility and agility"
+      ]
+    },
+    {
+      "id": "nd_20",
+      "label": "Pilot, Model & Collect Decision Evidence",
+      "shape": "subroutine",
+      "sequence": 20,
+      "phaseId": "ph_2",
+      "details": [
+        "Persistent piloting and learning events",
+        "Modeling, simulation and scenario analysis",
+        "Capture measures, observations and findings"
+      ]
+    },
+    {
+      "id": "nd_21",
+      "label": "Evidence Supports the Approach?",
+      "shape": "diamond",
+      "sequence": 21,
+      "phaseId": "ph_2"
+    },
+    {
+      "id": "nd_22",
+      "label": "Refine / Retest Solution Approach",
+      "shape": "rectangle",
+      "sequence": 22,
+      "phaseId": "ph_2"
+    },
+    {
+      "id": "nd_23",
+      "label": "Trade-Off Analysis",
+      "shape": "subroutine",
+      "sequence": 23,
+      "phaseId": "ph_2",
+      "details": [
+        "Business and delivery risk",
+        "Procurement, affordability and budget risk",
+        "Cost, schedule and technical constraints"
+      ]
+    },
+    {
+      "id": "nd_24",
+      "label": "Refine Rollout Concept & Target Outcomes",
+      "shape": "document",
+      "sequence": 24,
+      "phaseId": "ph_2",
+      "details": [
+        "Team concept of use: time-phased adoption",
+        "System concept of use: testable acceptance criteria and reliability context",
+        "Attributes, priorities, measures and decision trade space"
+      ]
+    },
+    {
+      "id": "nd_25",
+      "label": "Recommendations to Sponsor, Portfolio Lead & Review Board",
+      "shape": "multidocument",
+      "sequence": 25,
+      "phaseId": "ph_2",
+      "details": [
+        "Updated solution design and refined required outcomes",
+        "Clear functional requirements",
+        "Invest, maintain or retire recommendations"
+      ]
+    },
+    {
+      "id": "nd_26",
+      "label": "Formal Change Document Needed?",
+      "shape": "diamond",
+      "sequence": 26,
+      "phaseId": "ph_2"
+    },
+    {
+      "id": "nd_27",
+      "label": "Portfolio Lead Directs Change Document Initiation",
+      "shape": "stadium",
+      "sequence": 27,
+      "phaseId": "ph_3",
+      "details": [
+        "Prioritize initiation within the portfolio",
+        "Coordinate with the Change Owner and Procurement",
+        "Bottom-up team or top-down leadership start"
+      ]
+    },
+    {
+      "id": "nd_28",
+      "label": "Select Change Document Path",
+      "shape": "diamond",
+      "sequence": 28,
+      "phaseId": "ph_3"
+    },
+    {
+      "id": "nd_29",
+      "label": "Change Brief Framework",
+      "shape": "multidocument",
+      "sequence": 29,
+      "phaseId": "ph_3",
+      "details": [
+        "Brief: solution-agnostic overarching need",
+        "Detail: nested component need and pilot trace",
+        "Appendix: specific desired solution characteristics",
+        "Table: measurable minimum and target requirements"
+      ]
+    },
+    {
+      "id": "nd_30",
+      "label": "Program Change Specification",
+      "shape": "document",
+      "sequence": 30,
+      "phaseId": "ph_3",
+      "details": [
+        "Used outside an established brief framework",
+        "Supports transition across formal delivery pathways",
+        "Includes portfolio and legally required performance content"
+      ]
+    },
+    {
+      "id": "nd_31",
+      "label": "Legacy Specification Change / Update",
+      "shape": "document",
+      "sequence": 31,
+      "phaseId": "ph_3",
+      "details": [
+        "Prior-format specifications and other valid legacy formats",
+        "Change, update, revision, withdrawal or retirement"
+      ]
+    },
+    {
+      "id": "nd_32",
+      "label": "Form Integrated Drafting Team",
+      "shape": "subroutine",
+      "sequence": 32,
+      "phaseId": "ph_3",
+      "details": [
+        "Change Owner owns document writing and requirements",
+        "Standards Office supports analysis and standards",
+        "Enablement team integrates impact requirements and solutions",
+        "Portfolio Lead and Procurement collaborate on portfolio direction"
+      ]
+    },
+    {
+      "id": "nd_33",
+      "label": "Change Owner Drafts Request Package",
+      "shape": "document",
+      "sequence": 33,
+      "phaseId": "ph_3"
+    },
+    {
+      "id": "nd_34",
+      "label": "Develop Solution Architecture Model",
+      "shape": "subroutine",
+      "sequence": 34,
+      "phaseId": "ph_3",
+      "details": [
+        "Represent requirements in the solution architecture",
+        "Include in the integrated digital architecture model"
+      ]
+    },
+    {
+      "id": "nd_35",
+      "label": "Align Portfolio System-Level Architectures",
+      "shape": "subroutine",
+      "sequence": 35,
+      "phaseId": "ph_3",
+      "details": [
+        "Architecture, portfolio and product-team stewardship",
+        "Maintain alignment with the integrated digital model"
+      ]
+    },
+    {
+      "id": "nd_36",
+      "label": "Consolidate Analysis & Supporting Documentation",
+      "shape": "multidocument",
+      "sequence": 36,
+      "phaseId": "ph_3",
+      "details": [
+        "Impact assessment and rollout concept",
+        "Training and enablement plans as applicable",
+        "Lifecycle cost estimate and required analyses"
+      ]
+    },
+    {
+      "id": "nd_37",
+      "label": "Draft Complete, Traceable & Decision-Ready?",
+      "shape": "diamond",
+      "sequence": 37,
+      "phaseId": "ph_3"
+    },
+    {
+      "id": "nd_38",
+      "label": "Revise / Complete Draft Package",
+      "shape": "trapezoid",
+      "sequence": 38,
+      "phaseId": "ph_3"
+    },
+    {
+      "id": "nd_39",
+      "label": "Change Owner Submits Package to Standards Office",
+      "shape": "parallelogram",
+      "sequence": 39,
+      "phaseId": "ph_4"
+    },
+    {
+      "id": "nd_40",
+      "label": "Standards Office Rubric & Standards Review",
+      "shape": "subroutine",
+      "sequence": 40,
+      "phaseId": "ph_4",
+      "details": [
+        "Concept continuity; policy and regulatory coverage",
+        "Administrative correctness and completeness",
+        "Performance attributes and functional requirements",
+        "Cross-functional interests and unresolved concerns"
+      ]
+    },
+    {
+      "id": "nd_41",
+      "label": "Package Ready for the Review Board?",
+      "shape": "diamond",
+      "sequence": 41,
+      "phaseId": "ph_4"
+    },
+    {
+      "id": "nd_42",
+      "label": "Correct Deficiencies / Cross-Functional Issues",
+      "shape": "trapezoid",
+      "sequence": 42,
+      "phaseId": "ph_4"
+    },
+    {
+      "id": "nd_43",
+      "label": "Schedule & Assemble the 7-Minute Drill",
+      "shape": "multidocument",
+      "sequence": 43,
+      "phaseId": "ph_4",
+      "details": [
+        "Change request document",
+        "Summary overview and one-page summary",
+        "Impact assessment and document rubric"
+      ]
+    },
+    {
+      "id": "nd_44",
+      "label": "Tier 1 Technical Review Board",
+      "shape": "subroutine",
+      "sequence": 44,
+      "phaseId": "ph_4",
+      "details": [
+        "Weekly forum chaired by the Standards Office Director",
+        "Change Owner presents new or updated package",
+        "Standards teams surface portfolio actions and issues"
+      ]
+    },
+    {
+      "id": "nd_45",
+      "label": "Director Approves Forward to Enterprise Review?",
+      "shape": "diamond",
+      "sequence": 45,
+      "phaseId": "ph_4"
+    },
+    {
+      "id": "nd_46",
+      "label": "Incorporate Review Board Guidance",
+      "shape": "trapezoid",
+      "sequence": 46,
+      "phaseId": "ph_4"
+    },
+    {
+      "id": "nd_47",
+      "label": "Portfolio Lead Submission & Coordinator Handoff",
+      "shape": "multidocument",
+      "sequence": 47,
+      "phaseId": "ph_4",
+      "details": [
+        "Sponsor coordinates the submission memo",
+        "Portfolio Lead reviews and approves the memo",
+        "Standards analyst performs final review",
+        "Analyst forwards the package to the Records Coordinator"
+      ]
+    },
+    {
+      "id": "nd_48",
+      "label": "Coordinator Enters Package in the Change Register",
+      "shape": "cylinder",
+      "sequence": 48,
+      "phaseId": "ph_5"
+    },
+    {
+      "id": "nd_49",
+      "label": "Release Review & Start Governance Scheduling",
+      "shape": "circle",
+      "sequence": 49,
+      "phaseId": "ph_5"
+    },
+    {
+      "id": "nd_50",
+      "label": "Enterprise Stakeholder Review — About 14 Business Days",
+      "shape": "subroutine",
+      "sequence": 50,
+      "phaseId": "ph_5",
+      "details": [
+        "Critical or blocking comments require executive endorsement",
+        "Other comments may be endorsed by a senior manager",
+        "Expedited requests may use a shorter review"
+      ]
+    },
+    {
+      "id": "nd_51",
+      "label": "Governance Office Sync & Forum Scheduling",
+      "shape": "subroutine",
+      "sequence": 51,
+      "phaseId": "ph_5",
+      "details": [
+        "Weekly integration and synchronization",
+        "Align requirements, procurement and funding",
+        "Schedule forums under delegated-authority guidance"
+      ]
+    },
+    {
+      "id": "nd_52",
+      "label": "Review Closes; Coordinator Downloads Comments",
+      "shape": "document",
+      "sequence": 52,
+      "phaseId": "ph_5"
+    },
+    {
+      "id": "nd_53",
+      "label": "Critical or Blocking Comments?",
+      "shape": "diamond",
+      "sequence": 53,
+      "phaseId": "ph_5"
+    },
+    {
+      "id": "nd_54",
+      "label": "Portfolio Lead & Change Owner Adjudicate and Certify Comments",
+      "shape": "trapezoid",
+      "sequence": 54,
+      "phaseId": "ph_5",
+      "details": [
+        "Coordinate adjudication — up to 14 business days",
+        "Certify by the Portfolio Lead or a delegate",
+        "Preserve version control in the Change Register"
+      ]
+    },
+    {
+      "id": "nd_55",
+      "label": "Review Exit Criteria Met?",
+      "shape": "diamond",
+      "sequence": 55,
+      "phaseId": "ph_5"
+    },
+    {
+      "id": "nd_56",
+      "label": "Prepare Decision Forum Pre-Read",
+      "shape": "multidocument",
+      "sequence": 56,
+      "phaseId": "ph_5",
+      "details": [
+        "Updated request package",
+        "Comment adjudication record",
+        "Decision and resource implications"
+      ]
+    },
+    {
+      "id": "nd_57",
+      "label": "Tier 2 Steering Committee Validation",
+      "shape": "subroutine",
+      "sequence": 57,
+      "phaseId": "ph_6",
+      "details": [
+        "Co-chaired by the Product, Governance and Operations leads",
+        "Validate the request and identify resource implications",
+        "Weekly rotation through portfolios"
+      ]
+    },
+    {
+      "id": "nd_58",
+      "label": "Record Request & Resource Implications",
+      "shape": "document",
+      "sequence": 58,
+      "phaseId": "ph_6"
+    },
+    {
+      "id": "nd_59",
+      "label": "Steering Co-Chairs Approval Routing Decision",
+      "shape": "diamond",
+      "sequence": 59,
+      "phaseId": "ph_6"
+    },
+    {
+      "id": "nd_60",
+      "label": "Delegated Approval Path",
+      "shape": "document",
+      "sequence": 60,
+      "phaseId": "ph_6"
+    },
+    {
+      "id": "nd_61",
+      "label": "Tier 3 Executive Portfolio Review",
+      "shape": "subroutine",
+      "sequence": 61,
+      "phaseId": "ph_6",
+      "details": [
+        "Holistic, funding-informed portfolio review",
+        "Market priorities, trade space and retirement",
+        "Brief framework and delegated-authority decisions"
+      ]
+    },
+    {
+      "id": "nd_62",
+      "label": "Tier 3 Executive Approval Council",
+      "shape": "subroutine",
+      "sequence": 62,
+      "phaseId": "ph_6",
+      "details": [
+        "Complex, cross-portfolio or high-cost request",
+        "Greater scrutiny than the portfolio review",
+        "Chaired by the executive sponsor; delegation may apply"
+      ]
+    },
+    {
+      "id": "nd_63",
+      "label": "Forum Decision / Governance Approval Summary",
+      "shape": "document",
+      "sequence": 63,
+      "phaseId": "ph_6"
+    },
+    {
+      "id": "nd_64",
+      "label": "Final Approval Granted?",
+      "shape": "diamond",
+      "sequence": 64,
+      "phaseId": "ph_6"
+    },
+    {
+      "id": "nd_65",
+      "label": "Portfolio Lead & Change Owner Execute Directed Changes",
+      "shape": "trapezoid",
+      "sequence": 65,
+      "phaseId": "ph_6"
+    },
+    {
+      "id": "nd_66",
+      "label": "Approved Request & Summary to Coordinator",
+      "shape": "stadium",
+      "sequence": 66,
+      "phaseId": "ph_7"
+    },
+    {
+      "id": "nd_67",
+      "label": "Generate Registry ID & Final Register Record",
+      "shape": "cylinder",
+      "sequence": 67,
+      "phaseId": "ph_7",
+      "details": [
+        "Managed by the Governance Office",
+        "Persistent request reference number",
+        "Registry status does not authorize spending"
+      ]
+    },
+    {
+      "id": "nd_68",
+      "label": "Complete Validation Page & Cover",
+      "shape": "document",
+      "sequence": 68,
+      "phaseId": "ph_7",
+      "details": [
+        "Insert the approval summary",
+        "Add the registry ID and approval date",
+        "Add the partner review designator when assigned"
+      ]
+    },
+    {
+      "id": "nd_69",
+      "label": "Publish, Transmit & Archive Approved Package",
+      "shape": "multidocument",
+      "sequence": 69,
+      "phaseId": "ph_7",
+      "details": [
+        "Transmit the registry ID to the enterprise catalog",
+        "Move the package to the approved-documents archive",
+        "Register the approved document in the data catalog"
+      ]
+    },
+    {
+      "id": "nd_70",
+      "label": "Coordinator Enters Document in the Partner Portal",
+      "shape": "cloud",
+      "sequence": 70,
+      "phaseId": "ph_7"
+    },
+    {
+      "id": "nd_71",
+      "label": "Partner Organization Review",
+      "shape": "subroutine",
+      "sequence": 71,
+      "phaseId": "ph_7"
+    },
+    {
+      "id": "nd_72",
+      "label": "Partner Review Changes Required?",
+      "shape": "diamond",
+      "sequence": 72,
+      "phaseId": "ph_7"
+    },
+    {
+      "id": "nd_73",
+      "label": "Owner Adjusts; Coordinator Resubmits to the Register",
+      "shape": "trapezoid",
+      "sequence": 73,
+      "phaseId": "ph_7"
+    },
+    {
+      "id": "nd_74",
+      "label": "Register Authoritative Approved Request Record",
+      "shape": "stadium",
+      "sequence": 74,
+      "phaseId": "ph_7"
+    },
+    {
+      "id": "nd_75",
+      "label": "Approved Request Enters Delivery Interfaces",
+      "shape": "rounded",
+      "sequence": 75,
+      "phaseId": "ph_8",
+      "details": [
+        "Delivery pathway and product-team execution",
+        "Budget competition and resource alignment",
+        "Prototyping, piloting and technology maturation"
+      ]
+    },
+    {
+      "id": "nd_76",
+      "label": "Optional Pilot / Innovation On-Ramp",
+      "shape": "hexagon",
+      "sequence": 76,
+      "phaseId": "ph_8",
+      "details": [
+        "Structured innovation pathway",
+        "Prototype with operational users",
+        "Transition promising technology toward scale"
+      ]
+    },
+    {
+      "id": "nd_77",
+      "label": "Downstream Delivery & Rollout Interface",
+      "shape": "cloud",
+      "sequence": 77,
+      "phaseId": "ph_8",
+      "details": [
+        "Delivery-team design and impact integration",
+        "Portfolio review, budget and rollout interfaces",
+        "Rollout, early adoption and full adoption — outside this example's detail"
+      ]
+    },
+    {
+      "id": "nd_78",
+      "label": "Capture Pilot, Test & User Evidence",
+      "shape": "multidocument",
+      "sequence": 78,
+      "phaseId": "ph_8"
+    },
+    {
+      "id": "nd_79",
+      "label": "Update Backlog / Digital Thread Evidence Links",
+      "shape": "cylinder",
+      "sequence": 79,
+      "phaseId": "ph_8",
+      "details": [
+        "Connect concept, need, solution and requirement",
+        "Link evidence, decisions and authoritative artifacts",
+        "Preserve ownership, version and source lineage"
+      ]
+    },
+    {
+      "id": "nd_80",
+      "label": "Request or Business Need Changed?",
+      "shape": "diamond",
+      "sequence": 80,
+      "phaseId": "ph_8"
+    },
+    {
+      "id": "nd_81",
+      "label": "Submit Change Request or New Need",
+      "shape": "parallelogram",
+      "sequence": 81,
+      "phaseId": "ph_8"
+    },
+    {
+      "id": "nd_82",
+      "label": "Continue Lifecycle Monitoring",
+      "shape": "stadium",
+      "sequence": 82,
+      "phaseId": "ph_8"
+    }
+  ],
+  "substeps": [
+    {
+      "id": "nd_83",
+      "parentId": "nd_4",
+      "label": "Business unit prioritized need lists",
+      "shape": "rectangle",
+      "order": 1
+    },
+    {
+      "id": "nd_84",
+      "parentId": "nd_4",
+      "label": "Annual needs assessment",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_85",
+      "parentId": "nd_4",
+      "label": "Portfolio traceability into the running estimate",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_86",
+      "parentId": "nd_6",
+      "label": "Integrate business-critical tasks and scenarios",
+      "shape": "rectangle",
+      "order": 1
+    },
+    {
+      "id": "nd_87",
+      "parentId": "nd_6",
+      "label": "Assess business risk against market conditions",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_88",
+      "parentId": "nd_6",
+      "label": "Maintain needs and recommended impact approaches",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_89",
+      "parentId": "nd_13",
+      "label": "Process, structure, training and tooling",
+      "shape": "rectangle",
+      "order": 1
+    },
+    {
+      "id": "nd_90",
+      "parentId": "nd_13",
+      "label": "Ownership, staffing and infrastructure",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_91",
+      "parentId": "nd_13",
+      "label": "Policy and implementation resources",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_92",
+      "parentId": "nd_18",
+      "label": "Near term: 0–1 years",
+      "shape": "rectangle",
+      "order": 1
+    },
+    {
+      "id": "nd_93",
+      "parentId": "nd_18",
+      "label": "Mid term: 1–3 years",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_94",
+      "parentId": "nd_18",
+      "label": "Long term: 3–5 years",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_95",
+      "parentId": "nd_29",
+      "label": "Brief: solution-agnostic overarching need",
+      "shape": "rectangle",
+      "order": 1
+    },
+    {
+      "id": "nd_96",
+      "parentId": "nd_29",
+      "label": "Detail: nested component need and pilot trace",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_97",
+      "parentId": "nd_29",
+      "label": "Appendix: specific desired solution characteristics",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_98",
+      "parentId": "nd_29",
+      "label": "Table: measurable minimum and target requirements",
+      "shape": "rectangle",
+      "order": 4
+    },
+    {
+      "id": "nd_99",
+      "parentId": "nd_32",
+      "label": "Change Owner owns document writing and requirements",
+      "shape": "rectangle",
+      "order": 1
+    },
+    {
+      "id": "nd_100",
+      "parentId": "nd_32",
+      "label": "Standards Office supports analysis and standards",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_101",
+      "parentId": "nd_32",
+      "label": "Enablement team integrates impact requirements and solutions",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_102",
+      "parentId": "nd_32",
+      "label": "Portfolio Lead and Procurement collaborate on portfolio direction",
+      "shape": "rectangle",
+      "order": 4
+    },
+    {
+      "id": "nd_103",
+      "parentId": "nd_40",
+      "label": "Concept continuity; policy and regulatory coverage",
+      "shape": "rectangle",
+      "order": 1
+    },
+    {
+      "id": "nd_104",
+      "parentId": "nd_40",
+      "label": "Administrative correctness and completeness",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_105",
+      "parentId": "nd_40",
+      "label": "Performance attributes and functional requirements",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_106",
+      "parentId": "nd_40",
+      "label": "Cross-functional interests and unresolved concerns",
+      "shape": "rectangle",
+      "order": 4
+    },
+    {
+      "id": "nd_107",
+      "parentId": "nd_43",
+      "label": "Change request document",
+      "shape": "rectangle",
+      "order": 1
+    },
+    {
+      "id": "nd_108",
+      "parentId": "nd_43",
+      "label": "Summary overview and one-page summary",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_109",
+      "parentId": "nd_43",
+      "label": "Impact assessment and document rubric",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_110",
+      "parentId": "nd_50",
+      "label": "Critical or blocking comments require executive endorsement",
+      "shape": "rectangle",
+      "order": 1
+    },
+    {
+      "id": "nd_111",
+      "parentId": "nd_50",
+      "label": "Other comments may be endorsed by a senior manager",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_112",
+      "parentId": "nd_50",
+      "label": "Expedited requests may use a shorter review",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_113",
+      "parentId": "nd_67",
+      "label": "Managed by the Governance Office",
+      "shape": "rectangle",
+      "order": 1
+    },
+    {
+      "id": "nd_114",
+      "parentId": "nd_67",
+      "label": "Persistent request reference number",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_115",
+      "parentId": "nd_67",
+      "label": "Registry status does not authorize spending",
+      "shape": "rectangle",
+      "order": 3
+    }
+  ],
+  "connections": [
+    {
+      "id": "cn_1",
+      "sourceId": "nd_1",
+      "targetId": "nd_6",
+      "label": "mandates continuous analysis",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "support-lane"
+      }
+    },
+    {
+      "id": "cn_2",
+      "sourceId": "nd_2",
+      "targetId": "nd_8",
+      "label": "frames required outcomes",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "support-lane"
+      }
+    },
+    {
+      "id": "cn_3",
+      "sourceId": "nd_3",
+      "targetId": "nd_6",
+      "label": "drives market-based assessment",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "support-lane"
+      }
+    },
+    {
+      "id": "cn_4",
+      "sourceId": "nd_3",
+      "targetId": "nd_8",
+      "label": "informs scenarios",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "support-lane"
+      }
+    },
+    {
+      "id": "cn_5",
+      "sourceId": "nd_4",
+      "targetId": "nd_6",
+      "label": "integrate prioritized need inputs",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "support-lane"
+      }
+    },
+    {
+      "id": "cn_6",
+      "sourceId": "nd_5",
+      "targetId": "nd_6",
+      "label": "observations and findings",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "support-lane"
+      }
+    },
+    {
+      "id": "cn_7",
+      "sourceId": "nd_6",
+      "targetId": "nd_7",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_8",
+      "sourceId": "nd_7",
+      "targetId": "nd_8",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_9",
+      "sourceId": "nd_8",
+      "targetId": "nd_9",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_10",
+      "sourceId": "nd_9",
+      "targetId": "nd_10",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_11",
+      "sourceId": "nd_10",
+      "targetId": "nd_11",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_12",
+      "sourceId": "nd_11",
+      "targetId": "nd_13",
+      "label": "Yes — develop further",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_13",
+      "sourceId": "nd_11",
+      "targetId": "nd_12",
+      "label": "No — current systems suffice",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_14",
+      "sourceId": "nd_12",
+      "targetId": "nd_6",
+      "label": "monitor against changing conditions",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_15",
+      "sourceId": "nd_13",
+      "targetId": "nd_14",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_16",
+      "sourceId": "nd_14",
+      "targetId": "nd_15",
+      "label": "Yes",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_17",
+      "sourceId": "nd_14",
+      "targetId": "nd_16",
+      "label": "No",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_18",
+      "sourceId": "nd_16",
+      "targetId": "nd_17",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_19",
+      "sourceId": "nd_17",
+      "targetId": "nd_18",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_20",
+      "sourceId": "nd_18",
+      "targetId": "nd_19",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_21",
+      "sourceId": "nd_19",
+      "targetId": "nd_20",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_22",
+      "sourceId": "nd_20",
+      "targetId": "nd_21",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_23",
+      "sourceId": "nd_21",
+      "targetId": "nd_23",
+      "label": "Yes",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_24",
+      "sourceId": "nd_21",
+      "targetId": "nd_22",
+      "label": "No — refine / retest",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_25",
+      "sourceId": "nd_22",
+      "targetId": "nd_17",
+      "label": "return to solution analysis",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_26",
+      "sourceId": "nd_23",
+      "targetId": "nd_24",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_27",
+      "sourceId": "nd_24",
+      "targetId": "nd_25",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_28",
+      "sourceId": "nd_25",
+      "targetId": "nd_26",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_29",
+      "sourceId": "nd_26",
+      "targetId": "nd_27",
+      "label": "Yes — initiate document",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_30",
+      "sourceId": "nd_26",
+      "targetId": "nd_15",
+      "label": "No — process-only path",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_31",
+      "sourceId": "nd_15",
+      "targetId": "nd_78",
+      "label": "measure business effect",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "support-lane"
+      }
+    },
+    {
+      "id": "cn_32",
+      "sourceId": "nd_27",
+      "targetId": "nd_28",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_33",
+      "sourceId": "nd_28",
+      "targetId": "nd_29",
+      "label": "brief framework",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_34",
+      "sourceId": "nd_28",
+      "targetId": "nd_30",
+      "label": "program specification",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_35",
+      "sourceId": "nd_28",
+      "targetId": "nd_31",
+      "label": "legacy change",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_36",
+      "sourceId": "nd_29",
+      "targetId": "nd_32",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_37",
+      "sourceId": "nd_30",
+      "targetId": "nd_32",
+      "label": "specification package",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_38",
+      "sourceId": "nd_31",
+      "targetId": "nd_32",
+      "label": "change package",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_39",
+      "sourceId": "nd_32",
+      "targetId": "nd_33",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_40",
+      "sourceId": "nd_33",
+      "targetId": "nd_34",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_41",
+      "sourceId": "nd_34",
+      "targetId": "nd_35",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_42",
+      "sourceId": "nd_35",
+      "targetId": "nd_36",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_43",
+      "sourceId": "nd_36",
+      "targetId": "nd_37",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_44",
+      "sourceId": "nd_37",
+      "targetId": "nd_39",
+      "label": "Yes — submit",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_45",
+      "sourceId": "nd_37",
+      "targetId": "nd_38",
+      "label": "No — complete gaps",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_46",
+      "sourceId": "nd_38",
+      "targetId": "nd_33",
+      "label": "return to drafting",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_47",
+      "sourceId": "nd_39",
+      "targetId": "nd_40",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_48",
+      "sourceId": "nd_40",
+      "targetId": "nd_41",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_49",
+      "sourceId": "nd_41",
+      "targetId": "nd_43",
+      "label": "Ready",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_50",
+      "sourceId": "nd_41",
+      "targetId": "nd_42",
+      "label": "Deficiencies",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_51",
+      "sourceId": "nd_42",
+      "targetId": "nd_39",
+      "label": "resubmit",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_52",
+      "sourceId": "nd_43",
+      "targetId": "nd_44",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_53",
+      "sourceId": "nd_44",
+      "targetId": "nd_45",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_54",
+      "sourceId": "nd_45",
+      "targetId": "nd_47",
+      "label": "Approved",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_55",
+      "sourceId": "nd_45",
+      "targetId": "nd_46",
+      "label": "Rework / re-brief",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_56",
+      "sourceId": "nd_46",
+      "targetId": "nd_39",
+      "label": "updated package",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_57",
+      "sourceId": "nd_47",
+      "targetId": "nd_48",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_58",
+      "sourceId": "nd_48",
+      "targetId": "nd_49",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_59",
+      "sourceId": "nd_49",
+      "targetId": "nd_50",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_60",
+      "sourceId": "nd_49",
+      "targetId": "nd_51",
+      "label": "concurrent scheduling",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_61",
+      "sourceId": "nd_50",
+      "targetId": "nd_52",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_62",
+      "sourceId": "nd_52",
+      "targetId": "nd_53",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_63",
+      "sourceId": "nd_53",
+      "targetId": "nd_54",
+      "label": "Yes",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_64",
+      "sourceId": "nd_53",
+      "targetId": "nd_55",
+      "label": "No / resolved",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_65",
+      "sourceId": "nd_54",
+      "targetId": "nd_55",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_66",
+      "sourceId": "nd_55",
+      "targetId": "nd_56",
+      "label": "Met",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_67",
+      "sourceId": "nd_55",
+      "targetId": "nd_54",
+      "label": "Not met",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_68",
+      "sourceId": "nd_51",
+      "targetId": "nd_56",
+      "label": "scheduled forum",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_69",
+      "sourceId": "nd_56",
+      "targetId": "nd_57",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_70",
+      "sourceId": "nd_57",
+      "targetId": "nd_58",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_71",
+      "sourceId": "nd_58",
+      "targetId": "nd_59",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_72",
+      "sourceId": "nd_59",
+      "targetId": "nd_60",
+      "label": "Delegated approval",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_73",
+      "sourceId": "nd_59",
+      "targetId": "nd_61",
+      "label": "Portfolio review",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_74",
+      "sourceId": "nd_59",
+      "targetId": "nd_62",
+      "label": "Individual / complex review",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_75",
+      "sourceId": "nd_60",
+      "targetId": "nd_63",
+      "label": "decision",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_76",
+      "sourceId": "nd_61",
+      "targetId": "nd_63",
+      "label": "portfolio review decision",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_77",
+      "sourceId": "nd_62",
+      "targetId": "nd_63",
+      "label": "approval council decision",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_78",
+      "sourceId": "nd_63",
+      "targetId": "nd_64",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_79",
+      "sourceId": "nd_64",
+      "targetId": "nd_66",
+      "label": "Approved",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_80",
+      "sourceId": "nd_64",
+      "targetId": "nd_65",
+      "label": "Directed changes",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_81",
+      "sourceId": "nd_64",
+      "targetId": "nd_22",
+      "label": "Deferred / more analysis",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_82",
+      "sourceId": "nd_65",
+      "targetId": "nd_48",
+      "label": "update the register and reschedule",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_83",
+      "sourceId": "nd_66",
+      "targetId": "nd_67",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_84",
+      "sourceId": "nd_67",
+      "targetId": "nd_68",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_85",
+      "sourceId": "nd_68",
+      "targetId": "nd_69",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_86",
+      "sourceId": "nd_69",
+      "targetId": "nd_70",
+      "label": "organization-level approval",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_87",
+      "sourceId": "nd_70",
+      "targetId": "nd_71",
+      "label": "partner review",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_88",
+      "sourceId": "nd_71",
+      "targetId": "nd_72",
+      "label": "review outcome",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_89",
+      "sourceId": "nd_72",
+      "targetId": "nd_74",
+      "label": "No changes",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_90",
+      "sourceId": "nd_72",
+      "targetId": "nd_73",
+      "label": "Changes required",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_91",
+      "sourceId": "nd_73",
+      "targetId": "nd_74",
+      "label": "Coordinator submits adjusted register record",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_92",
+      "sourceId": "nd_69",
+      "targetId": "nd_74",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_93",
+      "sourceId": "nd_74",
+      "targetId": "nd_75",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_94",
+      "sourceId": "nd_75",
+      "targetId": "nd_77",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_95",
+      "sourceId": "nd_75",
+      "targetId": "nd_76",
+      "label": "optional innovation path",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_96",
+      "sourceId": "nd_76",
+      "targetId": "nd_78",
+      "label": "prototype and user feedback",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_97",
+      "sourceId": "nd_77",
+      "targetId": "nd_78",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_98",
+      "sourceId": "nd_78",
+      "targetId": "nd_79",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_99",
+      "sourceId": "nd_79",
+      "targetId": "nd_80",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_100",
+      "sourceId": "nd_80",
+      "targetId": "nd_81",
+      "label": "Yes",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_101",
+      "sourceId": "nd_80",
+      "targetId": "nd_82",
+      "label": "No",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_102",
+      "sourceId": "nd_81",
+      "targetId": "nd_6",
+      "label": "new or changed need",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_103",
+      "sourceId": "nd_81",
+      "targetId": "nd_27",
+      "label": "change existing request",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_104",
+      "sourceId": "nd_82",
+      "targetId": "nd_78",
+      "label": "continuous learning",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    }
+  ],
+  "overrides": {
+    "positions": {},
+    "routes": {}
+  },
+  "nodeStyles": {
+    "nd_1": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C",
+      "accent": "glow"
+    },
+    "nd_2": {
+      "name": "Muted",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_3": {
+      "name": "Muted",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_4": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_5": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_6": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "glow"
+    },
+    "nd_7": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_8": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_9": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_10": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_11": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C",
+      "accent": "glow"
+    },
+    "nd_12": {
+      "name": "Success",
+      "role": "success",
+      "fill": "#ECFDF5",
+      "border": "#10B981",
+      "text": "#064E3B",
+      "accent": "double"
+    },
+    "nd_13": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_14": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_15": {
+      "name": "Success",
+      "role": "success",
+      "fill": "#ECFDF5",
+      "border": "#10B981",
+      "text": "#064E3B",
+      "accent": "double"
+    },
+    "nd_16": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_17": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "glow"
+    },
+    "nd_18": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_19": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_20": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_21": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C",
+      "accent": "glow"
+    },
+    "nd_22": {
+      "name": "Danger",
+      "role": "danger",
+      "fill": "#FEF2F2",
+      "border": "#EF4444",
+      "text": "#7F1D1D",
+      "accent": "double"
+    },
+    "nd_23": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_24": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_25": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_26": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C",
+      "accent": "glow"
+    },
+    "nd_27": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C",
+      "accent": "glow"
+    },
+    "nd_28": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_29": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_30": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_31": {
+      "name": "Muted",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_32": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_33": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_34": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_35": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_36": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_37": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_38": {
+      "name": "Danger",
+      "role": "danger",
+      "fill": "#FEF2F2",
+      "border": "#EF4444",
+      "text": "#7F1D1D",
+      "accent": "elevated"
+    },
+    "nd_39": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_40": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_41": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_42": {
+      "name": "Danger",
+      "role": "danger",
+      "fill": "#FEF2F2",
+      "border": "#EF4444",
+      "text": "#7F1D1D",
+      "accent": "elevated"
+    },
+    "nd_43": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_44": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "glow"
+    },
+    "nd_45": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C",
+      "accent": "glow"
+    },
+    "nd_46": {
+      "name": "Danger",
+      "role": "danger",
+      "fill": "#FEF2F2",
+      "border": "#EF4444",
+      "text": "#7F1D1D",
+      "accent": "double"
+    },
+    "nd_47": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_48": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C",
+      "accent": "glow"
+    },
+    "nd_49": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_50": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_51": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_52": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_53": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_54": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "elevated"
+    },
+    "nd_55": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C",
+      "accent": "glow"
+    },
+    "nd_56": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_57": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "glow"
+    },
+    "nd_58": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_59": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C",
+      "accent": "glow"
+    },
+    "nd_60": {
+      "name": "Success",
+      "role": "success",
+      "fill": "#ECFDF5",
+      "border": "#10B981",
+      "text": "#064E3B"
+    },
+    "nd_61": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "glow"
+    },
+    "nd_62": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "glow"
+    },
+    "nd_63": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_64": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C",
+      "accent": "glow"
+    },
+    "nd_65": {
+      "name": "Danger",
+      "role": "danger",
+      "fill": "#FEF2F2",
+      "border": "#EF4444",
+      "text": "#7F1D1D",
+      "accent": "double"
+    },
+    "nd_66": {
+      "name": "Success",
+      "role": "success",
+      "fill": "#ECFDF5",
+      "border": "#10B981",
+      "text": "#064E3B",
+      "accent": "double"
+    },
+    "nd_67": {
+      "name": "Success",
+      "role": "success",
+      "fill": "#ECFDF5",
+      "border": "#10B981",
+      "text": "#064E3B",
+      "accent": "double"
+    },
+    "nd_68": {
+      "name": "Success",
+      "role": "success",
+      "fill": "#ECFDF5",
+      "border": "#10B981",
+      "text": "#064E3B"
+    },
+    "nd_69": {
+      "name": "Success",
+      "role": "success",
+      "fill": "#ECFDF5",
+      "border": "#10B981",
+      "text": "#064E3B"
+    },
+    "nd_70": {
+      "name": "Muted",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_71": {
+      "name": "Muted",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_72": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_73": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "double"
+    },
+    "nd_74": {
+      "name": "Success",
+      "role": "success",
+      "fill": "#ECFDF5",
+      "border": "#10B981",
+      "text": "#064E3B",
+      "accent": "double"
+    },
+    "nd_75": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_76": {
+      "name": "Muted",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_77": {
+      "name": "Muted",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_78": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_79": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_80": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C",
+      "accent": "glow"
+    },
+    "nd_81": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "double"
+    },
+    "nd_82": {
+      "name": "Success",
+      "role": "success",
+      "fill": "#ECFDF5",
+      "border": "#10B981",
+      "text": "#064E3B"
+    },
+    "nd_83": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_84": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_85": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_86": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_87": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_88": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_89": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_90": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_91": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_92": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_93": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_94": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_95": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_96": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_97": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_98": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_99": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_100": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_101": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_102": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_103": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_104": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_105": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_106": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_107": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_108": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_109": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_110": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_111": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_112": {
+      "name": "Warning",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_113": {
+      "name": "Success",
+      "role": "success",
+      "fill": "#ECFDF5",
+      "border": "#10B981",
+      "text": "#064E3B"
+    },
+    "nd_114": {
+      "name": "Success",
+      "role": "success",
+      "fill": "#ECFDF5",
+      "border": "#10B981",
+      "text": "#064E3B"
+    },
+    "nd_115": {
+      "name": "Success",
+      "role": "success",
+      "fill": "#ECFDF5",
+      "border": "#10B981",
+      "text": "#064E3B"
+    }
+  },
+  "badges": {
+    "nd_1": "critical",
+    "nd_6": "critical",
+    "nd_11": "critical",
+    "nd_12": "approved",
+    "nd_15": "approved",
+    "nd_17": "critical",
+    "nd_21": "critical",
+    "nd_22": "loop",
+    "nd_26": "critical",
+    "nd_27": "critical",
+    "nd_38": "fix-needed",
+    "nd_42": "fix-needed",
+    "nd_44": "critical",
+    "nd_45": "critical",
+    "nd_46": "loop",
+    "nd_48": "critical",
+    "nd_54": "fix-needed",
+    "nd_55": "critical",
+    "nd_57": "critical",
+    "nd_59": "critical",
+    "nd_61": "critical",
+    "nd_62": "critical",
+    "nd_64": "critical",
+    "nd_65": "loop",
+    "nd_66": "approved",
+    "nd_67": "approved",
+    "nd_73": "loop",
+    "nd_74": "approved",
+    "nd_80": "critical",
+    "nd_81": "loop"
+  },
+  "meta": {
+    "nextIds": {
+      "step": 116,
+      "phase": 9,
+      "connection": 105
+    }
+  },
+  "conversionNotice": null,
+  "legacyMode": false,
+  "legacySource": null,
+  "updatedAt": 1784656800000,
+  "provenance": {
+    "authority": {
+      "title": "Example Change Governance Handbook (illustrative)",
+      "date": "2026-07-15"
+    },
+    "rules": [
+      "This diagram is a fictional illustrative example and does not describe any real organization's process.",
+      "The change-brief family is shown as a framework; the diagram does not imply that every approved brief passes through every nested tier.",
+      "Pilot programs, delivery, budgeting and rollout are muted downstream interfaces because this example does not define their internal workflows.",
+      "No costs, schedules, approvals or acceptance criteria shown are real."
+    ]
+  }
+}

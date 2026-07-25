@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>Mermaid Studio — Offline Process Diagrams</title>
+  <style>/* __MERMAID_STUDIO_CSS__ */</style>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="Mermaid Studio">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-copy"><strong>Mermaid Studio</strong><small>Offline diagram workspace</small></span>
+      </div>
+
+      <div class="topbar-center">
+        <!-- Diagram Title Field -->
+        <label class="title-field" title="Click to rename diagram">
+          <span class="sr-only">Diagram title</span>
+          <input id="diagram-title" value="Product Change Request Process — End-to-End Change Lifecycle" maxlength="80" autocomplete="off" spellcheck="false">
+        </label>
+
+        <!-- Saved Diagrams Selector -->
+        <label class="library-tool" title="Switch between saved diagrams in your workspace">
+          <span>My Diagrams:</span>
+          <select id="diagram-library-select" aria-label="Saved diagrams library"></select>
+        </label>
+
+        <!-- New Diagram Button -->
+        <button type="button" class="topbar-action-btn" id="topbar-new-btn" title="Create a new diagram from scratch or template">
+          <span>📄 New</span>
+        </button>
+
+        <!-- Template Selector -->
+        <label class="preset-tool" title="Load a process diagram template">
+          <span>Template:</span>
+          <select id="preset-selector" aria-label="Process diagram template">
+            <option value="" selected>Choose a diagram…</option>
+            <option value="product-change-request-process">⚙️ Product Change Request Process</option>
+            <option value="capital-project-approval-process">🏗️ Capital Project Approval Process</option>
+            <option value="change-request-short">📝 Change Request Process — Short Example</option>
+            <option value="review-board-drill">⚡ Review Board 7-Minute Drill</option>
+            <option value="decision-forums">🏛️ Decision Forums</option>
+            <option value="onboarding">📋 Employee Onboarding</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="topbar-right">
+        <!-- File Management Options -->
+        <button type="button" class="topbar-icon-btn" id="open-file-btn" title="Open diagram file (.mmd or .json) from your local folder">
+          <span>📂 Open</span>
+        </button>
+        <button type="button" class="topbar-icon-btn" id="save-file-btn" title="Save the complete Studio diagram package (.json) — keeps every step, phase, substep, style, and manual adjustment">
+          <span>💾 Save File</span>
+        </button>
+        <button type="button" class="topbar-icon-btn" id="export-mermaid-btn" title="Export as Mermaid text (.mmd) — shows exactly what Mermaid cannot keep before anything is written">
+          <span>📤 Mermaid</span>
+        </button>
+
+        <div class="save-state" id="save-state" role="status" aria-live="polite">
+          <span class="save-dot"></span>
+          <span>Saved locally</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toolbar" aria-label="Diagram tools">
+      <div class="history-tools tool-group" aria-label="History">
+        <button class="icon-button" id="undo-button" type="button" title="Undo (Command or Ctrl + Z)" aria-label="Undo">
+          <span aria-hidden="true">↶</span><em>Undo</em>
+        </button>
+        <button class="icon-button" id="redo-button" type="button" title="Redo (Command or Ctrl + Shift + Z)" aria-label="Redo">
+          <span aria-hidden="true">↷</span><em>Redo</em>
+        </button>
+      </div>
+
+      <div class="tool-divider" aria-hidden="true"></div>
+
+      <button class="tool-button primary-accent" id="quick-add-btn" type="button" title="Add a new step visually without writing code">
+        <span aria-hidden="true">➕</span><span>Add Step</span>
+      </button>
+
+      <!-- Arrangement Menu (Smart Snake / Vertical / Horizontal / Freeform) -->
+      <details class="tool-popover" id="arrange-menu">
+        <summary class="tool-button layout-dir-btn" id="arrange-summary" title="Choose how your steps are arranged on the canvas">
+          <span aria-hidden="true">🧭</span><span>Arrange:</span><span id="arrange-label">Smart Snake</span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </summary>
+        <div class="popover-card arrange-card">
+          <div class="popover-heading">
+            <div>
+              <strong>How your steps are arranged</strong>
+              <small>Pick the result you want. Steps you have dragged stay where you put them until you use Auto layout.</small>
+            </div>
+          </div>
+          <div class="arrange-options" id="arrange-options" role="radiogroup" aria-label="Arrangement style">
+            <button type="button" class="arrange-option" data-arrange="smart-snake" role="radio" aria-checked="false">
+              <span class="arrange-icon" aria-hidden="true">🐍</span>
+              <span class="arrange-copy"><strong>Smart Snake</strong><small>Rows that read left to right, then snake back — a long process fits on one screen.</small></span>
+            </button>
+            <button type="button" class="arrange-option" data-arrange="vertical" role="radio" aria-checked="false">
+              <span class="arrange-icon" aria-hidden="true">⬇️</span>
+              <span class="arrange-copy"><strong>Vertical</strong><small>Everything flows top to bottom — easiest to read one step at a time.</small></span>
+            </button>
+            <button type="button" class="arrange-option" data-arrange="horizontal" role="radio" aria-checked="false">
+              <span class="arrange-icon" aria-hidden="true">➡️</span>
+              <span class="arrange-copy"><strong>Horizontal</strong><small>Everything flows left to right — good for timelines and wide screens.</small></span>
+            </button>
+            <button type="button" class="arrange-option" data-arrange="freeform" role="radio" aria-checked="false">
+              <span class="arrange-icon" aria-hidden="true">✋</span>
+              <span class="arrange-copy"><strong>Freeform</strong><small>Nothing moves on its own — every step stays exactly where you drag it.</small></span>
+            </button>
+          </div>
+        </div>
+      </details>
+
+      <details class="tool-popover" id="color-menu">
+        <summary class="tool-button" title="Color selected nodes">
+          <span class="color-chip" id="active-color-chip" aria-hidden="true"></span>
+          <span>Color</span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </summary>
+        <div class="popover-card color-card">
+          <div class="popover-heading">
+            <div><strong>Color selected nodes</strong><small>Choose a ready-made role or make your own.</small></div>
+            <span class="selection-count" data-selection-count>0 selected</span>
+          </div>
+          <div class="palette-grid" id="palette-grid" role="list" aria-label="Color presets"></div>
+          <div class="custom-colors">
+            <strong>Custom colors</strong>
+            <div class="color-input-grid">
+              <label><span>Fill</span><div><input type="color" id="custom-fill-picker" value="#EAF2FF"><input type="text" id="custom-fill" value="#EAF2FF" maxlength="7" spellcheck="false"></div></label>
+              <label><span>Border</span><div><input type="color" id="custom-border-picker" value="#2F6FEB"><input type="text" id="custom-border" value="#2F6FEB" maxlength="7" spellcheck="false"></div></label>
+              <label><span>Text</span><div><input type="color" id="custom-text-picker" value="#17315C"><input type="text" id="custom-text" value="#17315C" maxlength="7" spellcheck="false"></div></label>
+            </div>
+            <button class="primary compact" type="button" id="apply-custom-color">Apply custom colors</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="tool-popover" id="shape-menu">
+        <summary class="tool-button" title="Change node shape or add a highlight">
+          <span class="shape-icon" aria-hidden="true">◇</span>
+          <span>Shape &amp; highlight</span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </summary>
+        <div class="popover-card shape-card">
+          <div class="popover-heading">
+            <div><strong>Node shape</strong><small>The diagram updates automatically.</small></div>
+            <span class="selection-count" data-selection-count>0 selected</span>
+          </div>
+          <div class="shape-grid" id="shape-grid" aria-label="Node shapes"></div>
+          <div class="section-rule"></div>
+          <div class="popover-heading highlight-heading">
+            <div><strong>Highlight badge</strong><small>Badges remain attached during drag and export.</small></div>
+          </div>
+          <div class="highlight-grid" id="highlight-grid" aria-label="Highlight badges"></div>
+        </div>
+      </details>
+
+      <div class="tool-divider" aria-hidden="true"></div>
+
+      <label class="select-tool" title="Diagram font">
+        <span>Font</span>
+        <select id="font-family" aria-label="Diagram font">
+          <option value="Inter">Inter</option>
+          <option value="IBM Plex Sans">IBM Plex Sans</option>
+          <option value="Source Sans 3">Source Sans 3</option>
+        </select>
+      </label>
+
+      <label class="select-tool size-tool" title="Diagram font size">
+        <span class="sr-only">Font size</span>
+        <select id="font-size" aria-label="Diagram font size">
+          <option value="14">14 px</option>
+          <option value="16" selected>16 px</option>
+          <option value="18">18 px</option>
+          <option value="20">20 px</option>
+          <option value="22">22 px</option>
+        </select>
+      </label>
+
+      <div class="toolbar-spacer"></div>
+
+      <!-- Maximize Canvas View Button -->
+      <button class="tool-button" id="toggle-maximize-canvas-btn" type="button" title="Maximize diagram canvas to 100% width">
+        <span aria-hidden="true">📐</span><span id="max-canvas-label">Full Canvas</span>
+      </button>
+
+      <button class="tool-button" id="reset-layout" type="button" title="Discard manual node positions">
+        <span aria-hidden="true">⟳</span><span>Auto layout</span>
+      </button>
+      <button class="tool-button primary-accent" id="fix-spacing" type="button" title="Repair collisions, restore 48px horizontal and 64px row clearance, and refresh routes">
+        <span aria-hidden="true">↔</span><span>Fix Spacing</span>
+      </button>
+      <button class="tool-button" id="zoom-fit" type="button" title="Fit the full diagram in the canvas">
+        <span class="fit-icon" aria-hidden="true">⌗</span><span>Fit</span>
+      </button>
+      <button class="primary export-button" id="export-png" type="button" title="Save a 300 DPI PNG with at least 3000px bounds when the browser pixel budget allows">
+        <span aria-hidden="true">↓</span><span>Save PNG</span>
+      </button>
+      <button class="secondary-icon" id="export-svg" type="button" title="Save editable SVG" aria-label="Save SVG">SVG</button>
+      <button class="secondary-icon" id="print-pdf" type="button" title="Open the browser print dialog with a vector-only diagram for Save as PDF" aria-label="Print or save vector PDF">PDF</button>
+    </nav>
+
+    <main class="workspace" id="workspace">
+      <section class="panel editor-panel" aria-label="Diagram editor and visual builder">
+        <header class="panel-header">
+          <div class="panel-tabs" role="tablist" aria-label="Editor modes">
+            <button class="panel-tab active" id="tab-visual-btn" role="tab" aria-selected="true" type="button">🎨 Visual Builder</button>
+            <button class="panel-tab" id="tab-code-btn" role="tab" aria-selected="false" type="button">⚙️ Advanced Mermaid</button>
+          </div>
+          <div class="editor-legend"><span class="live-dot"></span>Live preview · 300 ms</div>
+        </header>
+
+        <!-- Visual Builder View -->
+        <div id="visual-builder-view" class="visual-builder-host">
+          <!-- Section A: Add Step Card -->
+          <div class="vb-card vb-add-card">
+            <div class="vb-card-header">
+              <strong>➕ Add New Step</strong>
+              <small>No syntax needed — just type and click</small>
+            </div>
+            <div class="vb-form-grid">
+              <label class="vb-field full-width">
+                <span>Step Name / Title</span>
+                <input id="vb-add-label" placeholder="e.g. Conduct Quality Review" autocomplete="off" spellcheck="false">
+              </label>
+
+              <div class="vb-field full-width">
+                <span>Shape</span>
+                <div class="vb-shape-picker" id="vb-shape-picker">
+                  <button type="button" class="vb-shape-btn active" data-shape="rectangle" title="Rectangle (Standard Step)">[ Step ]</button>
+                  <button type="button" class="vb-shape-btn" data-shape="diamond" title="Diamond (Decision)">{ Decision }</button>
+                  <button type="button" class="vb-shape-btn" data-shape="subroutine" title="Subroutine (Board/Process)">[[ Subroutine ]]</button>
+                  <button type="button" class="vb-shape-btn" data-shape="stadium" title="Stadium (Start / End)">([ Start/End ])</button>
+                  <button type="button" class="vb-shape-btn" data-shape="circle" title="Circle">(( Circle ))</button>
+                  <button type="button" class="vb-shape-btn" data-shape="hexagon" title="Hexagon">{{ Hexagon }}</button>
+                </div>
+              </div>
+
+              <div class="vb-field full-width">
+                <span>Color Role</span>
+                <div class="vb-color-picker" id="vb-color-picker"></div>
+              </div>
+
+              <label class="vb-field full-width">
+                <span>Add Into Phase</span>
+                <select id="vb-add-phase">
+                  <option value="">(No phase — after the last step)</option>
+                </select>
+              </label>
+
+              <label class="vb-field">
+                <span>Connect From</span>
+                <select id="vb-connect-from">
+                  <option value="">(None — Standalone)</option>
+                </select>
+              </label>
+
+              <label class="vb-field">
+                <span>Connection Text</span>
+                <input id="vb-edge-text" placeholder="e.g. Yes / Approved" autocomplete="off">
+              </label>
+            </div>
+            <button type="button" class="primary vb-submit-btn" id="vb-add-node-btn">➕ Add Step to Diagram</button>
+          </div>
+
+          <!-- Section A2: Phases Card -->
+          <div class="vb-card vb-phase-card">
+            <div class="vb-card-header">
+              <div>
+                <strong>🗂️ Phases</strong>
+                <small>Named stages that group your steps — rename, reorder, or remove them in the structure list below</small>
+              </div>
+            </div>
+            <div class="vb-inline-group">
+              <input id="vb-new-phase-name" placeholder="e.g. 3. Approval &amp; Publishing" autocomplete="off">
+              <button type="button" class="tool-button" id="vb-add-phase-btn">➕ Add Phase</button>
+            </div>
+          </div>
+
+          <!-- Section B: Selected Node Inspector -->
+          <div class="vb-card vb-inspector-card" id="vb-inspector">
+            <div class="vb-card-header">
+              <div>
+                <strong id="inspector-title">🔍 Selected Step Inspector</strong>
+                <small id="inspector-subtitle">Click any node on the canvas to inspect &amp; edit</small>
+              </div>
+              <span class="selection-count" data-selection-count>0 selected</span>
+            </div>
+
+            <div id="inspector-active-content" hidden>
+              <div class="vb-form-grid">
+                <label class="vb-field full-width">
+                  <span>Step Name / Text</span>
+                  <input id="inspector-label" placeholder="Step text" autocomplete="off">
+                </label>
+
+                <div class="vb-field full-width">
+                  <span>Shape</span>
+                  <div class="vb-shape-picker" id="inspector-shape-picker"></div>
+                </div>
+
+                <div class="vb-field full-width">
+                  <span>Color Role</span>
+                  <div class="vb-color-picker" id="inspector-color-picker"></div>
+                </div>
+
+                <div class="vb-field full-width">
+                  <span>Highlight Badge</span>
+                  <div class="vb-badge-picker" id="inspector-badge-picker"></div>
+                </div>
+
+                <label class="vb-field full-width" id="inspector-phase-field">
+                  <span>Phase</span>
+                  <select id="inspector-phase-select"></select>
+                </label>
+
+                <!-- Connections Section -->
+                <div class="vb-field full-width" id="inspector-connections-field">
+                  <span>Connections &amp; Arrows</span>
+                  <div class="vb-connections-list" id="inspector-connections-list"></div>
+                </div>
+
+                <div class="vb-field full-width vb-add-conn-box" id="inspector-add-conn-field">
+                  <span>Add Arrow to Another Step (labels make branches):</span>
+                  <div class="vb-inline-group">
+                    <select id="inspector-target-select" aria-label="Arrow target step"></select>
+                    <input id="inspector-target-label" placeholder="Arrow label (e.g. Yes)" autocomplete="off">
+                    <button type="button" class="tool-button" id="inspector-add-conn-btn">➕ Link</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vb-actions-row">
+                <button type="button" class="tool-button" id="inspector-move-earlier-btn">⬆️ Move Earlier</button>
+                <button type="button" class="tool-button" id="inspector-move-later-btn">⬇️ Move Later</button>
+              </div>
+              <div class="vb-actions-row">
+                <button type="button" class="tool-button primary-accent" id="inspector-add-next-btn">➕ Add Next Step</button>
+                <button type="button" class="tool-button" id="inspector-add-substep-btn">↳ Add Substep</button>
+              </div>
+              <div class="vb-actions-row">
+                <button type="button" class="tool-button" id="inspector-promote-btn" hidden>⤴️ Make Main Step</button>
+                <button type="button" class="tool-button danger-btn" id="inspector-delete-btn">🗑️ Delete Step</button>
+              </div>
+            </div>
+
+            <div id="inspector-link-content" hidden>
+              <div class="vb-form-grid">
+                <label class="vb-field full-width">
+                  <span>Connection Label / Text</span>
+                  <input id="inspector-link-label" placeholder="Arrow label (e.g. Yes)" autocomplete="off">
+                </label>
+
+                <div class="vb-field full-width">
+                  <span>Routing Mode</span>
+                  <div class="vb-shape-picker" id="inspector-link-route-picker">
+                    <button type="button" class="vb-shape-btn" data-route="auto">Auto</button>
+                    <button type="button" class="vb-shape-btn" data-route="horizontal">Horizontal-first</button>
+                    <button type="button" class="vb-shape-btn" data-route="vertical">Vertical-first</button>
+                  </div>
+                </div>
+
+                <div class="vb-field full-width">
+                  <span>Connection Width</span>
+                  <div class="vb-shape-picker" id="inspector-link-width-picker">
+                    <button type="button" class="vb-shape-btn" data-width="thin">Thin (1px)</button>
+                    <button type="button" class="vb-shape-btn" data-width="normal">Normal (2px)</button>
+                    <button type="button" class="vb-shape-btn" data-width="thick">Thick (4px)</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vb-actions-row">
+                <button type="button" class="tool-button" id="inspector-link-reverse-btn">⇄ Reverse Direction</button>
+                <button type="button" class="tool-button danger-btn" id="inspector-link-delete-btn">🗑️ Delete Connection</button>
+              </div>
+            </div>
+
+            <div id="inspector-empty-content" class="vb-empty-state">
+              <div class="vb-empty-icon">👆</div>
+              <p>Select any node or connection in the diagram canvas to edit text, change formatting, and adjust routing.</p>
+            </div>
+          </div>
+
+          <!-- Section C: Process Structure List -->
+          <div class="vb-card vb-list-card">
+            <div class="vb-card-header">
+              <div>
+                <strong>📋 Process Structure (<span id="vb-step-count">0</span> steps)</strong>
+                <small>Click to select · drag a row or use the ⬆︎ ⬇︎ buttons to reorder</small>
+              </div>
+            </div>
+            <div class="vb-steps-list" id="vb-steps-list" role="list" aria-label="Process structure: phases, steps and substeps in reading order"></div>
+          </div>
+        </div>
+
+        <!-- Advanced Mermaid View (compatibility text editing) -->
+        <div id="code-editor-view" class="code-editor-host" hidden>
+          <div class="advanced-mermaid-note" id="advanced-mermaid-note" role="note">
+            <strong>Advanced Mermaid is a compatibility view.</strong>
+            Mermaid text cannot hold everything in your Studio diagram: substep grouping flattens into ordinary
+            connected steps, and Smart Snake coordinates plus your manual position and route adjustments are dropped.
+            Nothing changes until you choose “Apply Mermaid to Diagram”.
+          </div>
+          <div id="editor" class="editor-host"></div>
+          <footer class="editor-footer">
+            <span><kbd>⌘</kbd><kbd>Z</kbd> undo</span>
+            <span><kbd>⇧</kbd><kbd>⌘</kbd><kbd>Z</kbd> redo</span>
+            <span><kbd>Tab</kbd> indent</span>
+            <span class="code-hint-span">Advanced Mermaid — compatibility format</span>
+            <button type="button" class="tool-button apply-mermaid-btn" id="apply-mermaid-btn">✅ Apply Mermaid to Diagram</button>
+          </footer>
+        </div>
+      </section>
+
+      <section class="panel preview-panel" aria-label="Diagram preview">
+        <header class="panel-header preview-header">
+          <div class="panel-header-title">
+            <strong>Diagram canvas</strong>
+            <span class="header-kicker">Click to select · double-click to edit · drag to arrange</span>
+          </div>
+          <div class="preview-meta">
+            <span class="selection-count selected-pill" data-selection-count>0 selected</span>
+            <span class="layout-pill" id="layout-state">Auto layout</span>
+          </div>
+        </header>
+
+        <!-- Quick Add Bar above Canvas -->
+        <div class="canvas-quick-add-bar">
+          <span class="quick-bar-label">Quick Add:</span>
+          <button type="button" class="quick-chip" data-quick-shape="rectangle">➕ Process Step</button>
+          <button type="button" class="quick-chip" data-quick-shape="diamond">⚡ Decision Point</button>
+          <button type="button" class="quick-chip" data-quick-shape="subroutine">🏛️ Subprocess / Board</button>
+          <button type="button" class="quick-chip" data-quick-shape="stadium">🏁 Start / End</button>
+        </div>
+
+        <div class="error-banner" id="error-banner" role="alert" aria-live="assertive" hidden>
+          <strong>That edit needs attention.</strong>
+          <span id="error-message">Check the highlighted Mermaid syntax. Your last good preview is still here.</span>
+        </div>
+
+        <div class="diagram-canvas-wrapper" id="diagram-canvas-wrapper" tabindex="0" role="region" aria-label="Diagram canvas region with vector zoom from 5% to 2000%. Drag background to pan. Keyboard: Arrow keys to pan, + or - to zoom, 0 for 100%, F to fit to screen, Escape to clear selection. Tab moves through steps and connections.">
+          <div class="diagram-canvas" id="diagram-canvas">
+            <div class="rendering-state" id="rendering-state"><span></span>Rendering your example…</div>
+          </div>
+          
+          <!-- Zoom & Pan Floating Controls -->
+          <div class="canvas-zoom-controls" id="canvas-zoom-controls">
+            <button type="button" id="zoom-in-btn" title="Zoom in (+ or =)">＋</button>
+            <button type="button" id="zoom-out-btn" title="Zoom out (-)">－</button>
+            <button type="button" id="zoom-reset-btn" title="Reset zoom to 100% (Keyboard: 0)">100%</button>
+            <button type="button" id="zoom-fit-canvas-btn" title="Fit diagram to canvas (Keyboard: F)">⌗ Fit</button>
+          </div>
+        </div>
+
+        <!-- Floating Quick Action Bar for selected node -->
+        <div class="canvas-floating-toolbar" id="canvas-floating-toolbar" hidden>
+          <button type="button" id="cft-edit-btn" title="Edit step title">✏️ Edit Text</button>
+          <button type="button" id="cft-next-btn" title="Add next step connected to this one">➕ Next Step</button>
+          <button type="button" id="cft-color-btn" title="Change color">🎨 Color</button>
+          <button type="button" id="cft-shape-btn" title="Change shape">◇ Shape</button>
+          <button type="button" class="danger" id="cft-delete-btn" title="Delete step">🗑️ Delete</button>
+        </div>
+
+        <div class="canvas-tip" id="canvas-tip"><strong>Navigation tip:</strong> Drag background or scroll to pan · Pinch or Ctrl/Cmd + scroll to zoom (5%–2000%) · Double-click step to edit · Key shortcuts: Arrow keys (pan), + / - (zoom), 0 (100%), F (Fit).</div>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <span><span class="offline-dot"></span>Offline ready · no network needed</span>
+      <span id="diagram-stats">— nodes · — connections</span>
+      <button id="new-example" type="button">Restore example</button>
+    </footer>
+  </div>
+
+  <!-- Hidden File Input for Open File -->
+  <input type="file" id="import-file-input" accept=".mmd,.json,.txt,.mermaid" hidden>
+
+  <!-- Create New Diagram Dialog -->
+  <dialog id="new-diagram-dialog" class="studio-dialog">
+    <form method="dialog" id="new-diagram-form">
+      <div class="dialog-header">
+        <strong>📄 Create New Diagram</strong>
+        <button type="button" class="close-dialog-btn" id="close-new-dialog-x">×</button>
+      </div>
+      <div class="dialog-body">
+        <label class="vb-field full-width">
+          <span>Diagram Name / Title:</span>
+          <input id="new-dialog-title" placeholder="e.g. My Process Flow" autocomplete="off" required>
+        </label>
+        <div class="vb-field full-width">
+          <span>Starter Template:</span>
+          <select id="new-dialog-template">
+            <option value="blank">📄 Blank Diagram (Start from scratch)</option>
+            <option value="product-change-request-process">⚙️ Product Change Request Process</option>
+            <option value="capital-project-approval-process">🏗️ Capital Project Approval Process</option>
+            <option value="change-request-short">📝 Change Request Process (Short Example)</option>
+            <option value="review-board-drill">⚡ Review Board 7-Minute Drill</option>
+            <option value="decision-forums">🏛️ Decision Forums &amp; Document Types</option>
+            <option value="onboarding">📋 Employee Onboarding Example</option>
+          </select>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="tool-button" id="new-dialog-cancel-btn">Cancel</button>
+        <button type="submit" class="primary">Create Diagram</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Double-Click Edit Node Dialog -->
+  <dialog id="edit-node-dialog" class="studio-dialog">
+    <form method="dialog" id="edit-node-form">
+      <div class="dialog-header">
+        <strong>✏️ Edit Step Details</strong>
+        <button type="button" class="close-dialog-btn" id="close-dialog-x">×</button>
+      </div>
+      <div class="dialog-body">
+        <label class="vb-field full-width">
+          <span>Step Label / Text:</span>
+          <input id="dialog-node-label" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="vb-field full-width">
+          <span>Shape:</span>
+          <div class="vb-shape-picker" id="dialog-shape-picker"></div>
+        </div>
+        <div class="vb-field full-width">
+          <span>Color Role:</span>
+          <div class="vb-color-picker" id="dialog-color-picker"></div>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="tool-button" id="dialog-cancel-btn">Cancel</button>
+        <button type="submit" class="primary">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="sr-only" id="sr-announcer" aria-live="polite" aria-atomic="true"></div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+  <script>/* __MERMAID_STUDIO_JS__ */</script>
+</body>
+</html>

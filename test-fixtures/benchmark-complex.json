@@ -1,0 +1,1829 @@
+{
+  "schemaVersion": 1,
+  "id": "benchmark-complex-v1",
+  "title": "Complex Benchmark — Change Request Process (60 Steps)",
+  "fontFamily": "Inter",
+  "fontSize": 16,
+  "direction": "LR",
+  "layoutMode": "smart-snake",
+  "density": "comfortable",
+  "layout": {
+    "algorithm": "smart-snake",
+    "autoRepair": true,
+    "clearance": {
+      "horizontal": 48,
+      "vertical": 64
+    },
+    "routing": {
+      "forward": "reserved-corridors",
+      "backward": "outer-side-margins"
+    }
+  },
+  "exportSettings": {
+    "rasterDpi": 300,
+    "minRasterBounds": 3000,
+    "maxRasterSide": 30000,
+    "maxRasterPixels": 64000000
+  },
+  "phases": [
+    {
+      "id": "ph_1",
+      "title": "1. Request Initiation & Drafting",
+      "sequence": 1
+    },
+    {
+      "id": "ph_2",
+      "title": "2. Draft Review & Review Board",
+      "sequence": 2
+    },
+    {
+      "id": "ph_3",
+      "title": "3. Register Upload & Enterprise Review",
+      "sequence": 3
+    },
+    {
+      "id": "ph_4",
+      "title": "4. Executive Decision Forums",
+      "sequence": 4
+    },
+    {
+      "id": "ph_5",
+      "title": "5. Post-Approval & Publishing",
+      "sequence": 5
+    }
+  ],
+  "steps": [
+    {
+      "id": "nd_1",
+      "label": "Validated Business Need",
+      "shape": "stadium",
+      "sequence": 1,
+      "phaseId": "ph_1"
+    },
+    {
+      "id": "nd_2",
+      "label": "Portfolio Lead Directs Request Initiation",
+      "shape": "rectangle",
+      "sequence": 2,
+      "phaseId": "ph_1"
+    },
+    {
+      "id": "nd_3",
+      "label": "Confirm Sponsor & Business Unit Alignment",
+      "shape": "rounded",
+      "sequence": 3,
+      "phaseId": "ph_1"
+    },
+    {
+      "id": "nd_4",
+      "label": "Need Validated by Business Unit?",
+      "shape": "diamond",
+      "sequence": 4,
+      "phaseId": "ph_1"
+    },
+    {
+      "id": "nd_5",
+      "label": "Change Owner Assembles Drafting Team",
+      "shape": "rectangle",
+      "sequence": 5,
+      "phaseId": "ph_1"
+    },
+    {
+      "id": "nd_6",
+      "label": "Change Owner Drafts Change Request",
+      "shape": "rectangle",
+      "sequence": 6,
+      "phaseId": "ph_1"
+    },
+    {
+      "id": "nd_7",
+      "label": "Change Owner Develops Solution Architecture",
+      "shape": "rectangle",
+      "sequence": 7,
+      "phaseId": "ph_1"
+    },
+    {
+      "id": "nd_8",
+      "label": "Align Need to Product Strategy",
+      "shape": "rectangle",
+      "sequence": 8,
+      "phaseId": "ph_1"
+    },
+    {
+      "id": "nd_9",
+      "label": "Consolidate Impact Assessment",
+      "shape": "rectangle",
+      "sequence": 9,
+      "phaseId": "ph_1"
+    },
+    {
+      "id": "nd_10",
+      "label": "Draft Cost Informed Analysis",
+      "shape": "rectangle",
+      "sequence": 10,
+      "phaseId": "ph_1"
+    },
+    {
+      "id": "nd_11",
+      "label": "Internal Peer Review Panel",
+      "shape": "rectangle",
+      "sequence": 11,
+      "phaseId": "ph_1"
+    },
+    {
+      "id": "nd_12",
+      "label": "Incorporate Peer Review Findings",
+      "shape": "rectangle",
+      "sequence": 12,
+      "phaseId": "ph_1"
+    },
+    {
+      "id": "nd_13",
+      "label": "Return Request to Requester",
+      "shape": "rectangle",
+      "sequence": 13,
+      "phaseId": "ph_1"
+    },
+    {
+      "id": "nd_14",
+      "label": "Package Request for Review Board",
+      "shape": "rectangle",
+      "sequence": 14,
+      "phaseId": "ph_2"
+    },
+    {
+      "id": "nd_15",
+      "label": "Change Owner Revises Request Package",
+      "shape": "rectangle",
+      "sequence": 15,
+      "phaseId": "ph_2"
+    },
+    {
+      "id": "nd_16",
+      "label": "Submit to Standards Office for Quality Review",
+      "shape": "rectangle",
+      "sequence": 16,
+      "phaseId": "ph_2"
+    },
+    {
+      "id": "nd_17",
+      "label": "Standards Office Compliance Screening",
+      "shape": "rectangle",
+      "sequence": 17,
+      "phaseId": "ph_2"
+    },
+    {
+      "id": "nd_18",
+      "label": "Standards Quality Review Passed?",
+      "shape": "diamond",
+      "sequence": 18,
+      "phaseId": "ph_2"
+    },
+    {
+      "id": "nd_19",
+      "label": "Schedule Review Board Calendar Slot",
+      "shape": "rectangle",
+      "sequence": 19,
+      "phaseId": "ph_2"
+    },
+    {
+      "id": "nd_20",
+      "label": "Technical Review Board (Tier 1)",
+      "shape": "subroutine",
+      "sequence": 20,
+      "phaseId": "ph_2"
+    },
+    {
+      "id": "nd_21",
+      "label": "Capture Review Board Directed Changes",
+      "shape": "rectangle",
+      "sequence": 21,
+      "phaseId": "ph_2"
+    },
+    {
+      "id": "nd_22",
+      "label": "Develop Submission Memo",
+      "shape": "rectangle",
+      "sequence": 22,
+      "phaseId": "ph_2"
+    },
+    {
+      "id": "nd_23",
+      "label": "Portfolio Lead Endorses Submission Package",
+      "shape": "rectangle",
+      "sequence": 23,
+      "phaseId": "ph_2"
+    },
+    {
+      "id": "nd_24",
+      "label": "Deliver Package to Records Coordinator",
+      "shape": "rectangle",
+      "sequence": 24,
+      "phaseId": "ph_2"
+    },
+    {
+      "id": "nd_25",
+      "label": "Records Coordinator Uploads to Change Register",
+      "shape": "rectangle",
+      "sequence": 25,
+      "phaseId": "ph_3"
+    },
+    {
+      "id": "nd_26",
+      "label": "Assign Register Tracking Due Date",
+      "shape": "rounded",
+      "sequence": 26,
+      "phaseId": "ph_3"
+    },
+    {
+      "id": "nd_27",
+      "label": "Portfolio Lead & Change Owner Adjudicate Comments",
+      "shape": "rectangle",
+      "sequence": 27,
+      "phaseId": "ph_3"
+    },
+    {
+      "id": "nd_28",
+      "label": "Enterprise Stakeholder Review — 14 Days",
+      "shape": "rectangle",
+      "sequence": 28,
+      "phaseId": "ph_3"
+    },
+    {
+      "id": "nd_29",
+      "label": "Collect Review Comment Matrix",
+      "shape": "rectangle",
+      "sequence": 29,
+      "phaseId": "ph_3"
+    },
+    {
+      "id": "nd_30",
+      "label": "Review Comments Received?",
+      "shape": "diamond",
+      "sequence": 30,
+      "phaseId": "ph_3"
+    },
+    {
+      "id": "nd_31",
+      "label": "Consolidate Adjudication Record",
+      "shape": "rectangle",
+      "sequence": 31,
+      "phaseId": "ph_3"
+    },
+    {
+      "id": "nd_32",
+      "label": "Update Request with Final Edits",
+      "shape": "rectangle",
+      "sequence": 32,
+      "phaseId": "ph_3"
+    },
+    {
+      "id": "nd_33",
+      "label": "Verify Register Record Currency",
+      "shape": "rectangle",
+      "sequence": 33,
+      "phaseId": "ph_3"
+    },
+    {
+      "id": "nd_34",
+      "label": "Confirm Review Exit Criteria",
+      "shape": "hexagon",
+      "sequence": 34,
+      "phaseId": "ph_3"
+    },
+    {
+      "id": "nd_35",
+      "label": "Brief Portfolio Lead on Review Outcome",
+      "shape": "rectangle",
+      "sequence": 35,
+      "phaseId": "ph_3"
+    },
+    {
+      "id": "nd_36",
+      "label": "Prepare Decision Forum Pre-Read",
+      "shape": "rectangle",
+      "sequence": 36,
+      "phaseId": "ph_3"
+    },
+    {
+      "id": "nd_37",
+      "label": "Transmit Package to Governance Office",
+      "shape": "rectangle",
+      "sequence": 37,
+      "phaseId": "ph_4"
+    },
+    {
+      "id": "nd_38",
+      "label": "Governance Office Sync & Scheduling",
+      "shape": "rectangle",
+      "sequence": 38,
+      "phaseId": "ph_4"
+    },
+    {
+      "id": "nd_39",
+      "label": "Publish Forum Calendar & Agenda",
+      "shape": "rectangle",
+      "sequence": 39,
+      "phaseId": "ph_4"
+    },
+    {
+      "id": "nd_40",
+      "label": "Prepare Steering Committee Pre-Read",
+      "shape": "rectangle",
+      "sequence": 40,
+      "phaseId": "ph_4"
+    },
+    {
+      "id": "nd_41",
+      "label": "Conduct Steering Committee Pre-Briefs",
+      "shape": "rectangle",
+      "sequence": 41,
+      "phaseId": "ph_4"
+    },
+    {
+      "id": "nd_42",
+      "label": "Steering Committee Review (Tier 2)",
+      "shape": "subroutine",
+      "sequence": 42,
+      "phaseId": "ph_4"
+    },
+    {
+      "id": "nd_43",
+      "label": "Capture Steering Committee Results",
+      "shape": "rectangle",
+      "sequence": 43,
+      "phaseId": "ph_4"
+    },
+    {
+      "id": "nd_44",
+      "label": "Steering Co-Chairs Routing Decision",
+      "shape": "diamond",
+      "sequence": 44,
+      "phaseId": "ph_4"
+    },
+    {
+      "id": "nd_45",
+      "label": "Prepare Delegated Approval Memo",
+      "shape": "rectangle",
+      "sequence": 45,
+      "phaseId": "ph_4"
+    },
+    {
+      "id": "nd_46",
+      "label": "Executive Portfolio Review (Tier 3)",
+      "shape": "subroutine",
+      "sequence": 46,
+      "phaseId": "ph_4"
+    },
+    {
+      "id": "nd_47",
+      "label": "Executive Approval Council (Tier 3)",
+      "shape": "subroutine",
+      "sequence": 47,
+      "phaseId": "ph_4"
+    },
+    {
+      "id": "nd_48",
+      "label": "Record Forum Decision Memo",
+      "shape": "rectangle",
+      "sequence": 48,
+      "phaseId": "ph_4"
+    },
+    {
+      "id": "nd_49",
+      "label": "Governance Office Issues Approval Summary",
+      "shape": "stadium",
+      "sequence": 49,
+      "phaseId": "ph_5"
+    },
+    {
+      "id": "nd_50",
+      "label": "Distribute Approval Summary to Stakeholders",
+      "shape": "rectangle",
+      "sequence": 50,
+      "phaseId": "ph_5"
+    },
+    {
+      "id": "nd_51",
+      "label": "Generate Registry ID & Archive in Register",
+      "shape": "rectangle",
+      "sequence": 51,
+      "phaseId": "ph_5"
+    },
+    {
+      "id": "nd_52",
+      "label": "Update Register Record Status",
+      "shape": "rounded",
+      "sequence": 52,
+      "phaseId": "ph_5"
+    },
+    {
+      "id": "nd_53",
+      "label": "Transmit to Partner Portal for Cross-Org Review",
+      "shape": "rectangle",
+      "sequence": 53,
+      "phaseId": "ph_5"
+    },
+    {
+      "id": "nd_54",
+      "label": "Monitor Cross-Org Review Feedback",
+      "shape": "rectangle",
+      "sequence": 54,
+      "phaseId": "ph_5"
+    },
+    {
+      "id": "nd_55",
+      "label": "Publish Approved Change Request",
+      "shape": "rectangle",
+      "sequence": 55,
+      "phaseId": "ph_5"
+    },
+    {
+      "id": "nd_56",
+      "label": "Notify Change Owner & Business Sponsor",
+      "shape": "rectangle",
+      "sequence": 56,
+      "phaseId": "ph_5"
+    },
+    {
+      "id": "nd_57",
+      "label": "Update Portfolio Requests Dashboard",
+      "shape": "rectangle",
+      "sequence": 57,
+      "phaseId": "ph_5"
+    },
+    {
+      "id": "nd_58",
+      "label": "Archive Working Files & Artifacts",
+      "shape": "rectangle",
+      "sequence": 58,
+      "phaseId": "ph_5"
+    },
+    {
+      "id": "nd_59",
+      "label": "Conduct Process Retrospective",
+      "shape": "rectangle",
+      "sequence": 59,
+      "phaseId": "ph_5"
+    },
+    {
+      "id": "nd_60",
+      "label": "Close Change Request",
+      "shape": "stadium",
+      "sequence": 60,
+      "phaseId": "ph_5"
+    }
+  ],
+  "substeps": [
+    {
+      "id": "nd_61",
+      "parentId": "nd_6",
+      "label": "Gather Source Data & References",
+      "shape": "rectangle",
+      "order": 1
+    },
+    {
+      "id": "nd_62",
+      "parentId": "nd_6",
+      "label": "Draft Request Narrative",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_63",
+      "parentId": "nd_6",
+      "label": "Conduct Peer Edit & Rewrite",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_64",
+      "parentId": "nd_7",
+      "label": "Develop Context View",
+      "shape": "rectangle",
+      "order": 1
+    },
+    {
+      "id": "nd_65",
+      "parentId": "nd_7",
+      "label": "Develop System View",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_66",
+      "parentId": "nd_7",
+      "label": "Develop Data View",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_67",
+      "parentId": "nd_9",
+      "label": "Process & Structure Findings",
+      "shape": "rectangle",
+      "order": 1
+    },
+    {
+      "id": "nd_68",
+      "parentId": "nd_9",
+      "label": "Training & Tooling Findings",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_69",
+      "parentId": "nd_9",
+      "label": "Ownership & Staffing Findings",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_70",
+      "parentId": "nd_9",
+      "label": "Infrastructure & Policy Findings",
+      "shape": "rectangle",
+      "order": 4
+    },
+    {
+      "id": "nd_71",
+      "parentId": "nd_22",
+      "label": "Draft Memo Narrative",
+      "shape": "rectangle",
+      "order": 1
+    },
+    {
+      "id": "nd_72",
+      "parentId": "nd_22",
+      "label": "Complete Legal & Compliance Review",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_73",
+      "parentId": "nd_27",
+      "label": "Identify Critical Comments",
+      "shape": "rectangle",
+      "order": 1
+    },
+    {
+      "id": "nd_74",
+      "parentId": "nd_27",
+      "label": "Draft Comment Resolutions",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_75",
+      "parentId": "nd_27",
+      "label": "Confirm Resolutions with Change Owner",
+      "shape": "rectangle",
+      "order": 3
+    }
+  ],
+  "connections": [
+    {
+      "id": "cn_1",
+      "sourceId": "nd_1",
+      "targetId": "nd_2",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_2",
+      "sourceId": "nd_2",
+      "targetId": "nd_3",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_3",
+      "sourceId": "nd_3",
+      "targetId": "nd_4",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_4",
+      "sourceId": "nd_4",
+      "targetId": "nd_5",
+      "label": "Yes",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_5",
+      "sourceId": "nd_4",
+      "targetId": "nd_13",
+      "label": "No",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_6",
+      "sourceId": "nd_5",
+      "targetId": "nd_6",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_7",
+      "sourceId": "nd_6",
+      "targetId": "nd_7",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_8",
+      "sourceId": "nd_7",
+      "targetId": "nd_8",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_9",
+      "sourceId": "nd_8",
+      "targetId": "nd_9",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_10",
+      "sourceId": "nd_9",
+      "targetId": "nd_10",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_11",
+      "sourceId": "nd_10",
+      "targetId": "nd_11",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_12",
+      "sourceId": "nd_11",
+      "targetId": "nd_12",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_13",
+      "sourceId": "nd_12",
+      "targetId": "nd_14",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_14",
+      "sourceId": "nd_14",
+      "targetId": "nd_16",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_15",
+      "sourceId": "nd_15",
+      "targetId": "nd_16",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_16",
+      "sourceId": "nd_16",
+      "targetId": "nd_17",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_17",
+      "sourceId": "nd_17",
+      "targetId": "nd_18",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_18",
+      "sourceId": "nd_18",
+      "targetId": "nd_19",
+      "label": "Passed",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_19",
+      "sourceId": "nd_18",
+      "targetId": "nd_15",
+      "label": "Needs Work",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_20",
+      "sourceId": "nd_19",
+      "targetId": "nd_20",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_21",
+      "sourceId": "nd_20",
+      "targetId": "nd_21",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_22",
+      "sourceId": "nd_21",
+      "targetId": "nd_22",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_23",
+      "sourceId": "nd_22",
+      "targetId": "nd_23",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_24",
+      "sourceId": "nd_23",
+      "targetId": "nd_24",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_25",
+      "sourceId": "nd_24",
+      "targetId": "nd_25",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_26",
+      "sourceId": "nd_25",
+      "targetId": "nd_26",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_27",
+      "sourceId": "nd_26",
+      "targetId": "nd_28",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_28",
+      "sourceId": "nd_27",
+      "targetId": "nd_28",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_29",
+      "sourceId": "nd_28",
+      "targetId": "nd_29",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_30",
+      "sourceId": "nd_29",
+      "targetId": "nd_30",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_31",
+      "sourceId": "nd_30",
+      "targetId": "nd_31",
+      "label": "All Resolved",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_32",
+      "sourceId": "nd_30",
+      "targetId": "nd_27",
+      "label": "Critical Comments",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_33",
+      "sourceId": "nd_31",
+      "targetId": "nd_32",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_34",
+      "sourceId": "nd_32",
+      "targetId": "nd_33",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_35",
+      "sourceId": "nd_33",
+      "targetId": "nd_34",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_36",
+      "sourceId": "nd_34",
+      "targetId": "nd_35",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_37",
+      "sourceId": "nd_35",
+      "targetId": "nd_36",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_38",
+      "sourceId": "nd_36",
+      "targetId": "nd_37",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_39",
+      "sourceId": "nd_37",
+      "targetId": "nd_38",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_40",
+      "sourceId": "nd_38",
+      "targetId": "nd_39",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_41",
+      "sourceId": "nd_39",
+      "targetId": "nd_40",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_42",
+      "sourceId": "nd_40",
+      "targetId": "nd_41",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_43",
+      "sourceId": "nd_41",
+      "targetId": "nd_42",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_44",
+      "sourceId": "nd_42",
+      "targetId": "nd_43",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_45",
+      "sourceId": "nd_43",
+      "targetId": "nd_44",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_46",
+      "sourceId": "nd_44",
+      "targetId": "nd_45",
+      "label": "Delegated Approval",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_47",
+      "sourceId": "nd_44",
+      "targetId": "nd_46",
+      "label": "Portfolio Review",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_48",
+      "sourceId": "nd_44",
+      "targetId": "nd_47",
+      "label": "Individual Approval",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_49",
+      "sourceId": "nd_45",
+      "targetId": "nd_48",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_50",
+      "sourceId": "nd_46",
+      "targetId": "nd_49",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_51",
+      "sourceId": "nd_47",
+      "targetId": "nd_49",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_52",
+      "sourceId": "nd_48",
+      "targetId": "nd_49",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_53",
+      "sourceId": "nd_49",
+      "targetId": "nd_50",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_54",
+      "sourceId": "nd_50",
+      "targetId": "nd_51",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_55",
+      "sourceId": "nd_51",
+      "targetId": "nd_52",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_56",
+      "sourceId": "nd_52",
+      "targetId": "nd_53",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_57",
+      "sourceId": "nd_53",
+      "targetId": "nd_54",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_58",
+      "sourceId": "nd_54",
+      "targetId": "nd_55",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_59",
+      "sourceId": "nd_55",
+      "targetId": "nd_56",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_60",
+      "sourceId": "nd_56",
+      "targetId": "nd_57",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_61",
+      "sourceId": "nd_57",
+      "targetId": "nd_58",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_62",
+      "sourceId": "nd_58",
+      "targetId": "nd_59",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    },
+    {
+      "id": "cn_63",
+      "sourceId": "nd_59",
+      "targetId": "nd_60",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "auto"
+      }
+    }
+  ],
+  "overrides": {
+    "positions": {},
+    "routes": {}
+  },
+  "nodeStyles": {
+    "nd_1": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_2": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_3": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_4": {
+      "role": "primary",
+      "fill": "#F1EAFE",
+      "border": "#7E57C2",
+      "text": "#4D337D"
+    },
+    "nd_5": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_6": {
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_7": {
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_8": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_9": {
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_10": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_11": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_12": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_13": {
+      "role": "danger",
+      "fill": "#FEF2F2",
+      "border": "#EF4444",
+      "text": "#7F1D1D",
+      "accent": "glow"
+    },
+    "nd_14": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_15": {
+      "role": "danger",
+      "fill": "#FEF2F2",
+      "border": "#EF4444",
+      "text": "#7F1D1D",
+      "accent": "glow"
+    },
+    "nd_16": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_17": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_18": {
+      "role": "primary",
+      "fill": "#F1EAFE",
+      "border": "#7E57C2",
+      "text": "#4D337D"
+    },
+    "nd_19": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_20": {
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "double"
+    },
+    "nd_21": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_22": {
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F"
+    },
+    "nd_23": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_24": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_25": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_26": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_27": {
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "glow"
+    },
+    "nd_28": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_29": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_30": {
+      "role": "primary",
+      "fill": "#F1EAFE",
+      "border": "#7E57C2",
+      "text": "#4D337D"
+    },
+    "nd_31": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_32": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_33": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_34": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_35": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_36": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_37": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_38": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_39": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_40": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_41": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_42": {
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "double"
+    },
+    "nd_43": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_44": {
+      "role": "primary",
+      "fill": "#F1EAFE",
+      "border": "#7E57C2",
+      "text": "#4D337D"
+    },
+    "nd_45": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_46": {
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "double"
+    },
+    "nd_47": {
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "double"
+    },
+    "nd_48": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_49": {
+      "role": "success",
+      "fill": "#ECFDF5",
+      "border": "#10B981",
+      "text": "#064E3B",
+      "accent": "double"
+    },
+    "nd_50": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_51": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_52": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_53": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_54": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_55": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_56": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_57": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_58": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_59": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_60": {
+      "role": "success",
+      "fill": "#ECFDF5",
+      "border": "#10B981",
+      "text": "#064E3B",
+      "accent": "double"
+    },
+    "nd_61": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_62": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_63": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_64": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_65": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_66": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_67": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_68": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_69": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_70": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_71": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_72": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_73": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_74": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_75": {
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    }
+  },
+  "badges": {
+    "nd_13": "stop",
+    "nd_15": "warning",
+    "nd_20": "star",
+    "nd_27": "warning",
+    "nd_42": "star",
+    "nd_46": "star",
+    "nd_47": "star",
+    "nd_49": "check",
+    "nd_60": "check"
+  },
+  "meta": {
+    "nextIds": {
+      "step": 76,
+      "phase": 6,
+      "connection": 64
+    }
+  },
+  "conversionNotice": null,
+  "legacyMode": false,
+  "legacySource": null,
+  "updatedAt": 1753056000000
+}

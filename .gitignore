@@ -1,0 +1,74 @@
+# Mermaid Studio — ignore rules
+#
+# PATH NOTE: the lightweight variant lives in `lite/`. Rules written against any
+# earlier directory name are silent no-ops — keep everything keyed to `lite/`.
+
+# ---- Dependencies ----
+node_modules/
+
+# ---- Build intermediates (esbuild scratch output) ----
+.build/
+lite/.build/
+
+# ---- Generated single-file artifacts ----
+# These are the compiled distribution builds. They are published as GitHub
+# Release assets, not committed: the full build is ~4.6 MB of inlined
+# third-party code and fonts, which would bloat every clone and turn every
+# rebuild into a multi-megabyte binary diff. Reproduce them from source with
+# `npm run build` and `node lite/build.mjs`.
+#
+# The filenames contain spaces and parentheses; both are literal in gitignore
+# patterns, so the explicit paths below match exactly. The trailing glob is a
+# belt-and-braces catch for any future build variant.
+/Mermaid Studio.html
+/lite/Mermaid Studio (Lite).html
+Mermaid Studio*.html
+
+# ---- Local-only source material (never publish) ----
+# The example diagrams were originally derived from an internal, pre-decisional
+# working document. That document stays on disk for the author's own reference
+# and must never enter the repository. Ignored by extension so that no filename
+# variant — spaces, parentheses, revision suffixes — can slip through.
+*.docx
+*.doc
+*.dotx
+*.pdf
+
+# ---- Archives ----
+# Snapshot zips of earlier builds; they embed superseded example content.
+*.zip
+lite/Archive.zip
+
+# ---- Preview images ----
+# DECISION: every raster preview is excluded. The screenshots currently on disk
+# predate the example-content rewrite and still render the old labels as pixels
+# — no text search, grep, or diff can catch content baked into an image, so they
+# cannot be published. Nothing regenerated or renamed them.
+#
+# Fresh screenshots of the current examples live under docs/ and are allow-listed
+# explicitly below. Everything else raster stays excluded.
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+!docs/screenshot.png
+
+# ---- OS / editor cruft ----
+# .DS_Store retains old directory and file names in its binary payload.
+.DS_Store
+**/.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# ---- Logs & local environment ----
+npm-debug.log*
+yarn-error.log*
+.env
+.env.local

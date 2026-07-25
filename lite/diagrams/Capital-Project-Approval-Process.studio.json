@@ -1,0 +1,1625 @@
+{
+  "schemaVersion": 1,
+  "id": "capital-project-approval-process-v1",
+  "title": "Capital Project Approval Process — Proposal to Rollout",
+  "fontFamily": "Inter",
+  "fontSize": 16,
+  "direction": "LR",
+  "layoutMode": "smart-snake",
+  "density": "comfortable",
+  "layout": {
+    "algorithm": "smart-snake",
+    "autoRepair": true,
+    "maxRowWidth": 3600,
+    "clearance": {
+      "horizontal": 56,
+      "vertical": 76
+    },
+    "routing": {
+      "forward": "reserved-corridors",
+      "backward": "outer-side-margins"
+    }
+  },
+  "exportSettings": {
+    "rasterDpi": 300,
+    "minRasterBounds": 3600,
+    "maxRasterSide": 30000,
+    "maxRasterPixels": 64000000
+  },
+  "phases": [
+    {
+      "id": "ph_1",
+      "title": "1. Concept — Business Case Development",
+      "sequence": 1
+    },
+    {
+      "id": "ph_2",
+      "title": "2. Design — Design Package & Delivery Plan",
+      "sequence": 2
+    },
+    {
+      "id": "ph_3",
+      "title": "3. Validation — Annual Portfolio Review",
+      "sequence": 3
+    },
+    {
+      "id": "ph_4",
+      "title": "4. Funding — Budget Cycle & Finance Review",
+      "sequence": 4
+    },
+    {
+      "id": "ph_5",
+      "title": "5. Execution — Rollout to Full Adoption",
+      "sequence": 5
+    },
+    {
+      "id": "ph_6",
+      "title": "6. Synchronization — Portfolio Council & Program Oversight",
+      "sequence": 6
+    }
+  ],
+  "steps": [
+    {
+      "id": "nd_1",
+      "label": "Business Need Identification",
+      "shape": "parallelogram",
+      "sequence": 1,
+      "phaseId": "ph_1",
+      "details": [
+        "Timing: Source activity",
+        "Teams, business units and operations identify gaps.",
+        "The business gap is the demand signal for a new or changed program.",
+        "Output: Need statement",
+        "Output: Business demand signal"
+      ]
+    },
+    {
+      "id": "nd_2",
+      "label": "Product Operating Concepts",
+      "shape": "parallelogram",
+      "sequence": 2,
+      "phaseId": "ph_1",
+      "details": [
+        "Timing: As required",
+        "Future operating concepts and market analysis shape the business case.",
+        "Concept work supplies the business logic, market assumptions, and the theory of how the program will operate.",
+        "Output: Concept frame",
+        "Output: Market assumptions"
+      ]
+    },
+    {
+      "id": "nd_3",
+      "label": "Executive Sponsor Directives",
+      "shape": "parallelogram",
+      "sequence": 3,
+      "phaseId": "ph_1",
+      "details": [
+        "Timing: Guidance driven",
+        "Executive leadership guidance steers priorities.",
+        "Sponsor guidance tests alignment with corporate priorities and transformation direction.",
+        "Output: Priority guidance",
+        "Output: Decision constraints"
+      ]
+    },
+    {
+      "id": "nd_4",
+      "label": "Business Case Workbook Development",
+      "shape": "document",
+      "sequence": 4,
+      "phaseId": "ph_1",
+      "details": [
+        "Timing: 6–12 months",
+        "The business case captures initial requirements and the conceptual program design.",
+        "The workbook translates a need and concept into program-level requirements that can be refined, piloted, and handed to the design authority.",
+        "Output: Initial business requirements",
+        "Output: Conceptual program design"
+      ]
+    },
+    {
+      "id": "nd_8",
+      "label": "Business Case Approval Gate",
+      "shape": "diamond",
+      "sequence": 8,
+      "phaseId": "ph_1",
+      "details": [
+        "Timing: Decision point",
+        "Determines whether the business case earns a path forward.",
+        "Approval sends the case into piloting; disapproval returns it to need and concept refinement.",
+        "Output: Approve",
+        "Output: Return for refinement"
+      ]
+    },
+    {
+      "id": "nd_9",
+      "label": "Business Case Pilot Study",
+      "shape": "hexagon",
+      "sequence": 9,
+      "phaseId": "ph_1",
+      "details": [
+        "Timing: Event based",
+        "Structured piloting tests readiness for design handoff.",
+        "Limited pilots, focused studies, and cross-team assessments can mature the concept.",
+        "Output: Pilot findings",
+        "Output: Readiness evidence"
+      ]
+    },
+    {
+      "id": "nd_13",
+      "label": "Pilot Outcome Review",
+      "shape": "diamond",
+      "sequence": 13,
+      "phaseId": "ph_1",
+      "details": [
+        "Timing: Decision point",
+        "Validated concepts move to design; immature concepts iterate.",
+        "This gate controls the handoff between piloting and formal design.",
+        "Output: Validate for design",
+        "Output: Refine business case"
+      ]
+    },
+    {
+      "id": "nd_14",
+      "label": "Practice Area Expert Analysis",
+      "shape": "subroutine",
+      "sequence": 14,
+      "phaseId": "ph_2",
+      "details": [
+        "Timing: Parallel input",
+        "Practice areas perform functional-area analysis.",
+        "Expert review reduces blind spots in the design impact assessment.",
+        "Output: Functional assessment",
+        "Output: Expert input"
+      ]
+    },
+    {
+      "id": "nd_15",
+      "label": "Standards & Policy Assessment",
+      "shape": "subroutine",
+      "sequence": 15,
+      "phaseId": "ph_2",
+      "details": [
+        "Timing: Parallel input",
+        "The standards team reviews policy impacts and updates.",
+        "The assessment determines whether existing standards support the program or require change.",
+        "Output: Policy impacts",
+        "Output: Update requirements"
+      ]
+    },
+    {
+      "id": "nd_16",
+      "label": "Design Package Development",
+      "shape": "document",
+      "sequence": 16,
+      "phaseId": "ph_2",
+      "details": [
+        "Timing: 12–18 months",
+        "The design package conducts full cross-functional impact analysis.",
+        "The design is tested across process, structure, training, tooling, ownership, staffing, infrastructure, and policy.",
+        "Output: Impact analysis",
+        "Output: Design recommendation"
+      ]
+    },
+    {
+      "id": "nd_20",
+      "label": "Design Review Gate",
+      "shape": "diamond",
+      "sequence": 20,
+      "phaseId": "ph_2",
+      "details": [
+        "Timing: Decision point",
+        "Determines whether the design package is mature enough to become a delivery plan.",
+        "A mature design advances; immature work returns for additional impact refinement.",
+        "Output: Approve for delivery plan",
+        "Output: Refine impact analysis"
+      ]
+    },
+    {
+      "id": "nd_21",
+      "label": "Training & Enablement Development",
+      "shape": "rectangle",
+      "sequence": 21,
+      "phaseId": "ph_2",
+      "details": [
+        "Timing: Parallel input",
+        "Develop training requirements, certification, and enablement plans.",
+        "Training analysis determines whether the program can be supported at scale.",
+        "Output: Training pathway",
+        "Output: Certification requirements"
+      ]
+    },
+    {
+      "id": "nd_22",
+      "label": "Procurement & Vendor Coordination",
+      "shape": "rectangle",
+      "sequence": 22,
+      "phaseId": "ph_2",
+      "details": [
+        "Timing: Parallel input",
+        "Coordinate equipment requirements, procurement timing, and rollout plans.",
+        "Procurement coordination tests supply availability against the proposed timeline.",
+        "Output: Equipment requirements",
+        "Output: Rollout assumptions"
+      ]
+    },
+    {
+      "id": "nd_23",
+      "label": "Simulation & Modeling",
+      "shape": "rectangle",
+      "sequence": 23,
+      "phaseId": "ph_2",
+      "details": [
+        "Timing: Parallel input",
+        "Operational modeling validates the design.",
+        "Modeling tests program logic before it is hardened into a formal plan.",
+        "Output: Scenario results",
+        "Output: Operational validation"
+      ]
+    },
+    {
+      "id": "nd_24",
+      "label": "Delivery Plan Development",
+      "shape": "cylinder",
+      "sequence": 24,
+      "phaseId": "ph_2",
+      "details": [
+        "Timing: 6–12 months",
+        "The delivery office converts the design package into a formal delivery plan.",
+        "The package develops staffing tables, equipment lists, phasing, training pathways, and site details.",
+        "Output: Staffing plan development",
+        "Output: Equipment and tooling tables",
+        "Output: Phasing schedule"
+      ]
+    },
+    {
+      "id": "nd_29",
+      "label": "Design Authority Approval",
+      "shape": "diamond",
+      "sequence": 29,
+      "phaseId": "ph_2",
+      "details": [
+        "Timing: Decision point",
+        "Approves delivery-plan readiness for portfolio submission.",
+        "This is the final design-owned readiness check before the annual portfolio review cycle.",
+        "Output: Approve for portfolio review",
+        "Output: Refine delivery plan"
+      ]
+    },
+    {
+      "id": "nd_30",
+      "label": "Portfolio Review Submission Package",
+      "shape": "multidocument",
+      "sequence": 30,
+      "phaseId": "ph_3",
+      "details": [
+        "Timing: Annual review cycle",
+        "The delivery plan enters the annual portfolio review panel.",
+        "The package moves the design into enterprise-wide demand and resourcing analysis.",
+        "Output: Review package",
+        "Output: Panel entry"
+      ]
+    },
+    {
+      "id": "nd_31",
+      "label": "Portfolio Review Stage 1 — Demand Analysis",
+      "shape": "subroutine",
+      "sequence": 31,
+      "phaseId": "ph_3",
+      "details": [
+        "Timing: 6–9 months",
+        "Conduct demand and scenario-based resourcing analysis.",
+        "Stage 1 applies allocation rules, scenarios, risk assessment, and cross-portfolio inputs.",
+        "Output: Demand analysis",
+        "Output: Risk assessment"
+      ]
+    },
+    {
+      "id": "nd_35",
+      "label": "Independent Audit Review",
+      "shape": "rectangle",
+      "sequence": 35,
+      "phaseId": "ph_3",
+      "details": [
+        "Timing: Annual",
+        "A structured independent review audits the portfolio.",
+        "Audit findings can inform review analysis and portfolio decisions.",
+        "Output: Audit findings",
+        "Output: Portfolio review"
+      ]
+    },
+    {
+      "id": "nd_36",
+      "label": "Portfolio Review Stage 2 — Resourcing Analysis",
+      "shape": "subroutine",
+      "sequence": 36,
+      "phaseId": "ph_3",
+      "details": [
+        "Timing: 6–9 months",
+        "Assess resourcing and supportability.",
+        "Stage 2 matches demand to options and tests staffing, tooling, support, training, and siting feasibility.",
+        "Output: Supportability assessment",
+        "Output: Trade-off validation"
+      ]
+    },
+    {
+      "id": "nd_40",
+      "label": "Executive Committee Approval",
+      "shape": "diamond",
+      "sequence": 40,
+      "phaseId": "ph_3",
+      "details": [
+        "Timing: Decision point",
+        "Final portfolio approval through the senior decision process.",
+        "The decision advances the plan into the budget cycle, defers it, or returns it for refinement.",
+        "Output: Approve for budget cycle",
+        "Output: Defer to next cycle"
+      ]
+    },
+    {
+      "id": "nd_41",
+      "label": "Budget Cycle — Planning Phase",
+      "shape": "subroutine",
+      "sequence": 41,
+      "phaseId": "ph_4",
+      "details": [
+        "Timing: 6–12 months",
+        "Integrate the approved design into the annual plan and long-range planning.",
+        "Planning translates the approved design into the programming context.",
+        "Output: Annual plan alignment",
+        "Output: Long-range plan"
+      ]
+    },
+    {
+      "id": "nd_42",
+      "label": "Budget Cycle — Programming Phase",
+      "shape": "subroutine",
+      "sequence": 42,
+      "phaseId": "ph_4",
+      "details": [
+        "Timing: 12–18 months",
+        "Develop the multi-year program and coordinate it.",
+        "Programming builds the five-year program for submission through the budget cycle.",
+        "Output: Program position",
+        "Output: Finance submission"
+      ]
+    },
+    {
+      "id": "nd_43",
+      "label": "Budget Cycle — Budgeting Phase",
+      "shape": "subroutine",
+      "sequence": 43,
+      "phaseId": "ph_4",
+      "details": [
+        "Timing: 12–18 months",
+        "Develop the budget request and its justification.",
+        "Budgeting turns the programmed plan into a request for authorization and funding.",
+        "Output: Budget justification",
+        "Output: Funding request"
+      ]
+    },
+    {
+      "id": "nd_44",
+      "label": "Board Authorization & Funding Release",
+      "shape": "diamond",
+      "sequence": 44,
+      "phaseId": "ph_4",
+      "details": [
+        "Timing: Decision point",
+        "Determines whether the organizational change is funded.",
+        "Without authorization and released funding, the change re-enters the programming cycle.",
+        "Output: Funded execution",
+        "Output: Re-cycle if unfunded"
+      ]
+    },
+    {
+      "id": "nd_45",
+      "label": "Rollout Execution",
+      "shape": "trapezoid",
+      "sequence": 45,
+      "phaseId": "ph_5",
+      "details": [
+        "Timing: 12–36 months to initial rollout",
+        "Execute site, staffing, equipment, and facilities actions.",
+        "Execution turns the design into delivered structure through publication, ordering, rollout, siting, and facilities work.",
+        "Output: Rollout execution",
+        "Output: Delivered structure"
+      ]
+    },
+    {
+      "id": "nd_49",
+      "label": "Pathfinder Site Early Adoption",
+      "shape": "circle",
+      "sequence": 49,
+      "phaseId": "ph_5",
+      "details": [
+        "Timing: Pathfinder activity",
+        "A pilot site adopts the change before full rollout.",
+        "Pathfinder lessons feed back to design, standards, and training.",
+        "Output: Operational lessons",
+        "Output: Design feedback"
+      ]
+    },
+    {
+      "id": "nd_50",
+      "label": "Initial Rollout Complete",
+      "shape": "rounded",
+      "sequence": 50,
+      "phaseId": "ph_5",
+      "details": [
+        "Timing: Milestone",
+        "The site is operating with its core functions.",
+        "Initial rollout marks the first usable delivered outcome.",
+        "Output: Initial rollout"
+      ]
+    },
+    {
+      "id": "nd_51",
+      "label": "Full Rollout Complete",
+      "shape": "stadium",
+      "sequence": 51,
+      "phaseId": "ph_5",
+      "details": [
+        "Timing: 5–8 years from concept",
+        "The program is fully staffed, equipped, and trained.",
+        "Full rollout is the end state of this example's critical path.",
+        "Output: Full rollout"
+      ]
+    },
+    {
+      "id": "nd_52",
+      "label": "Annual Portfolio Council",
+      "shape": "cloud",
+      "sequence": 52,
+      "phaseId": "ph_6",
+      "details": [
+        "Timing: Annual",
+        "Synchronizes the Confirm, Lock, and Plan horizons.",
+        "The council coordinates review status, finalization windows, future concepts, delivery-plan development, and pathfinder feedback.",
+        "Output: Horizon synchronization",
+        "Output: Cross-cycle alignment"
+      ]
+    },
+    {
+      "id": "nd_56",
+      "label": "Program Oversight Board",
+      "shape": "cloud",
+      "sequence": 56,
+      "phaseId": "ph_6",
+      "details": [
+        "Timing: Continuous",
+        "Coordinates planned change, pathfinder work, and concept-driven change.",
+        "The oversight layer connects piloting, design, field feedback, and synchronization events.",
+        "Output: Oversight",
+        "Output: Synchronization control"
+      ]
+    }
+  ],
+  "substeps": [
+    {
+      "id": "nd_5",
+      "parentId": "nd_4",
+      "label": "Timing — 6–12 months",
+      "shape": "callout",
+      "order": 1
+    },
+    {
+      "id": "nd_6",
+      "parentId": "nd_4",
+      "label": "Output — Initial business requirements",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_7",
+      "parentId": "nd_4",
+      "label": "Output — Conceptual program design",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_10",
+      "parentId": "nd_9",
+      "label": "Timing — Event based",
+      "shape": "callout",
+      "order": 1
+    },
+    {
+      "id": "nd_11",
+      "parentId": "nd_9",
+      "label": "Output — Pilot findings",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_12",
+      "parentId": "nd_9",
+      "label": "Output — Readiness evidence",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_17",
+      "parentId": "nd_16",
+      "label": "Timing — 12–18 months",
+      "shape": "callout",
+      "order": 1
+    },
+    {
+      "id": "nd_18",
+      "parentId": "nd_16",
+      "label": "Output — Impact analysis",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_19",
+      "parentId": "nd_16",
+      "label": "Output — Design recommendation",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_25",
+      "parentId": "nd_24",
+      "label": "Timing — 6–12 months",
+      "shape": "callout",
+      "order": 1
+    },
+    {
+      "id": "nd_26",
+      "parentId": "nd_24",
+      "label": "Output — Staffing plan development",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_27",
+      "parentId": "nd_24",
+      "label": "Output — Equipment and tooling tables",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_28",
+      "parentId": "nd_24",
+      "label": "Output — Phasing schedule",
+      "shape": "rectangle",
+      "order": 4
+    },
+    {
+      "id": "nd_32",
+      "parentId": "nd_31",
+      "label": "Timing — 6–9 months",
+      "shape": "callout",
+      "order": 1
+    },
+    {
+      "id": "nd_33",
+      "parentId": "nd_31",
+      "label": "Output — Demand analysis",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_34",
+      "parentId": "nd_31",
+      "label": "Output — Risk assessment",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_37",
+      "parentId": "nd_36",
+      "label": "Timing — 6–9 months",
+      "shape": "callout",
+      "order": 1
+    },
+    {
+      "id": "nd_38",
+      "parentId": "nd_36",
+      "label": "Output — Supportability assessment",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_39",
+      "parentId": "nd_36",
+      "label": "Output — Trade-off validation",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_46",
+      "parentId": "nd_45",
+      "label": "Timing — 12–36 months to initial rollout",
+      "shape": "callout",
+      "order": 1
+    },
+    {
+      "id": "nd_47",
+      "parentId": "nd_45",
+      "label": "Output — Rollout execution",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_48",
+      "parentId": "nd_45",
+      "label": "Output — Delivered structure",
+      "shape": "rectangle",
+      "order": 3
+    },
+    {
+      "id": "nd_53",
+      "parentId": "nd_52",
+      "label": "Timing — Annual",
+      "shape": "callout",
+      "order": 1
+    },
+    {
+      "id": "nd_54",
+      "parentId": "nd_52",
+      "label": "Output — Horizon synchronization",
+      "shape": "rectangle",
+      "order": 2
+    },
+    {
+      "id": "nd_55",
+      "parentId": "nd_52",
+      "label": "Output — Cross-cycle alignment",
+      "shape": "rectangle",
+      "order": 3
+    }
+  ],
+  "connections": [
+    {
+      "id": "cn_1",
+      "sourceId": "nd_1",
+      "targetId": "nd_4",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_2",
+      "sourceId": "nd_2",
+      "targetId": "nd_4",
+      "label": "informs",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "support-lane"
+      }
+    },
+    {
+      "id": "cn_3",
+      "sourceId": "nd_3",
+      "targetId": "nd_4",
+      "label": "guides priorities",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "support-lane"
+      }
+    },
+    {
+      "id": "cn_4",
+      "sourceId": "nd_4",
+      "targetId": "nd_8",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_5",
+      "sourceId": "nd_8",
+      "targetId": "nd_9",
+      "label": "Approved — pilot",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_6",
+      "sourceId": "nd_8",
+      "targetId": "nd_1",
+      "label": "Disapproved — return",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_7",
+      "sourceId": "nd_9",
+      "targetId": "nd_13",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_8",
+      "sourceId": "nd_13",
+      "targetId": "nd_16",
+      "label": "Validated — handoff",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_9",
+      "sourceId": "nd_13",
+      "targetId": "nd_4",
+      "label": "Refine business case",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_10",
+      "sourceId": "nd_14",
+      "targetId": "nd_16",
+      "label": "contributes",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "support-lane"
+      }
+    },
+    {
+      "id": "cn_11",
+      "sourceId": "nd_15",
+      "targetId": "nd_16",
+      "label": "assesses",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "support-lane"
+      }
+    },
+    {
+      "id": "cn_12",
+      "sourceId": "nd_16",
+      "targetId": "nd_20",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_13",
+      "sourceId": "nd_20",
+      "targetId": "nd_24",
+      "label": "Approved — convert",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_14",
+      "sourceId": "nd_20",
+      "targetId": "nd_14",
+      "label": "Refine impact analysis",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_15",
+      "sourceId": "nd_21",
+      "targetId": "nd_24",
+      "label": "training input",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "support-lane"
+      }
+    },
+    {
+      "id": "cn_16",
+      "sourceId": "nd_22",
+      "targetId": "nd_24",
+      "label": "procurement input",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "support-lane"
+      }
+    },
+    {
+      "id": "cn_17",
+      "sourceId": "nd_23",
+      "targetId": "nd_24",
+      "label": "modeling input",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "support-lane"
+      }
+    },
+    {
+      "id": "cn_18",
+      "sourceId": "nd_24",
+      "targetId": "nd_29",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_19",
+      "sourceId": "nd_29",
+      "targetId": "nd_30",
+      "label": "Approved — submit",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_20",
+      "sourceId": "nd_29",
+      "targetId": "nd_23",
+      "label": "Refine delivery plan",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_21",
+      "sourceId": "nd_30",
+      "targetId": "nd_31",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_22",
+      "sourceId": "nd_35",
+      "targetId": "nd_31",
+      "label": "informs",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_23",
+      "sourceId": "nd_31",
+      "targetId": "nd_36",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_24",
+      "sourceId": "nd_36",
+      "targetId": "nd_40",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_25",
+      "sourceId": "nd_40",
+      "targetId": "nd_41",
+      "label": "Approved — budget cycle",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_26",
+      "sourceId": "nd_40",
+      "targetId": "nd_36",
+      "label": "Deferred — next cycle",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_27",
+      "sourceId": "nd_41",
+      "targetId": "nd_42",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_28",
+      "sourceId": "nd_42",
+      "targetId": "nd_43",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_29",
+      "sourceId": "nd_43",
+      "targetId": "nd_44",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_30",
+      "sourceId": "nd_44",
+      "targetId": "nd_45",
+      "label": "Funded — execute",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_31",
+      "sourceId": "nd_44",
+      "targetId": "nd_42",
+      "label": "Unfunded — recycle",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_32",
+      "sourceId": "nd_45",
+      "targetId": "nd_50",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_33",
+      "sourceId": "nd_50",
+      "targetId": "nd_51",
+      "label": "",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thick",
+        "corridor": "reserved"
+      }
+    },
+    {
+      "id": "cn_34",
+      "sourceId": "nd_45",
+      "targetId": "nd_49",
+      "label": "may designate",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "support-lane"
+      }
+    },
+    {
+      "id": "cn_35",
+      "sourceId": "nd_49",
+      "targetId": "nd_16",
+      "label": "lessons feed back",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_36",
+      "sourceId": "nd_49",
+      "targetId": "nd_15",
+      "label": "standards updates",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_37",
+      "sourceId": "nd_49",
+      "targetId": "nd_21",
+      "label": "training updates",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "normal",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_38",
+      "sourceId": "nd_52",
+      "targetId": "nd_24",
+      "label": "reviews delivery plans",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_39",
+      "sourceId": "nd_52",
+      "targetId": "nd_31",
+      "label": "syncs review cycle",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_40",
+      "sourceId": "nd_52",
+      "targetId": "nd_49",
+      "label": "incorporates feedback",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "outer-side-margin"
+      }
+    },
+    {
+      "id": "cn_41",
+      "sourceId": "nd_2",
+      "targetId": "nd_52",
+      "label": "future concepts",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "support-lane"
+      }
+    },
+    {
+      "id": "cn_42",
+      "sourceId": "nd_56",
+      "targetId": "nd_52",
+      "label": "coordinates",
+      "arrowType": "-->",
+      "routing": {
+        "mode": "auto",
+        "width": "thin",
+        "corridor": "outer-side-margin"
+      }
+    }
+  ],
+  "overrides": {
+    "positions": {},
+    "routes": {}
+  },
+  "nodeStyles": {
+    "nd_1": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_2": {
+      "name": "Synchronization",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_3": {
+      "name": "Synchronization",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_4": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C",
+      "accent": "glow"
+    },
+    "nd_5": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_6": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_7": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_8": {
+      "name": "Decision",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "glow"
+    },
+    "nd_9": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_10": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_11": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_12": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_13": {
+      "name": "Decision",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "glow"
+    },
+    "nd_14": {
+      "name": "Synchronization",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_15": {
+      "name": "Synchronization",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_16": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C",
+      "accent": "glow"
+    },
+    "nd_17": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_18": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_19": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_20": {
+      "name": "Decision",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "glow"
+    },
+    "nd_21": {
+      "name": "Synchronization",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_22": {
+      "name": "Synchronization",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_23": {
+      "name": "Synchronization",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_24": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C",
+      "accent": "glow"
+    },
+    "nd_25": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_26": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_27": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_28": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_29": {
+      "name": "Decision",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "glow"
+    },
+    "nd_30": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_31": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_32": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_33": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_34": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_35": {
+      "name": "Synchronization",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_36": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_37": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_38": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_39": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_40": {
+      "name": "Decision",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "glow"
+    },
+    "nd_41": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_42": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_43": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_44": {
+      "name": "Decision",
+      "role": "warning",
+      "fill": "#FEF3C7",
+      "border": "#F59E0B",
+      "text": "#78350F",
+      "accent": "glow"
+    },
+    "nd_45": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_46": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_47": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_48": {
+      "name": "Primary",
+      "role": "primary",
+      "fill": "#EAF2FF",
+      "border": "#2F6FEB",
+      "text": "#17315C"
+    },
+    "nd_49": {
+      "name": "Rework",
+      "role": "danger",
+      "fill": "#FEF2F2",
+      "border": "#EF4444",
+      "text": "#7F1D1D",
+      "accent": "double"
+    },
+    "nd_50": {
+      "name": "Approved",
+      "role": "success",
+      "fill": "#ECFDF5",
+      "border": "#10B981",
+      "text": "#064E3B",
+      "accent": "double"
+    },
+    "nd_51": {
+      "name": "Approved",
+      "role": "success",
+      "fill": "#ECFDF5",
+      "border": "#10B981",
+      "text": "#064E3B",
+      "accent": "double"
+    },
+    "nd_52": {
+      "name": "Synchronization",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_53": {
+      "name": "Synchronization",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_54": {
+      "name": "Synchronization",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_55": {
+      "name": "Synchronization",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    },
+    "nd_56": {
+      "name": "Synchronization",
+      "role": "muted",
+      "fill": "#F1F5F9",
+      "border": "#94A3B8",
+      "text": "#334155"
+    }
+  },
+  "badges": {
+    "nd_4": "critical",
+    "nd_8": "critical",
+    "nd_13": "critical",
+    "nd_16": "critical",
+    "nd_20": "critical",
+    "nd_24": "critical",
+    "nd_29": "critical",
+    "nd_40": "critical",
+    "nd_44": "critical",
+    "nd_49": "loop",
+    "nd_50": "approved",
+    "nd_51": "approved"
+  },
+  "meta": {
+    "nextIds": {
+      "step": 57,
+      "phase": 7,
+      "connection": 43
+    }
+  },
+  "conversionNotice": null,
+  "legacyMode": false,
+  "legacySource": null,
+  "updatedAt": 1784700000000,
+  "provenance": {
+    "authority": {
+      "title": "Example Capital Project Governance Model (illustrative)"
+    },
+    "rules": [
+      "This diagram is a fictional illustrative example and does not describe any real organization's process.",
+      "Durations are illustrative estimates, not commitments.",
+      "Capital project approval is shown as a distinct pathway that interfaces with, but is not replaced by, the Product Change Request Process.",
+      "Approval, programming, budgeting, authorization and funding release are separate gates; no gate implies the next has occurred."
+    ]
+  }
+}
