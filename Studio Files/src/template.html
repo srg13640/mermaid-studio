@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="data:,">
   <title>Mermaid Studio — Offline Process Diagrams</title>
   <style>/* __MERMAID_STUDIO_CSS__ */</style>
@@ -52,6 +52,15 @@
       </div>
 
       <div class="topbar-right">
+        <button type="button" class="topbar-icon-btn local-only-control" id="ai-studio-btn" title="Generate editable diagram JSON with your local AI" hidden>
+          <span>Local AI</span>
+        </button>
+        <button type="button" class="topbar-icon-btn local-only-control" id="workspace-open-btn" title="Open a saved diagram from the diagrams folder" hidden>
+          <span>Workspace</span>
+        </button>
+        <button type="button" class="topbar-icon-btn local-only-control" id="workspace-save-btn" title="Save this diagram directly into the diagrams folder" hidden>
+          <span>Save to Folder</span>
+        </button>
         <!-- File Management Options -->
         <button type="button" class="topbar-icon-btn" id="open-file-btn" title="Open diagram file (.mmd or .json) from your local folder">
           <span>📂 Open</span>
@@ -482,8 +491,53 @@
     </footer>
   </div>
 
+  <!-- First-run guide: keeps the powerful editor available, but gives new users
+       one clear way to begin before they meet the full toolset. -->
+  <section class="welcome-screen" id="welcome-screen" aria-labelledby="welcome-title" hidden>
+    <div class="welcome-topbar">
+      <div class="brand" aria-label="Mermaid Studio">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="welcome-brand-name">Mermaid Studio</span>
+      </div>
+      <button class="welcome-quiet-action" id="welcome-open-file-btn" type="button">Open a diagram</button>
+    </div>
+    <main class="welcome-main">
+      <p class="welcome-kicker">WELCOME TO MERMAID STUDIO</p>
+      <h1 id="welcome-title">What would you like to map?</h1>
+      <p class="welcome-intro">Describe a process, workflow, or decision in plain language. You can change every detail later.</p>
+
+      <label class="welcome-prompt-label" for="welcome-prompt">Your diagram idea</label>
+      <textarea id="welcome-prompt" class="welcome-prompt" rows="9" maxlength="50000" placeholder="Describe what you want to map. You can paste detailed notes, requirements, or a long process description here."></textarea>
+      <div class="welcome-source-row">
+        <button class="welcome-source-button" id="welcome-source-button" type="button" disabled>📎 Attach source file</button>
+        <span id="welcome-source-state">Word, PowerPoint, Excel, PDF, text, and OpenDocument files · up to 30 MB</span>
+      </div>
+      <button class="welcome-primary" id="welcome-create-btn" type="button">Generate diagram JSON</button>
+      <p class="welcome-ai-state" id="welcome-ai-state" role="status">Checking the local workspace…</p>
+
+      <section class="welcome-examples" aria-labelledby="welcome-example-title">
+        <h2 id="welcome-example-title">Try an example</h2>
+        <button class="welcome-example" type="button" data-welcome-example="Order fulfillment from customer purchase to delivery">Order fulfillment from customer purchase to delivery</button>
+        <button class="welcome-example" type="button" data-welcome-example="New employee onboarding process">New employee onboarding process</button>
+        <button class="welcome-example" type="button" data-welcome-example="Decide whether to build or buy new software">Decide whether to build or buy new software</button>
+      </section>
+
+      <button class="welcome-template-link" id="welcome-template-btn" type="button">Start with a template instead</button>
+
+      <div class="welcome-steps" aria-label="How Mermaid Studio works">
+        <div><strong>1. Describe</strong><span>Tell us what you want to map</span></div>
+        <div><strong>2. Arrange</strong><span>Add and connect steps visually</span></div>
+        <div><strong>3. Export</strong><span>Save a file, PNG, SVG, or PDF</span></div>
+      </div>
+      <button class="welcome-editor-link" id="welcome-editor-btn" type="button">I know my way around — open the editor</button>
+      <p class="welcome-offline">Works completely offline. Your diagrams stay on this device.</p>
+    </main>
+  </section>
+
   <!-- Hidden File Input for Open File -->
   <input type="file" id="import-file-input" accept=".mmd,.json,.txt,.mermaid" hidden>
+  <input type="file" id="welcome-source-input" accept=".txt,.md,.markdown,.csv,.tsv,.json,.yaml,.yml,.html,.htm,.xml,.rtf,.doc,.docx,.pptx,.pptm,.ppsx,.potx,.xlsx,.xlsm,.xltx,.pdf,.odt,.ods,.odp" hidden>
+  <input type="file" id="ai-source-input" accept=".txt,.md,.markdown,.csv,.tsv,.json,.yaml,.yml,.html,.htm,.xml,.rtf,.doc,.docx,.pptx,.pptm,.ppsx,.potx,.xlsx,.xlsm,.xltx,.pdf,.odt,.ods,.odp" hidden>
 
   <!-- Create New Diagram Dialog -->
   <dialog id="new-diagram-dialog" class="studio-dialog">
@@ -515,6 +569,87 @@
         <button type="submit" class="primary">Create Diagram</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- Local AI creates a reviewable semantic JSON outline. Nothing enters the
+       renderer until the user explicitly imports it through the Studio validator. -->
+  <dialog id="ai-studio-dialog" class="studio-dialog studio-dialog-wide">
+    <div class="dialog-header">
+      <div>
+        <strong>Local AI Diagram Assistant</strong>
+        <small id="ai-model-state">Checking Ollama…</small>
+      </div>
+      <button type="button" class="close-dialog-btn" id="ai-close-x" aria-label="Close local AI assistant">×</button>
+    </div>
+    <div class="dialog-body ai-dialog-body">
+      <label class="vb-field full-width">
+        <span>What should the diagram show?</span>
+        <textarea id="ai-prompt" class="ai-prompt-input" rows="10" maxlength="50000" placeholder="Describe the process, decision, or mind map in plain language. Leave this blank if the attached file contains everything Gemma needs."></textarea>
+      </label>
+      <section class="ai-source-panel" aria-labelledby="ai-source-title">
+        <div class="ai-source-copy">
+          <strong id="ai-source-title">Optional source file</strong>
+          <span id="ai-source-state">Attach Word, PowerPoint, Excel, PDF, text, or OpenDocument material for Gemma to analyze locally.</span>
+        </div>
+        <div class="ai-source-actions">
+          <button type="button" class="tool-button" id="ai-source-button">📎 Attach file</button>
+          <button type="button" class="tool-button" id="ai-source-remove" hidden>Remove</button>
+        </div>
+      </section>
+      <details class="ai-source-preview" id="ai-source-preview" hidden>
+        <summary>Preview extracted text sent to Gemma</summary>
+        <pre id="ai-source-preview-text"></pre>
+      </details>
+      <div class="ai-context-grid">
+        <label class="vb-field">
+          <span>Generation mode</span>
+          <select id="ai-mode">
+            <option value="new">Create a new diagram</option>
+            <option value="revise">Revise the current diagram</option>
+          </select>
+        </label>
+        <label class="vb-field">
+          <span>Optional workspace reference</span>
+          <select id="ai-reference">
+            <option value="">No reference diagram</option>
+          </select>
+        </label>
+      </div>
+      <div class="ai-generation-state" id="ai-generation-state" role="status">
+        The model produces JSON first. Review or edit it, then import it into the renderer.
+      </div>
+      <label class="vb-field full-width">
+        <span>Generated diagram JSON</span>
+        <textarea id="ai-json-output" class="ai-json-output" rows="14" spellcheck="false" placeholder="Generated JSON will appear here."></textarea>
+      </label>
+      <div class="ai-warning-list" id="ai-warning-list" hidden></div>
+    </div>
+    <div class="dialog-footer ai-dialog-footer">
+      <button type="button" class="tool-button" id="ai-close-btn">Close</button>
+      <button type="button" class="tool-button" id="ai-generate-btn">Generate JSON</button>
+      <button type="button" class="primary" id="ai-import-btn" disabled>Import into Renderer</button>
+    </div>
+  </dialog>
+
+  <!-- Workspace browser is deliberately scoped to diagrams/*.studio.json. -->
+  <dialog id="workspace-dialog" class="studio-dialog studio-dialog-wide">
+    <div class="dialog-header">
+      <div>
+        <strong>Diagram Workspace</strong>
+        <small>Files inside the diagrams folder</small>
+      </div>
+      <button type="button" class="close-dialog-btn" id="workspace-close-x" aria-label="Close diagram workspace">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="workspace-file-list" id="workspace-file-list">
+        <p class="workspace-empty">Loading diagrams…</p>
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <span class="workspace-current-path" id="workspace-current-path">Current diagram is not linked to a workspace file.</span>
+      <button type="button" class="tool-button" id="workspace-refresh-btn">Refresh</button>
+      <button type="button" class="tool-button" id="workspace-close-btn">Close</button>
+    </div>
   </dialog>
 
   <!-- Double-Click Edit Node Dialog -->

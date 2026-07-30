@@ -2,7 +2,23 @@
 
 ## Start here
 
-Double-click **`Mermaid Studio.html`**. It is the finished app: one self-contained HTML file with Mermaid, CodeMirror, fonts, CSS, JavaScript, and badge artwork embedded inside it. There is no installer, server, terminal command, account, or network dependency.
+For the full local workspace, go up one folder and double-click
+**`Start Mermaid Studio.command`**.
+It builds the current app, starts the private loopback server, opens the browser,
+and connects the editor to the `diagrams/` folder and local Ollama model.
+From Terminal in this folder, **`npm start`** performs the same build-and-start
+sequence.
+
+The local assistant accepts up to 50,000 characters of typed instructions and
+can extract up to 180,000 characters from an explicitly attached source file.
+`scripts/source-extractors.mjs` handles text/HTML, Word, PowerPoint, Excel, PDF,
+RTF, and OpenDocument formats in memory; the upload route caps files at 30 MB
+and guards compressed expansion before passing extracted text to Ollama.
+
+The generated **`Mermaid Studio.html`** remains the standalone fallback: one
+self-contained HTML file with Mermaid, CodeMirror, fonts, CSS, JavaScript, and
+badge artwork embedded inside it. In that mode there is no account, sign-in, or
+external network dependency.
 
 Your working state is saved locally by the browser. **Fix Spacing** repairs only genuine collisions and refreshes routes; **Auto layout** (a confirmable, one-step-undoable action) removes manual node positions and connection bend offsets and returns to the pure computed arrangement — neither changes your steps, phases, or connections.
 

@@ -1,0 +1,9 @@
+Request Review Workflow
+
+1. An author submits a request package.
+2. Intake staff verify that all required fields and attachments are present.
+3. If the package is incomplete, intake returns it to the author for correction.
+4. If the package is complete, the review board evaluates it.
+5. The review board may reject the request with reasons or approve it.
+6. Approved requests receive a registry identifier, are published, and are archived.
+7. Rejected requests may be revised and resubmitted by the author.

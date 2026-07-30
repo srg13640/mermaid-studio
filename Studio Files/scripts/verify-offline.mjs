@@ -37,7 +37,7 @@ const cssUrls = Array.from(css.matchAll(/url\(([^)]+)\)/gi), match => match[1].t
 check(cssUrls.every(url => /^(?:data:|blob:|#)/i.test(url)), "all CSS assets are embedded data URLs");
 check((css.match(/@font-face/gi) || []).length >= 3, "three bundled font families are present");
 check(css.includes("data:font/woff2;base64,"), "font binaries are embedded in the HTML");
-check(html.includes("connect-src 'none'"), "content policy blocks network connections");
+check(html.includes("connect-src 'self'"), "content policy limits connections to the local Studio origin");
 check(html.includes("flowchart TD"), "the app contains a ready-to-render example");
 check(
   html.includes("product-change-request-process-v1")
@@ -50,6 +50,19 @@ check(html.includes("ms-badge") && html.includes("warning") && html.includes("st
 check(html.includes("Save PNG") && html.includes("Save SVG"), "image export controls are bundled");
 check(html.includes("print-pdf") && html.includes("300 DPI") && html.includes("rasterDpi"), "vector PDF print path and 300-DPI PNG metadata are bundled");
 check(html.includes("topbar-new-btn") && html.includes("new-diagram-dialog"), "new diagram flow controls are bundled");
+check(
+  html.includes("ai-studio-dialog")
+    && html.includes("workspace-dialog")
+    && html.includes("workspace-save-btn"),
+  "optional local-AI and diagram-workspace controls are bundled"
+);
+check(
+  html.includes("welcome-source-button")
+    && html.includes("ai-source-button")
+    && html.includes("ai-source-preview")
+    && html.includes('maxlength="50000"'),
+  "expanded AI instructions and local source-file attachment controls are bundled"
+);
 check(html.includes("inspector-link-content") && html.includes("ms-link-hit-path") && html.includes("ms-route-handle"), "connection inspection and routing controls are bundled");
 check(html.includes("diagram-canvas-wrapper") && html.includes("canvas-zoom-controls") && html.includes("Full Canvas"), "canvas navigation and viewport controls are bundled");
 check(html.includes("zoom-fit-canvas-btn") && html.includes("zoom-reset-btn"), "fit and percentage reset controls are bundled");

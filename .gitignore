@@ -20,8 +20,8 @@ lite/.build/
 # The filenames contain spaces and parentheses; both are literal in gitignore
 # patterns, so the explicit paths below match exactly. The trailing glob is a
 # belt-and-braces catch for any future build variant.
-/Mermaid Studio.html
-/lite/Mermaid Studio (Lite).html
+/Studio Files/Mermaid Studio.html
+/Studio Files/lite/Mermaid Studio (Lite).html
 Mermaid Studio*.html
 
 # ---- Local-only source material (never publish) ----
@@ -33,6 +33,15 @@ Mermaid Studio*.html
 *.doc
 *.dotx
 *.pdf
+
+# Diagrams saved from the local workspace are personal working files by default.
+# Keep only the two generic examples in the public repository.
+/Studio Files/diagrams/*.studio.json
+!/Studio Files/diagrams/Capital-Project-Approval-Process.studio.json
+!/Studio Files/diagrams/Product-Change-Request-Process.studio.json
+
+# Local generators for private working diagrams.
+/Studio Files/scripts/emit-army-concept-creation-*.mjs
 
 # ---- Archives ----
 # Snapshot zips of earlier builds; they embed superseded example content.
@@ -52,7 +61,7 @@ lite/Archive.zip
 *.jpeg
 *.gif
 *.webp
-!docs/screenshot.png
+!Studio Files/docs/screenshot.png
 
 # ---- OS / editor cruft ----
 # .DS_Store retains old directory and file names in its binary payload.
@@ -68,6 +77,7 @@ Thumbs.db
 *~
 
 # ---- Logs & local environment ----
+.mermaid-studio/
 npm-debug.log*
 yarn-error.log*
 .env

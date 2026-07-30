@@ -1341,6 +1341,9 @@ const els = {
   openFileBtn: document.querySelector("#open-file-btn"),
   saveFileBtn: document.querySelector("#save-file-btn"),
   exportMermaidBtn: document.querySelector("#export-mermaid-btn"),
+  aiStudioBtn: document.querySelector("#ai-studio-btn"),
+  workspaceOpenBtn: document.querySelector("#workspace-open-btn"),
+  workspaceSaveBtn: document.querySelector("#workspace-save-btn"),
   importFileInput: document.querySelector("#import-file-input"),
   saveState: document.querySelector("#save-state"),
   stats: document.querySelector("#diagram-stats"),
@@ -1454,6 +1457,44 @@ const els = {
   newDialogTemplate: document.querySelector("#new-dialog-template"),
   newDialogCancelBtn: document.querySelector("#new-dialog-cancel-btn"),
   closeNewDialogX: document.querySelector("#close-new-dialog-x"),
+
+  // First-run guide
+  welcomeScreen: document.querySelector("#welcome-screen"),
+  welcomePrompt: document.querySelector("#welcome-prompt"),
+  welcomeCreateBtn: document.querySelector("#welcome-create-btn"),
+  welcomeTemplateBtn: document.querySelector("#welcome-template-btn"),
+  welcomeEditorBtn: document.querySelector("#welcome-editor-btn"),
+  welcomeOpenFileBtn: document.querySelector("#welcome-open-file-btn"),
+  welcomeAiState: document.querySelector("#welcome-ai-state"),
+  welcomeSourceButton: document.querySelector("#welcome-source-button"),
+  welcomeSourceInput: document.querySelector("#welcome-source-input"),
+  welcomeSourceState: document.querySelector("#welcome-source-state"),
+
+  aiDialog: document.querySelector("#ai-studio-dialog"),
+  aiModelState: document.querySelector("#ai-model-state"),
+  aiPrompt: document.querySelector("#ai-prompt"),
+  aiMode: document.querySelector("#ai-mode"),
+  aiReference: document.querySelector("#ai-reference"),
+  aiGenerationState: document.querySelector("#ai-generation-state"),
+  aiJsonOutput: document.querySelector("#ai-json-output"),
+  aiWarningList: document.querySelector("#ai-warning-list"),
+  aiGenerateBtn: document.querySelector("#ai-generate-btn"),
+  aiImportBtn: document.querySelector("#ai-import-btn"),
+  aiCloseBtn: document.querySelector("#ai-close-btn"),
+  aiCloseX: document.querySelector("#ai-close-x"),
+  aiSourceButton: document.querySelector("#ai-source-button"),
+  aiSourceInput: document.querySelector("#ai-source-input"),
+  aiSourceRemove: document.querySelector("#ai-source-remove"),
+  aiSourceState: document.querySelector("#ai-source-state"),
+  aiSourcePreview: document.querySelector("#ai-source-preview"),
+  aiSourcePreviewText: document.querySelector("#ai-source-preview-text"),
+
+  workspaceDialog: document.querySelector("#workspace-dialog"),
+  workspaceFileList: document.querySelector("#workspace-file-list"),
+  workspaceCurrentPath: document.querySelector("#workspace-current-path"),
+  workspaceRefreshBtn: document.querySelector("#workspace-refresh-btn"),
+  workspaceCloseBtn: document.querySelector("#workspace-close-btn"),
+  workspaceCloseX: document.querySelector("#workspace-close-x"),
 
   editDialog: document.querySelector("#edit-node-dialog"),
   editForm: document.querySelector("#edit-node-form"),
@@ -1574,6 +1615,15 @@ const app = {
   zoomScale: 1.0,
   panX: 0,
   panY: 0,
+  localServer: false,
+  localAiReady: false,
+  localModel: null,
+  workspacePath: null,
+  workspaceDiagrams: [],
+  aiOutline: null,
+  aiSource: null,
+  sourceFileAccept: "",
+  maxSourceFileBytes: 30 * 1024 * 1024,
   // Signature of the last screen-reader-announced selection state, so the
   // aria-live region only speaks on genuine selection changes (not on every
   // re-render that passes through updateSelectionUi).
@@ -1733,6 +1783,458 @@ function toast(message, tone = "") {
   item.textContent = message;
   els.toastStack.appendChild(item);
   setTimeout(() => item.remove(), 2600);
+}
+
+function canUseLocalWorkspace() {
+  return window.location.protocol === "http:"
+    && ["127.0.0.1", "localhost"].includes(window.location.hostname);
+}
+
+async function studioApi(route, options = {}) {
+  const response = await fetch(route, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(options.headers || {})
+    }
+  });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok || body.ok === false) throw new Error(body.error || `Workspace returned HTTP ${response.status}`);
+  return body;
+}
+
+function updateWorkspacePath(path = null) {
+  app.workspacePath = path || null;
+  if (els.workspaceCurrentPath) {
+    els.workspaceCurrentPath.textContent = app.workspacePath
+      ? `Current file: diagrams/${app.workspacePath}`
+      : "Current diagram is not linked to a workspace file.";
+  }
+  if (els.workspaceSaveBtn) {
+    els.workspaceSaveBtn.title = app.workspacePath
+      ? `Update diagrams/${app.workspacePath}`
+      : "Save this diagram directly into the diagrams folder";
+  }
+}
+
+function refreshAiReferenceOptions() {
+  if (!els.aiReference) return;
+  const selected = els.aiReference.value;
+  els.aiReference.innerHTML = "";
+  const none = document.createElement("option");
+  none.value = "";
+  none.textContent = "No reference diagram";
+  els.aiReference.appendChild(none);
+  app.workspaceDiagrams.filter(item => !item.invalid).forEach(item => {
+    const option = document.createElement("option");
+    option.value = item.path;
+    option.textContent = item.title;
+    els.aiReference.appendChild(option);
+  });
+  if (app.workspaceDiagrams.some(item => item.path === selected && !item.invalid)) {
+    els.aiReference.value = selected;
+  }
+}
+
+function renderWorkspaceFiles() {
+  if (!els.workspaceFileList) return;
+  els.workspaceFileList.innerHTML = "";
+  if (!app.workspaceDiagrams.length) {
+    const empty = document.createElement("p");
+    empty.className = "workspace-empty";
+    empty.textContent = "No saved diagrams yet. Use “Save to Folder” to create the first one.";
+    els.workspaceFileList.appendChild(empty);
+    return;
+  }
+  app.workspaceDiagrams.forEach(item => {
+    const row = document.createElement("div");
+    row.className = `workspace-file-row${item.invalid ? " invalid" : ""}`;
+    const copy = document.createElement("div");
+    copy.className = "workspace-file-copy";
+    const title = document.createElement("strong");
+    title.textContent = item.title;
+    const detail = document.createElement("small");
+    detail.textContent = item.invalid
+      ? `${item.path} · ${item.error || "Invalid Studio document"}`
+      : `${item.path} · ${item.steps} steps · ${item.connections} connections`;
+    copy.append(title, detail);
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = item.invalid ? "tool-button" : "primary";
+    open.textContent = item.invalid ? "Unavailable" : "Open";
+    open.disabled = Boolean(item.invalid);
+    if (!item.invalid) open.addEventListener("click", () => openWorkspaceDiagram(item.path));
+    row.append(copy, open);
+    els.workspaceFileList.appendChild(row);
+  });
+}
+
+async function refreshWorkspaceFiles() {
+  if (!app.localServer) return;
+  const result = await studioApi("/api/diagrams");
+  app.workspaceDiagrams = result.diagrams || [];
+  renderWorkspaceFiles();
+  refreshAiReferenceOptions();
+}
+
+async function refreshLocalWorkspaceStatus() {
+  if (!canUseLocalWorkspace()) {
+    els.welcomeAiState.textContent = "Standalone mode: start a regular diagram or open a saved file.";
+    els.welcomeAiState.className = "welcome-ai-state unavailable";
+    els.welcomeCreateBtn.textContent = "Start a regular diagram";
+    renderAiSourceState();
+    return;
+  }
+  try {
+    const status = await studioApi("/api/status");
+    app.localServer = true;
+    app.localAiReady = Boolean(status.modelReady);
+    app.localModel = status.model || null;
+    app.sourceFileAccept = status.sourceFileAccept || app.sourceFileAccept;
+    app.maxSourceFileBytes = Number(status.maxSourceFileBytes || app.maxSourceFileBytes);
+    [els.welcomeSourceInput, els.aiSourceInput].forEach(input => {
+      if (input && app.sourceFileAccept) input.accept = app.sourceFileAccept;
+    });
+    renderAiSourceState(app.aiSource ? "attached" : "idle");
+    [els.aiStudioBtn, els.workspaceOpenBtn, els.workspaceSaveBtn].forEach(control => {
+      if (control) control.hidden = false;
+    });
+    if (app.localAiReady) {
+      els.welcomeAiState.textContent = `Local AI ready · ${status.model} · ${status.diagramCount} workspace diagram${status.diagramCount === 1 ? "" : "s"}`;
+      els.welcomeAiState.className = "welcome-ai-state ready";
+      els.welcomeCreateBtn.textContent = "Generate diagram JSON";
+      els.aiModelState.textContent = `${status.model} is running locally`;
+      els.aiGenerateBtn.disabled = false;
+    } else {
+      els.welcomeAiState.textContent = `Workspace ready, but ${status.model} is not available in Ollama.`;
+      els.welcomeAiState.className = "welcome-ai-state unavailable";
+      els.welcomeCreateBtn.textContent = "Start a regular diagram";
+      els.aiModelState.textContent = `${status.model} is not available`;
+      els.aiGenerateBtn.disabled = true;
+    }
+    await refreshWorkspaceFiles();
+  } catch (error) {
+    app.localServer = false;
+    app.localAiReady = false;
+    els.welcomeAiState.textContent = "Local workspace is unavailable. The standalone editor still works.";
+    els.welcomeAiState.className = "welcome-ai-state unavailable";
+    els.welcomeCreateBtn.textContent = "Start a regular diagram";
+    renderAiSourceState();
+  }
+}
+
+async function openWorkspaceDiagram(relativePath) {
+  try {
+    const result = await studioApi(`/api/diagram?path=${encodeURIComponent(relativePath)}`);
+    const converted = coerceToStudioDocument(result.document);
+    if (!converted.ok) throw new Error(converted.error);
+    commitPendingHistory();
+    restoreSnapshot(converted.doc);
+    pushHistory();
+    updateWorkspacePath(result.path);
+    els.workspaceDialog.close();
+    closeWelcome();
+    toast(`Opened diagrams/${result.path}`, "good");
+  } catch (error) {
+    toast(`Could not open workspace diagram: ${error.message}`, "bad");
+  }
+}
+
+async function saveCurrentToWorkspace() {
+  if (!app.localServer) return toast("Start Mermaid Studio with the launcher to save into the diagrams folder.", "bad");
+  try {
+    commitPendingHistory();
+    const result = await studioApi("/api/diagrams/save", {
+      method: "POST",
+      body: JSON.stringify({
+        path: app.workspacePath,
+        document: normalizedSnapshot()
+      })
+    });
+    updateWorkspacePath(result.path);
+    await refreshWorkspaceFiles();
+    toast(`Saved diagrams/${result.path}`, "good");
+  } catch (error) {
+    toast(`Could not save to the workspace: ${error.message}`, "bad");
+  }
+}
+
+async function loadReferenceDocument(relativePath) {
+  if (!relativePath) return null;
+  const result = await studioApi(`/api/diagram?path=${encodeURIComponent(relativePath)}`);
+  return result.document;
+}
+
+function formatFileSize(bytes) {
+  const value = Number(bytes || 0);
+  if (value < 1024) return `${value} B`;
+  if (value < 1024 * 1024) return `${(value / 1024).toFixed(1)} KB`;
+  return `${(value / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function renderAiSourceState(mode = "idle", message = "") {
+  const welcomeRow = els.welcomeSourceState?.closest(".welcome-source-row");
+  const aiPanel = els.aiSourceState?.closest(".ai-source-panel");
+  if (welcomeRow) welcomeRow.className = `welcome-source-row${mode !== "idle" ? ` ${mode}` : ""}`;
+  if (aiPanel) aiPanel.className = `ai-source-panel${mode !== "idle" ? ` ${mode}` : ""}`;
+
+  if (mode === "working" || mode === "bad") {
+    if (els.welcomeSourceState) els.welcomeSourceState.textContent = message;
+    if (els.aiSourceState) els.aiSourceState.textContent = message;
+    if (els.welcomeSourceButton) els.welcomeSourceButton.disabled = mode === "working" || !app.localServer;
+    if (els.aiSourceButton) els.aiSourceButton.disabled = mode === "working" || !app.localServer;
+    return;
+  }
+
+  if (app.aiSource) {
+    const source = app.aiSource;
+    const warning = source.warnings?.length ? ` · ${source.warnings.join(" ")}` : "";
+    const detail = `${source.name} · ${source.kind} · ${formatFileSize(source.bytes)} · ${Number(source.characters || 0).toLocaleString()} characters${source.truncated ? " · limited to local context" : ""}${warning}`;
+    if (els.welcomeSourceState) els.welcomeSourceState.textContent = detail;
+    if (els.aiSourceState) els.aiSourceState.textContent = detail;
+    if (els.welcomeSourceButton) els.welcomeSourceButton.textContent = "📎 Replace source file";
+    if (els.aiSourceButton) els.aiSourceButton.textContent = "📎 Replace file";
+    if (els.aiSourceRemove) els.aiSourceRemove.hidden = false;
+    if (els.aiSourcePreview) els.aiSourcePreview.hidden = false;
+    if (els.aiSourcePreviewText) {
+      const previewLimit = 12000;
+      els.aiSourcePreviewText.textContent = source.text.length > previewLimit
+        ? `${source.text.slice(0, previewLimit)}\n\n…preview shortened; all extracted text will be sent to Gemma.`
+        : source.text;
+    }
+  } else {
+    if (els.welcomeSourceState) {
+      els.welcomeSourceState.textContent = "Word, PowerPoint, Excel, PDF, text, and OpenDocument files · up to 30 MB";
+    }
+    if (els.aiSourceState) {
+      els.aiSourceState.textContent = "Attach Word, PowerPoint, Excel, PDF, text, or OpenDocument material for Gemma to analyze locally.";
+    }
+    if (els.welcomeSourceButton) els.welcomeSourceButton.textContent = "📎 Attach source file";
+    if (els.aiSourceButton) els.aiSourceButton.textContent = "📎 Attach file";
+    if (els.aiSourceRemove) els.aiSourceRemove.hidden = true;
+    if (els.aiSourcePreview) {
+      els.aiSourcePreview.hidden = true;
+      els.aiSourcePreview.open = false;
+    }
+    if (els.aiSourcePreviewText) els.aiSourcePreviewText.textContent = "";
+  }
+  if (els.welcomeSourceButton) els.welcomeSourceButton.disabled = !app.localServer;
+  if (els.aiSourceButton) els.aiSourceButton.disabled = !app.localServer;
+}
+
+function fileAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("The selected file could not be read"));
+    reader.onload = () => {
+      const result = String(reader.result || "");
+      const comma = result.indexOf(",");
+      resolve(comma >= 0 ? result.slice(comma + 1) : result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function attachAiSourceFile(file) {
+  if (!file) return;
+  if (!app.localServer) {
+    renderAiSourceState("bad", "Start Mermaid Studio with its launcher before attaching a source file.");
+    return;
+  }
+  if (file.size > app.maxSourceFileBytes) {
+    renderAiSourceState("bad", `“${file.name}” is ${formatFileSize(file.size)}. Source files are limited to ${formatFileSize(app.maxSourceFileBytes)}.`);
+    return;
+  }
+
+  const previous = app.aiSource;
+  renderAiSourceState("working", `Reading “${file.name}” locally…`);
+  try {
+    const dataBase64 = await fileAsBase64(file);
+    const result = await studioApi("/api/ai/extract", {
+      method: "POST",
+      body: JSON.stringify({
+        name: file.name,
+        mimeType: file.type || "application/octet-stream",
+        dataBase64
+      })
+    });
+    app.aiSource = result.source;
+    renderAiSourceState("attached");
+    els.aiGenerationState.className = "ai-generation-state good";
+    els.aiGenerationState.textContent = `Source ready · ${result.source.name} · ${Number(result.source.characters || 0).toLocaleString()} extracted characters`;
+  } catch (error) {
+    app.aiSource = previous;
+    renderAiSourceState("bad", `Could not read “${file.name}”: ${error.message}`);
+    els.aiGenerationState.className = "ai-generation-state bad";
+    els.aiGenerationState.textContent = `Source extraction failed: ${error.message}`;
+  } finally {
+    if (els.welcomeSourceInput) els.welcomeSourceInput.value = "";
+    if (els.aiSourceInput) els.aiSourceInput.value = "";
+  }
+}
+
+function removeAiSource() {
+  app.aiSource = null;
+  renderAiSourceState();
+  els.aiGenerationState.className = "ai-generation-state";
+  els.aiGenerationState.textContent = "The model produces JSON first. Review or edit it, then import it into the renderer.";
+}
+
+function openAiAssistant(prompt = "") {
+  if (!app.localServer || !app.localAiReady) {
+    toast("The local AI is not ready. Start Mermaid Studio with the launcher and make sure Ollama is running.", "bad");
+    return;
+  }
+  if (prompt) els.aiPrompt.value = prompt;
+  renderAiSourceState(app.aiSource ? "attached" : "idle");
+  els.aiDialog.showModal();
+  els.aiPrompt.focus();
+}
+
+async function generateAiJson() {
+  const prompt = els.aiPrompt.value.trim();
+  if (!prompt && !app.aiSource) {
+    els.aiGenerationState.className = "ai-generation-state bad";
+    els.aiGenerationState.textContent = "Describe the diagram or attach a source file first.";
+    els.aiPrompt.focus();
+    return;
+  }
+  els.aiGenerateBtn.disabled = true;
+  els.aiImportBtn.disabled = true;
+  els.aiGenerationState.className = "ai-generation-state working";
+  els.aiGenerationState.textContent = app.aiSource
+    ? `Reading ${app.aiSource.name} and planning locally with ${app.localModel}…`
+    : `Thinking locally with ${app.localModel}…`;
+  els.aiWarningList.hidden = true;
+  try {
+    const referenceDocument = await loadReferenceDocument(els.aiReference.value);
+    const result = await studioApi("/api/ai/generate", {
+      method: "POST",
+      body: JSON.stringify({
+        prompt,
+        currentDocument: els.aiMode.value === "revise" ? normalizedSnapshot() : null,
+        referenceDocument,
+        sourceDocument: app.aiSource
+      })
+    });
+    app.aiOutline = result.outline;
+    els.aiJsonOutput.value = JSON.stringify(result.outline, null, 2);
+    els.aiImportBtn.disabled = false;
+    const seconds = Math.max(0.1, Number(result.timing?.totalMs || 0) / 1000).toFixed(1);
+    els.aiGenerationState.className = "ai-generation-state good";
+    els.aiGenerationState.textContent = `JSON ready · ${result.outline.nodes.length} nodes · ${result.outline.edges.length} connections${app.aiSource ? ` · from ${app.aiSource.name}` : ""} · ${seconds}s`;
+    if (result.warnings?.length) {
+      els.aiWarningList.hidden = false;
+      els.aiWarningList.textContent = result.warnings.join(" ");
+    }
+  } catch (error) {
+    app.aiOutline = null;
+    els.aiGenerationState.className = "ai-generation-state bad";
+    els.aiGenerationState.textContent = `Generation failed: ${error.message}`;
+  } finally {
+    els.aiGenerateBtn.disabled = !app.localAiReady;
+  }
+}
+
+function documentFromAiOutline(outline, reviseCurrent = false) {
+  if (!outline || !Array.isArray(outline.nodes) || outline.nodes.length < 2 || !Array.isArray(outline.edges)) {
+    throw new Error("AI JSON needs at least two nodes and an edges array");
+  }
+  const base = reviseCurrent ? normalizedSnapshot() : null;
+  const doc = emptyStudioDocument();
+  doc.id = reviseCurrent ? base.id : `diag-${Date.now()}`;
+  doc.title = String(outline.title || "AI Generated Diagram").trim().slice(0, 90) || "AI Generated Diagram";
+  doc.fontFamily = base?.fontFamily || app.fontFamily || "Inter";
+  doc.fontSize = Number(base?.fontSize || app.fontSize || 16);
+  doc.layoutMode = "smart-snake";
+  doc.layout.algorithm = "smart-snake";
+
+  const shapeByKind = {
+    start: "stadium",
+    process: "rectangle",
+    decision: "diamond",
+    document: "document",
+    system: "cloud",
+    end: "stadium"
+  };
+  const paletteByKind = {
+    start: PALETTES.find(item => item.name === "Information"),
+    process: PALETTES.find(item => item.name === "Primary"),
+    decision: PALETTES.find(item => item.name === "Decision"),
+    document: PALETTES.find(item => item.name === "Milestone"),
+    system: PALETTES.find(item => item.name === "Not started"),
+    end: PALETTES.find(item => item.name === "Complete")
+  };
+  const keyToId = new Map();
+  const usedKeys = new Set();
+  outline.nodes.slice(0, 40).forEach((node, index) => {
+    const key = String(node.key || `node_${index + 1}`);
+    if (usedKeys.has(key)) throw new Error(`Duplicate AI node key: ${key}`);
+    usedKeys.add(key);
+    const id = mintId(doc, "step");
+    keyToId.set(key, id);
+    const kind = Object.hasOwn(shapeByKind, node.kind) ? node.kind : "process";
+    doc.steps.push({
+      id,
+      label: String(node.label || `Step ${index + 1}`).replace(/\s+/g, " ").trim().slice(0, 120),
+      shape: shapeByKind[kind],
+      sequence: index + 1,
+      phaseId: null
+    });
+    const palette = paletteByKind[kind] || PALETTES.find(item => item.name === "Primary");
+    doc.nodeStyles[id] = {
+      name: palette.name,
+      role: palette.role,
+      fill: palette.fill,
+      border: palette.border,
+      text: palette.text
+    };
+  });
+  const seenEdges = new Set();
+  outline.edges.slice(0, 70).forEach(edge => {
+    const sourceId = keyToId.get(String(edge.from || ""));
+    const targetId = keyToId.get(String(edge.to || ""));
+    if (!sourceId || !targetId) throw new Error(`Connection references an unknown node: ${edge.from || "?"} → ${edge.to || "?"}`);
+    if (sourceId === targetId) throw new Error(`Self-loop requires a manual review: ${edge.from}`);
+    const signature = `${sourceId}|${targetId}|${String(edge.label || "")}`;
+    if (seenEdges.has(signature)) return;
+    seenEdges.add(signature);
+    doc.connections.push({
+      id: mintId(doc, "connection"),
+      sourceId,
+      targetId,
+      label: String(edge.label || "").replace(/\s+/g, " ").trim().slice(0, 80),
+      arrowType: "-->",
+      routing: defaultConnectionRouting()
+    });
+  });
+  const validated = validateDoc(ensureNativeDocumentDefaults(doc));
+  if (!validated.valid) throw new Error(validated.error);
+  return doc;
+}
+
+async function importAiJson() {
+  try {
+    const outline = JSON.parse(els.aiJsonOutput.value);
+    const revising = els.aiMode.value === "revise";
+    const priorPath = app.workspacePath;
+    const doc = documentFromAiOutline(outline, revising);
+    commitPendingHistory();
+    restoreSnapshot(doc);
+    pushHistory();
+    updateWorkspacePath(revising ? priorPath : null);
+    els.aiDialog.close();
+    closeWelcome();
+    toast(`Imported AI JSON: ${doc.title}`, "good");
+    studioApi("/api/activity", {
+      method: "POST",
+      body: JSON.stringify({ type: "imported", path: app.workspacePath, title: doc.title })
+    }).catch(() => {});
+  } catch (error) {
+    els.aiGenerationState.className = "ai-generation-state bad";
+    els.aiGenerationState.textContent = `Cannot import this JSON: ${error.message}`;
+    els.aiImportBtn.disabled = true;
+  }
 }
 
 const mermaidMode = StreamLanguage.define({
@@ -5997,6 +6499,7 @@ function openDiagramFile(file) {
         commitPendingHistory();
         restoreSnapshot(result.doc);
         pushHistory();
+        updateWorkspacePath(null);
         toast(`Opened diagram "${result.doc.title || file.name}"`, "good");
         if (result.migratedFromLegacy) toast("Converted to the current Studio document format.", "good");
         if (result.doc.conversionNotice) toast(result.doc.conversionNotice, "");
@@ -6025,6 +6528,7 @@ function openDiagramFile(file) {
       commitPendingHistory();
       restoreSnapshot(doc);
       pushHistory();
+      updateWorkspacePath(null);
       toast(`Opened Mermaid file "${file.name}"`, "good");
       if (doc.conversionNotice) toast(doc.conversionNotice, "");
     } catch {
@@ -6370,6 +6874,7 @@ els.presetSelector.addEventListener("change", () => {
   });
   restoreSnapshot(doc);
   pushHistory();
+  updateWorkspacePath(null);
   updateSelectionUi();
   toast(`Loaded template: ${preset.title}`, "good");
 });
@@ -6391,6 +6896,7 @@ els.librarySelect.addEventListener("change", () => {
   commitPendingHistory();
   restoreSnapshot(result.doc);
   pushHistory();
+  updateWorkspacePath(null);
   toast(`Loaded diagram "${result.doc.title}"`, "good");
 });
 
@@ -6400,12 +6906,9 @@ els.topbarNewBtn.addEventListener("click", () => {
   els.newDiagramDialog.showModal();
 });
 
-els.newDiagramForm.addEventListener("submit", event => {
-  event.preventDefault();
+function createNewDiagram(title, templateKey = "blank") {
   commitPendingHistory();
 
-  const title = els.newDialogTitle.value.trim() || "New Diagram";
-  const templateKey = els.newDialogTemplate.value || "blank";
   const preset = PRESETS[templateKey] || PRESETS["blank"];
 
   const doc = documentFromPreset(preset, {
@@ -6417,12 +6920,107 @@ els.newDiagramForm.addEventListener("submit", event => {
 
   restoreSnapshot(doc);
   pushHistory();
-  els.newDiagramDialog.close();
+  updateWorkspacePath(null);
   toast(`Created new diagram "${title}"`, "good");
+}
+
+els.newDiagramForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const title = els.newDialogTitle.value.trim() || "New Diagram";
+  createNewDiagram(title, els.newDialogTemplate.value || "blank");
+  els.newDiagramDialog.close();
 });
 
 els.newDialogCancelBtn.addEventListener("click", () => els.newDiagramDialog.close());
 els.closeNewDialogX.addEventListener("click", () => els.newDiagramDialog.close());
+
+function closeWelcome() {
+  els.welcomeScreen.hidden = true;
+}
+
+function titleFromWelcomePrompt(value) {
+  const clean = String(value || "").replace(/\s+/g, " ").trim();
+  if (!clean) return "My Diagram";
+  return clean.length > 72 ? `${clean.slice(0, 69).trim()}…` : clean;
+}
+
+els.welcomeCreateBtn.addEventListener("click", () => {
+  const prompt = els.welcomePrompt.value.trim();
+  if (!prompt && !app.aiSource) {
+    els.welcomePrompt.focus();
+    return;
+  }
+  if (app.localAiReady) {
+    openAiAssistant(prompt);
+  } else {
+    createNewDiagram(titleFromWelcomePrompt(prompt));
+    closeWelcome();
+  }
+});
+
+document.querySelectorAll("[data-welcome-example]").forEach(button => {
+  button.addEventListener("click", () => {
+    els.welcomePrompt.value = button.dataset.welcomeExample || "";
+    els.welcomePrompt.focus();
+  });
+});
+
+els.welcomeTemplateBtn.addEventListener("click", () => {
+  els.newDialogTitle.value = "New Diagram";
+  els.newDiagramDialog.showModal();
+});
+els.welcomeEditorBtn.addEventListener("click", closeWelcome);
+els.welcomeOpenFileBtn.addEventListener("click", () => els.importFileInput.click());
+els.welcomeSourceButton.addEventListener("click", () => els.welcomeSourceInput.click());
+els.welcomeSourceInput.addEventListener("change", () => attachAiSourceFile(els.welcomeSourceInput.files?.[0]));
+
+els.aiStudioBtn.addEventListener("click", () => openAiAssistant());
+els.aiGenerateBtn.addEventListener("click", generateAiJson);
+els.aiImportBtn.addEventListener("click", importAiJson);
+els.aiCloseBtn.addEventListener("click", () => els.aiDialog.close());
+els.aiCloseX.addEventListener("click", () => els.aiDialog.close());
+els.aiSourceButton.addEventListener("click", () => els.aiSourceInput.click());
+els.aiSourceInput.addEventListener("change", () => attachAiSourceFile(els.aiSourceInput.files?.[0]));
+els.aiSourceRemove.addEventListener("click", removeAiSource);
+els.aiJsonOutput.addEventListener("input", () => {
+  try {
+    const parsed = JSON.parse(els.aiJsonOutput.value);
+    els.aiImportBtn.disabled = !parsed || !Array.isArray(parsed.nodes) || !Array.isArray(parsed.edges);
+  } catch {
+    els.aiImportBtn.disabled = true;
+  }
+});
+
+function enableSourceDropTarget(element) {
+  if (!element) return;
+  element.addEventListener("dragover", event => {
+    if (!Array.from(event.dataTransfer?.types || []).includes("Files")) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "copy";
+  });
+  element.addEventListener("drop", event => {
+    const file = event.dataTransfer?.files?.[0];
+    if (!file) return;
+    event.preventDefault();
+    attachAiSourceFile(file);
+  });
+}
+
+enableSourceDropTarget(els.welcomePrompt);
+enableSourceDropTarget(els.aiSourceState?.closest(".ai-source-panel"));
+
+els.workspaceOpenBtn.addEventListener("click", async () => {
+  try {
+    await refreshWorkspaceFiles();
+    els.workspaceDialog.showModal();
+  } catch (error) {
+    toast(`Could not load the workspace: ${error.message}`, "bad");
+  }
+});
+els.workspaceSaveBtn.addEventListener("click", saveCurrentToWorkspace);
+els.workspaceRefreshBtn.addEventListener("click", () => refreshWorkspaceFiles().catch(error => toast(error.message, "bad")));
+els.workspaceCloseBtn.addEventListener("click", () => els.workspaceDialog.close());
+els.workspaceCloseX.addEventListener("click", () => els.workspaceDialog.close());
 
 /* Save File & Open File */
 els.saveFileBtn.addEventListener("click", saveDiagramToFile);
@@ -7106,6 +7704,8 @@ document.addEventListener("keydown", event => {
     if (els.arrangeMenu) els.arrangeMenu.open = false;
     if (els.editDialog.open) els.editDialog.close();
     if (els.newDiagramDialog.open) els.newDiagramDialog.close();
+    if (els.aiDialog.open) els.aiDialog.close();
+    if (els.workspaceDialog.open) els.workspaceDialog.close();
   }
 }, true);
 
@@ -7125,6 +7725,11 @@ updateLayoutState();
 scheduleSave();
 renderDiagram();
 if (bootWarning) toast(bootWarning, "bad");
+// New visitors begin with one focused choice instead of the full editor. Existing
+// saved work remains untouched underneath and experienced users can skip directly in.
+if (els.welcomeScreen) els.welcomeScreen.hidden = false;
+updateWorkspacePath(null);
+refreshLocalWorkspaceStatus();
 
 // Node sizing measures label text against the bundled webfonts; re-render once they
 // finish loading so the first paint's fallback-font metrics are corrected.

@@ -51,6 +51,18 @@ artifact — not merely everything present in `node_modules`.
 `esbuild` is a build-time-only dependency (MIT, Evan Wallace). No esbuild code
 is present in the shipped artifact, so it is listed here for completeness only.
 
+### Local workspace server only
+
+These open-source packages power attached-file text extraction when Studio is
+started with the local launcher. They are **not** bundled into the standalone
+`Mermaid Studio.html` artifact.
+
+| Package | Version | License | Purpose |
+| :--- | :--- | :--- | :--- |
+| `jszip` | 3.10.1 | MIT or GPL-3.0-or-later | Read modern Office and OpenDocument containers |
+| `mammoth` | 1.12.0 | BSD-2-Clause | Extract raw text from Word `.docx` files |
+| `pdfjs-dist` | 6.2.108 | Apache-2.0 | Extract page text from PDF files |
+
 ## 2. Transitively bundled inside Mermaid
 
 The lite build's README notes that Mermaid drags in dagre, cytoscape, KaTeX, and
