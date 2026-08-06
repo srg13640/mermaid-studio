@@ -322,7 +322,9 @@ input:focus-visible,
   gap: 6px;
   min-width: 0;
   padding: 7px 12px;
-  background: #fff;
+  /* Tinted bar + raised white controls: every tool reads as a control at rest
+     instead of blending into a white-on-white surface. */
+  background: #f3f6fb;
   border-bottom: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
   z-index: 20;
@@ -339,9 +341,11 @@ button { color: inherit; }
 .select-tool,
 .secondary-icon {
   height: 38px;
-  border: 1px solid transparent;
+  color: #2c3950;
+  border: 1px solid #d3dcea;
   border-radius: 8px;
-  background: transparent;
+  background: #fff;
+  box-shadow: 0 1px 1.5px rgba(24, 32, 51, 0.06);
 }
 
 .icon-button,
@@ -354,14 +358,20 @@ button { color: inherit; }
   padding: 0 10px;
   cursor: pointer;
   white-space: nowrap;
-  transition: background .14s ease, border-color .14s ease, color .14s ease, transform .08s ease;
+  transition: background .14s ease, border-color .14s ease, color .14s ease, transform .08s ease, box-shadow .14s ease;
 }
 .icon-button:hover,
 .tool-button:hover,
 .secondary-icon:hover,
-.tool-popover[open] > summary { color: #164da8; background: #f2f6fd; border-color: #dbe7fa; }
-.icon-button:active, .tool-button:active, .secondary-icon:active { transform: translateY(1px); }
-.icon-button:disabled, .tool-button:disabled { color: #aeb5c2; cursor: default; background: transparent; }
+.tool-popover[open] > summary { color: #164da8; background: #eef4fe; border-color: #b7cdf3; }
+.icon-button:active, .tool-button:active, .secondary-icon:active { transform: translateY(1px); box-shadow: none; }
+.icon-button:disabled, .tool-button:disabled {
+  color: #a8b0bf;
+  cursor: default;
+  background: #f2f4f9;
+  border-color: #e3e8f1;
+  box-shadow: none;
+}
 .icon-button span { font-size: 19px; line-height: 1; }
 .icon-button em { font-size: 10.5px; font-style: normal; color: var(--muted); }
 .icon-button:disabled em { color: inherit; }
@@ -560,8 +570,8 @@ button { color: inherit; }
   gap: 12px;
   min-width: 0;
   padding: 0 14px;
-  border-bottom: 1px solid var(--line);
-  background: #fbfcfe;
+  border-bottom: 1px solid var(--line-strong);
+  background: #f2f5fa;
 }
 .panel-header-title {
   display: flex;
@@ -576,17 +586,17 @@ button { color: inherit; }
 .panel-tab {
   height: 31px;
   padding: 0 12px;
-  color: var(--muted);
-  background: transparent;
-  border: 1px solid transparent;
+  color: #55637d;
+  background: #fff;
+  border: 1px solid #d7dfec;
   border-radius: 6px;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
   transition: all .14s ease;
 }
-.panel-tab:hover { color: var(--ink); background: #edf2f9; }
-.panel-tab.active { color: var(--blue-dark); background: #eaf2ff; border-color: #b8d3ff; font-weight: 650; }
+.panel-tab:hover { color: var(--ink); background: #f4f8fe; border-color: #bcd0ec; }
+.panel-tab.active { color: var(--blue-dark); background: #e3eeff; border-color: #9ec2f7; font-weight: 680; }
 
 .editor-legend { color: var(--muted); font-size: 9.5px; white-space: nowrap; }
 .live-dot { width: 6px; height: 6px; margin-right: 5px; background: #36a87f; }
@@ -603,15 +613,15 @@ button { color: inherit; }
   gap: 12px;
   padding: 12px;
   overflow-y: auto;
-  background: #f8fafc;
+  background: #e9eef6;
 }
 
 .vb-card {
   background: #fff;
-  border: 1px solid var(--line);
+  border: 1px solid #d0daea;
   border-radius: 10px;
   padding: 14px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 2px 10px rgba(15, 23, 42, 0.05);
 }
 
 .vb-card-header {
@@ -619,8 +629,10 @@ button { color: inherit; }
   align-items: flex-start;
   justify-content: space-between;
   margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e8eefb;
 }
-.vb-card-header strong { font-size: 12px; color: var(--ink); }
+.vb-card-header strong { font-size: 12.5px; color: #17264a; }
 .vb-card-header small { display: block; font-size: 10px; color: var(--muted); margin-top: 1px; }
 
 /* minmax(0, 1fr) tracks + min-width: 0 items so intrinsically wide controls
@@ -629,20 +641,22 @@ button { color: inherit; }
 .vb-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .vb-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .vb-field.full-width { grid-column: 1 / -1; }
-.vb-field span { font-size: 10px; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.vb-field span { font-size: 10px; font-weight: 700; color: #4c5a75; text-transform: uppercase; letter-spacing: 0.03em; }
 .vb-field input, .vb-field select {
   min-width: 0;
   max-width: 100%;
   height: 32px;
   padding: 0 9px;
-  border: 1px solid var(--line);
+  border: 1px solid #c7d2e2;
   border-radius: 6px;
   background: #fff;
   font-size: 11.5px;
 }
+.vb-field input:hover, .vb-field select:hover { border-color: #a9b9d1; }
 .vb-field input:focus, .vb-field select:focus {
   border-color: var(--blue);
   outline: 0;
+  box-shadow: 0 0 0 3px rgba(47, 111, 235, 0.12);
 }
 
 .vb-shape-picker { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -748,7 +762,7 @@ button { color: inherit; }
   justify-content: space-between;
   padding: 6px 9px;
   background: #fff;
-  border: 1px solid var(--line);
+  border: 1px solid #d3dcea;
   border-radius: 6px;
   font-size: 11px;
   cursor: pointer;
@@ -764,8 +778,8 @@ button { color: inherit; }
   gap: 6px;
   padding: 5px 8px;
   margin-top: 4px;
-  background: #eef2f7;
-  border: 1px solid #d6dde8;
+  background: #e2eaf6;
+  border: 1px solid #c2d1e7;
   border-radius: 6px;
   font-size: 10.5px;
   font-weight: 700;
@@ -791,7 +805,7 @@ button { color: inherit; }
   gap: 6px;
   padding: 5px 8px;
   background: #fff;
-  border: 1px solid var(--line);
+  border: 1px solid #d3dcea;
   border-radius: 6px;
   font-size: 11px;
   cursor: pointer;
@@ -925,8 +939,8 @@ kbd { display: inline-grid; place-items: center; min-width: 15px; height: 15px; 
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  background: #f1f5f9;
-  border-bottom: 1px solid var(--line);
+  background: #edf1f8;
+  border-bottom: 1px solid var(--line-strong);
   overflow-x: auto;
 }
 .quick-bar-label { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; margin-right: 2px; }
@@ -934,10 +948,11 @@ kbd { display: inline-grid; place-items: center; min-width: 15px; height: 15px; 
   padding: 4px 9px;
   font-size: 10.5px;
   font-weight: 600;
-  color: #334155;
+  color: #2c3950;
   background: #fff;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #c3cfe0;
   border-radius: 6px;
+  box-shadow: 0 1px 1px rgba(24, 32, 51, 0.05);
   cursor: pointer;
   white-space: nowrap;
   transition: all .12s ease;
@@ -954,6 +969,32 @@ kbd { display: inline-grid; place-items: center; min-width: 15px; height: 15px; 
   cursor: grab;
   user-select: none;
   touch-action: none;
+  /* Scope style/layout/paint invalidation to the canvas region so scene
+     updates never force work on the surrounding panels (and vice versa). */
+  contain: layout paint style;
+}
+
+/* Interaction fast path: while the user is actively panning, zooming, or
+   dragging, the canvas is promoted to a compositor layer (cheap cached-raster
+   motion), scene text drops to fast rendering, and hover hit-testing inside
+   the scene is suspended — passing 150 nodes under the cursor mid-pan
+   otherwise triggers hover-filter style churn on every frame. The class is
+   removed ~170ms after the last gesture event, which demotes the layer and
+   lets the browser re-rasterize the scene CRISP at the current zoom. That
+   demotion is what keeps high-zoom text sharp: a permanently promoted layer
+   is exactly what browsers show as a scaled-up blurry raster. */
+.diagram-canvas-wrapper.is-settled .diagram-canvas {
+  /* At rest: demote the layer so the browser rasterizes the scene at its TRUE
+     current scale — sharp text and hairlines at any zoom level. Any gesture
+     re-adds promotion via the default rule the moment .is-settled comes off. */
+  will-change: auto;
+}
+.diagram-canvas-wrapper.is-interacting .diagram-canvas svg {
+  text-rendering: optimizeSpeed;
+  pointer-events: none;
+}
+.diagram-canvas-wrapper.is-interacting .diagram-canvas svg * {
+  transition: none !important;
 }
 .diagram-canvas-wrapper.is-panning {
   cursor: grabbing !important;
@@ -977,6 +1018,9 @@ kbd { display: inline-grid; place-items: center; min-width: 15px; height: 15px; 
   background-size: 18px 18px;
   background-position: -1px -1px;
   transform-origin: 0 0;
+  /* Promoted by default so gesture frames reuse the cached raster (cheap
+     motion). The wrapper's .is-settled state below demotes it at rest, which
+     is what forces the crisp re-raster at the current zoom. */
   will-change: transform;
 }
 .diagram-canvas::before {
@@ -1143,9 +1187,9 @@ kbd { display: inline-grid; place-items: center; min-width: 15px; height: 15px; 
   padding: 0 9px;
   font-size: 11px;
   font-weight: 600;
-  color: #334155;
-  background: transparent;
-  border: 1px solid transparent;
+  color: #2c3950;
+  background: #f6f9fd;
+  border: 1px solid #d9e1ee;
   border-radius: 5px;
   cursor: pointer;
 }

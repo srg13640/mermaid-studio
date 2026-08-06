@@ -24,7 +24,7 @@ Mermaid Studio/
 │   └── benchmark-fixture.js   # Canonical PRODUCT_CONTRACT §4 benchmark document (self-checking)
 ├── scripts/
 │   ├── build.mjs                  # Single-file HTML bundler (esbuild + inlining)
-│   ├── verify-offline.mjs         # Static verification suite (46 assertions)
+│   ├── verify-offline.mjs         # Static verification suite (53 assertions)
 │   ├── emit-benchmark-fixture.mjs # Writes test-fixtures/benchmark-complex.json from the module
 │   ├── emit-product-change-request-process.mjs    # Writes the bundled change-request example document
 │   └── emit-capital-project-approval-process.mjs  # Writes the bundled capital-project example document
@@ -103,6 +103,51 @@ Derived structural semantics (never stored flags): *decision* = diamond step wit
 - `normalizedSnapshot()` (the versioned document) is the single currency of localStorage autosave (`mermaid-studio-offline-v1`), the My Diagrams library (`mermaid-studio-library-v1`), undo/redo history, and file export. `restoreSnapshot()` regenerates `app.source` from the restored document rather than trusting any stray `source` field.
 - Every structural edit (add/delete/reorder/promote/phase change), styling change, coordinate drag, route change, arrangement switch, and layout reset is one discrete history entry; file-open boundaries are checkpointed so undo never crosses into an unrelated document's history.
 
+### 8. Local workspace server & AI outline pipeline (launcher mode)
+
+`scripts/studio-server.mjs` is the optional loopback companion (`127.0.0.1:4319`)
+started by the launcher. It serves the built artifact, exposes the `diagrams/`
+workspace (`/api/diagrams`, `/api/diagram`, `/api/diagrams/save` — path-gated to
+`*.studio.json` inside the folder), extracts attached source files in memory
+(`/api/ai/extract` → `scripts/source-extractors.mjs`), and forwards generation
+requests to local Ollama (`/api/ai/generate`, model `MERMAID_STUDIO_MODEL`,
+default `gemma4:12b`).
+
+The generation contract lives in **`src/ai-outline-core.js`**, shared verbatim
+by the server (prompt/normalize side) and the app bundle (import side):
+
+- **Outline v2 schema** — `phases[{key,title}]`, `nodes[{key,label,kind,phase?,
+  substeps?[]}]`, `edges[{from,to,label}]` — enforced at the Ollama layer via
+  structured outputs (`format`). Node order is reading order; backward edges
+  are loops; substeps are bounded detail pockets (≤8/node, ≤60/document).
+- **Pipeline** (`generateOutline`): clean the extracted text
+  (`cleanExtractedSourceText` strips repeated headers/footers/page numbers) →
+  if ≤ ~20k characters, one structured call → otherwise `chunkSourceText`
+  splits at paragraph boundaries and each section gets a **condense pass**
+  (`CONDENSE_JSON_SCHEMA` notes: steps, actors, phases, substeps, decisions,
+  loops), `mergeCondensedNotes` dedupes/merges, and one **assembly pass**
+  builds the outline from the notes. Every call runs temperature 0 with one
+  corrective retry on unparseable JSON (raised `num_predict`).
+- **Normalization** (`normalizeOutline`) — shared by server output and app
+  import — sanitizes/dedupes keys, typo-repairs edge and phase references
+  (bounded edit distance, unambiguous winner), auto-declares phases nodes
+  reference, reorders interleaved phase members for contiguity, caps substeps,
+  chains orphan edges, and reports every repair as a user-visible warning.
+- **Progress** — the server publishes per-stage progress at
+  `GET /api/ai/progress`; the dialog polls it every 1.5s during generation.
+- **Revise/reference context** — `outlineFromStudioDocument` projects the
+  current or reference Studio document into the same outline v2 form the model
+  must emit, making revision a faithful round-trip. Workspace listings and
+  activity memory are deliberately **not** part of any prompt.
+
+The app-side compiler (`documentFromAiOutline` in `src/app.js`) mints opaque
+IDs for phases, steps, and substeps, maps kinds to shapes/palettes, drops
+empty phases, and passes the result through the same `validateDoc()` gate as
+every other load path. Deterministic pipeline tests (chunking, cleanup,
+normalization, merge, retry, single-shot vs multi-pass routing) run without
+Ollama via a scripted stub model server: `npm run test:ai`
+(`scripts/test-ai-outline.mjs`).
+
 ---
 
 ## Validation & Verification Sequence
@@ -111,7 +156,7 @@ Derived structural semantics (never stored flags): *decision* = diamond step wit
 npm run build && npm run verify
 ```
 
-`scripts/verify-offline.mjs` runs **46 assertions** against the built artifact (plus a final informational size report), covering offline integrity, schema-v1 native metadata, SVG precision, the 14-shape catalog, collision repair, 5%–2000% zoom, print exports, Studio/legacy flows, accessibility, and benchmark composition.
+`scripts/verify-offline.mjs` runs **53 assertions** against the built artifact (plus a final informational size report), covering offline integrity, schema-v1 native metadata, SVG precision, the 14-shape catalog, collision repair, 5%–2000% zoom, print exports, Studio/legacy flows, accessibility, and benchmark composition.
 
 1. **Offline integrity** (assertions 1–9): HTML document shape; JS and CSS inlined; no external script tags; no external/relative asset references; all CSS `url()`s are data/blob URLs; ≥3 `@font-face` families with embedded WOFF2 base64; `connect-src 'none'` present.
 2. **Bundled features** (10–19): ready example, badges, PNG/SVG/PDF export, new-diagram flow, routing controls, canvas navigation, 5%–2000% zoom, and artifact size < 6 MB.

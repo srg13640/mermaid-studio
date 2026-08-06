@@ -18,7 +18,7 @@ npm run build
 ```bash
 npm run verify
 ```
-*Output*: Runs the 37-assertion static suite in `scripts/verify-offline.mjs` — offline/CSP/asset integrity, bundled controls, the Studio document model, Studio scene, Smart Snake + determinism hook, arrangement menu, structure controls, legacy mode, import/export gates, accessibility hardening, and the PRODUCT_CONTRACT §4 benchmark composition (re-derived structurally from `src/benchmark-fixture.js`).
+*Output*: Runs the 53-assertion static suite in `scripts/verify-offline.mjs` — offline/CSP/asset integrity, bundled controls, the Studio document model, Studio scene, Smart Snake + determinism hook, arrangement menu, structure controls, legacy mode, import/export gates, accessibility hardening, and the PRODUCT_CONTRACT §4 benchmark composition (re-derived structurally from `src/benchmark-fixture.js`).
 
 ### 3. Combined Build & Verify
 ```bash
@@ -30,6 +30,18 @@ npm run build && npm run verify
 node scripts/emit-benchmark-fixture.mjs
 ```
 *Output*: Writes `test-fixtures/benchmark-complex.json` from the canonical self-checking module `src/benchmark-fixture.js`.
+
+### 5. AI Pipeline Tests (no Ollama required)
+```bash
+npm run test:ai
+```
+*Output*: Runs `scripts/test-ai-outline.mjs` — deterministic checks over the shared outline core (`src/ai-outline-core.js`: normalization repairs, phase contiguity, substep caps, source cleanup, chunking, note merging) plus a full `studio-server.mjs` generation flow against a scripted stub standing in for Ollama (multi-pass condense→assemble routing, corrective retry on invalid JSON, progress endpoint).
+
+### 6. Source Extractor Tests
+```bash
+npm run test:sources
+```
+*Output*: Runs `scripts/test-source-extractors.mjs` against in-memory Word/PowerPoint/Excel/PDF fixtures.
 
 ---
 

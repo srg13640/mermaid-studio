@@ -584,12 +584,12 @@
     <div class="dialog-body ai-dialog-body">
       <label class="vb-field full-width">
         <span>What should the diagram show?</span>
-        <textarea id="ai-prompt" class="ai-prompt-input" rows="10" maxlength="50000" placeholder="Describe the process, decision, or mind map in plain language. Leave this blank if the attached file contains everything Gemma needs."></textarea>
+        <textarea id="ai-prompt" class="ai-prompt-input" rows="10" maxlength="50000" placeholder="Describe the process, decision, or mind map in plain language — including how you want it organized (phases, substeps, decision branches). Leave this blank if the attached file contains everything Gemma needs."></textarea>
       </label>
       <section class="ai-source-panel" aria-labelledby="ai-source-title">
         <div class="ai-source-copy">
           <strong id="ai-source-title">Optional source file</strong>
-          <span id="ai-source-state">Attach Word, PowerPoint, Excel, PDF, text, or OpenDocument material for Gemma to analyze locally.</span>
+          <span id="ai-source-state">Attach Word, PowerPoint, Excel, PDF, text, or OpenDocument material for Gemma to analyze locally. Long documents are read section-by-section, so generation can take a few minutes.</span>
         </div>
         <div class="ai-source-actions">
           <button type="button" class="tool-button" id="ai-source-button">📎 Attach file</button>
@@ -616,7 +616,7 @@
         </label>
       </div>
       <div class="ai-generation-state" id="ai-generation-state" role="status">
-        The model produces JSON first. Review or edit it, then import it into the renderer.
+        The model produces JSON first — phases, steps, substeps, and connections. Review or edit it, then import it into the renderer.
       </div>
       <label class="vb-field full-width">
         <span>Generated diagram JSON</span>

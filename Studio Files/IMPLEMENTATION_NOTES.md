@@ -15,6 +15,17 @@ can extract up to 180,000 characters from an explicitly attached source file.
 RTF, and OpenDocument formats in memory; the upload route caps files at 30 MB
 and guards compressed expansion before passing extracted text to Ollama.
 
+Generation speaks the renderer's full structural language: the model returns an
+outline of **phases, main steps (with kinds), substeps, and labeled decision
+branches** (`src/ai-outline-core.js` documents the contract), which imports as
+real phase bands, substep pockets, and return loops. Sources longer than
+~20,000 cleaned characters are read section-by-section (condense passes), then
+assembled from the merged notes; repeated page furniture is stripped first, the
+dialog narrates progress via `/api/ai/progress`, and invalid model JSON gets
+one corrective retry. Normalization repairs duplicate keys, reference typos,
+interleaved phase membership, and over-budget substeps — each repair surfaces
+as a visible warning on the generated JSON.
+
 The generated **`Mermaid Studio.html`** remains the standalone fallback: one
 self-contained HTML file with Mermaid, CodeMirror, fonts, CSS, JavaScript, and
 badge artwork embedded inside it. In that mode there is no account, sign-in, or
@@ -40,6 +51,7 @@ Your working state is saved locally by the browser. **Fix Spacing** repairs only
   - **Freeform** — freezes every node's current coordinate as an override on entry (released on exit if untouched), so nothing re-flows when you edit labels; every step stays exactly where you drag it.
   - Switching arrangement never changes sequence, grouping, or connections; nodes you have dragged stay where you put them until you confirm **Auto layout**.
 - **Manual overrides layer on top**: dragging a node or a route's bend handle records an override keyed by the element's opaque ID. Any connection touching a manually positioned node (or carrying a route/bend override) falls back to the live elbow router, which has shifted-elbow and U-detour candidates so blocked routes go around nodes instead of through them. Long connection labels wrap into multi-line pills shared between layout reservation and rendering.
+- **Interaction fast path (large-scene navigation)**: pan, zoom, node drags, and bend drags coalesce to one DOM write per animation frame, and while a gesture is live the canvas wrapper carries `.is-interacting` — the scene layer is compositor-promoted, in-scene hover hit-testing and per-shape transitions are suspended, and text drops to fast rendering. ~170ms after the last gesture event (immediately on pointer-up) the wrapper settles to `.is-settled`: pan snaps to whole device pixels and the layer demotes, forcing a re-raster at the true current scale — motion stays cheap, and the scene is PNG-crisp at any zoom the moment it stops. Node drags reroute only the dragged node's edges per frame against a once-measured geometry snapshot; bend drags reroute only their own connection, with a full settling pass on release.
 
 ### Structure editing (Visual Builder)
 
@@ -94,7 +106,7 @@ Every item below reproduces against the current build. None causes data loss.
 
 ## Verification completed
 
-- **Build & verification scripts**: `npm run build` generates `Mermaid Studio.html` (4.49 MB). `npm run verify` passes all 46 assertions — offline/CSP/asset checks, schema-v1 native metadata, 14-shape SVG rendering, spacing repair, 5%–2000% zoom, 300-DPI/vector export, Smart Snake, structure controls, legacy mode, accessibility, and benchmark composition.
+- **Build & verification scripts**: `npm run build` generates `Mermaid Studio.html` (4.49 MB). `npm run verify` passes all 53 assertions — offline/CSP/asset checks, schema-v1 native metadata, 14-shape SVG rendering, spacing repair, 5%–2000% zoom, 300-DPI/vector export, Smart Snake, structure controls, legacy mode, accessibility, and benchmark composition.
 - **Canvas viewport engine**: verified background pointer drag, trackpad 2-finger scroll, pointer-centered zoom anchoring, content-aware pan clamping, computed Fit, and stable viewport preservation across re-renders.
 - **Export isolation**: verified SVG and PNG exports render full diagram bounds regardless of viewport pan/zoom offset, selection, or Full Canvas state.
 - **Safety confirmations**: verified node deletion, template switching, example restoration, layout reset, Apply Mermaid, and Mermaid export all confirm first; quick-add auto-focus and non-destructive syntax error recovery verified.

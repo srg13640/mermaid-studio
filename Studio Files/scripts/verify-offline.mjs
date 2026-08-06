@@ -63,6 +63,19 @@ check(
     && html.includes('maxlength="50000"'),
   "expanded AI instructions and local source-file attachment controls are bundled"
 );
+check(
+  html.includes("/api/ai/progress")
+    && html.includes("phases, steps, substeps, and connections")
+    && html.includes("Reordered steps so each phase's steps sit together"),
+  "outline v2 import (phases + substeps), normalization repairs, and generation progress polling are bundled"
+);
+check(
+  html.includes("is-interacting")
+    && html.includes("is-settled")
+    && html.includes("contain: layout paint style")
+    && html.includes("optimizeSpeed"),
+  "canvas interaction fast path (gesture-time layer promotion, crisp settle re-raster, containment) is bundled"
+);
 check(html.includes("inspector-link-content") && html.includes("ms-link-hit-path") && html.includes("ms-route-handle"), "connection inspection and routing controls are bundled");
 check(html.includes("diagram-canvas-wrapper") && html.includes("canvas-zoom-controls") && html.includes("Full Canvas"), "canvas navigation and viewport controls are bundled");
 check(html.includes("zoom-fit-canvas-btn") && html.includes("zoom-reset-btn"), "fit and percentage reset controls are bundled");

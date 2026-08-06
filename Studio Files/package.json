@@ -7,6 +7,7 @@
     "build": "node scripts/build.mjs",
     "verify": "node scripts/verify-offline.mjs",
     "test:sources": "node scripts/test-source-extractors.mjs",
+    "test:ai": "node scripts/test-ai-outline.mjs",
     "prestart": "npm run build",
     "start": "node scripts/studio-server.mjs"
   },

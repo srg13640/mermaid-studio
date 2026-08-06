@@ -19,6 +19,7 @@ import {
 import { defaultKeymap, indentWithTab } from "@codemirror/commands";
 import { tags } from "@lezer/highlight";
 import { makeBenchmarkDoc } from "./benchmark-fixture.js";
+import { normalizeOutline as normalizeAiOutline } from "./ai-outline-core.js";
 import changeRequestProcessDocument from "../diagrams/Product-Change-Request-Process.studio.json";
 import capitalProjectProcessDocument from "../diagrams/Capital-Project-Approval-Process.studio.json";
 
@@ -1622,6 +1623,7 @@ const app = {
   workspaceDiagrams: [],
   aiOutline: null,
   aiSource: null,
+  aiProgressTimer: null,
   sourceFileAccept: "",
   maxSourceFileBytes: 30 * 1024 * 1024,
   // Signature of the last screen-reader-announced selection state, so the
@@ -2077,7 +2079,7 @@ function removeAiSource() {
   app.aiSource = null;
   renderAiSourceState();
   els.aiGenerationState.className = "ai-generation-state";
-  els.aiGenerationState.textContent = "The model produces JSON first. Review or edit it, then import it into the renderer.";
+  els.aiGenerationState.textContent = "The model produces JSON first — phases, steps, substeps, and connections. Review or edit it, then import it into the renderer.";
 }
 
 function openAiAssistant(prompt = "") {
@@ -2089,6 +2091,43 @@ function openAiAssistant(prompt = "") {
   renderAiSourceState(app.aiSource ? "attached" : "idle");
   els.aiDialog.showModal();
   els.aiPrompt.focus();
+}
+
+/* Poll the server's generation progress while a request is in flight so a
+   multi-pass read of a long document narrates itself ("Reading section 3 of
+   4…") instead of sitting on one frozen message. */
+function startAiProgressPolling() {
+  stopAiProgressPolling();
+  app.aiProgressTimer = window.setInterval(async () => {
+    try {
+      const status = await studioApi("/api/ai/progress");
+      const progress = status.progress;
+      if (!progress || progress.done || !progress.message) return;
+      els.aiGenerationState.className = "ai-generation-state working";
+      els.aiGenerationState.textContent = `${progress.message} · ${app.localModel}`;
+    } catch {
+      /* Progress is cosmetic — never let polling break a generation. */
+    }
+  }, 1500);
+}
+
+function stopAiProgressPolling() {
+  if (app.aiProgressTimer) {
+    window.clearInterval(app.aiProgressTimer);
+    app.aiProgressTimer = null;
+  }
+}
+
+function describeOutline(outline, stats) {
+  const nodes = stats?.nodes ?? outline.nodes.length;
+  const substeps = stats?.substeps ?? outline.nodes.reduce((sum, node) => sum + (node.substeps?.length || 0), 0);
+  const phases = stats?.phases ?? (outline.phases?.length || 0);
+  const edges = stats?.edges ?? outline.edges.length;
+  const parts = [`${nodes} steps`];
+  if (substeps) parts.push(`${substeps} substeps`);
+  if (phases) parts.push(`${phases} phases`);
+  parts.push(`${edges} connections`);
+  return parts.join(" · ");
 }
 
 async function generateAiJson() {
@@ -2106,6 +2145,7 @@ async function generateAiJson() {
     ? `Reading ${app.aiSource.name} and planning locally with ${app.localModel}…`
     : `Thinking locally with ${app.localModel}…`;
   els.aiWarningList.hidden = true;
+  startAiProgressPolling();
   try {
     const referenceDocument = await loadReferenceDocument(els.aiReference.value);
     const result = await studioApi("/api/ai/generate", {
@@ -2121,8 +2161,9 @@ async function generateAiJson() {
     els.aiJsonOutput.value = JSON.stringify(result.outline, null, 2);
     els.aiImportBtn.disabled = false;
     const seconds = Math.max(0.1, Number(result.timing?.totalMs || 0) / 1000).toFixed(1);
+    const sections = Number(result.sections || 0);
     els.aiGenerationState.className = "ai-generation-state good";
-    els.aiGenerationState.textContent = `JSON ready · ${result.outline.nodes.length} nodes · ${result.outline.edges.length} connections${app.aiSource ? ` · from ${app.aiSource.name}` : ""} · ${seconds}s`;
+    els.aiGenerationState.textContent = `JSON ready · ${describeOutline(result.outline, result.stats)}${app.aiSource ? ` · from ${app.aiSource.name}` : ""}${sections > 1 ? ` · read in ${sections} sections` : ""} · ${seconds}s`;
     if (result.warnings?.length) {
       els.aiWarningList.hidden = false;
       els.aiWarningList.textContent = result.warnings.join(" ");
@@ -2132,6 +2173,7 @@ async function generateAiJson() {
     els.aiGenerationState.className = "ai-generation-state bad";
     els.aiGenerationState.textContent = `Generation failed: ${error.message}`;
   } finally {
+    stopAiProgressPolling();
     els.aiGenerateBtn.disabled = !app.localAiReady;
   }
 }
@@ -2165,8 +2207,24 @@ function documentFromAiOutline(outline, reviseCurrent = false) {
     system: PALETTES.find(item => item.name === "Not started"),
     end: PALETTES.find(item => item.name === "Complete")
   };
+
+  /* Phases: first-class outline members (v2). Older flat outlines simply
+     have none. Declared order becomes phase sequence. */
+  const phaseIdByKey = new Map();
+  if (Array.isArray(outline.phases)) {
+    outline.phases.slice(0, 12).forEach((phase, index) => {
+      const key = String(phase?.key || "");
+      const title = String(phase?.title || key || `Phase ${index + 1}`).replace(/\s+/g, " ").trim().slice(0, 80);
+      if (!key || phaseIdByKey.has(key)) return;
+      const id = mintId(doc, "phase");
+      phaseIdByKey.set(key, id);
+      doc.phases.push({ id, title: title || `Phase ${index + 1}`, sequence: index + 1 });
+    });
+  }
+
   const keyToId = new Map();
   const usedKeys = new Set();
+  let substepBudget = 60;
   outline.nodes.slice(0, 40).forEach((node, index) => {
     const key = String(node.key || `node_${index + 1}`);
     if (usedKeys.has(key)) throw new Error(`Duplicate AI node key: ${key}`);
@@ -2179,7 +2237,7 @@ function documentFromAiOutline(outline, reviseCurrent = false) {
       label: String(node.label || `Step ${index + 1}`).replace(/\s+/g, " ").trim().slice(0, 120),
       shape: shapeByKind[kind],
       sequence: index + 1,
-      phaseId: null
+      phaseId: phaseIdByKey.get(String(node.phase || "")) || null
     });
     const palette = paletteByKind[kind] || PALETTES.find(item => item.name === "Primary");
     doc.nodeStyles[id] = {
@@ -2189,9 +2247,42 @@ function documentFromAiOutline(outline, reviseCurrent = false) {
       border: palette.border,
       text: palette.text
     };
+
+    /* Substeps (v2): one bounded pocket of detail per parent, exactly the
+       renderer's substep model. Labels only — shape stays rectangle and the
+       implicit parent → substep chain is derived, never authored. */
+    if (Array.isArray(node.substeps)) {
+      node.substeps.slice(0, 8).forEach((substep, order) => {
+        const label = String(substep || "").replace(/\s+/g, " ").trim().slice(0, 110);
+        if (!label || substepBudget <= 0) return;
+        substepBudget -= 1;
+        const substepId = mintId(doc, "step");
+        doc.substeps.push({
+          id: substepId,
+          parentId: id,
+          label,
+          shape: "rectangle",
+          order: order + 1
+        });
+        doc.nodeStyles[substepId] = {
+          name: palette.name,
+          role: palette.role,
+          fill: palette.fill,
+          border: palette.border,
+          text: palette.text
+        };
+      });
+    }
   });
+
+  /* Drop declared phases that ended up with no member steps — an empty band
+     would fail the reader's expectation and clutter the layout. */
+  const usedPhaseIds = new Set(doc.steps.map(step => step.phaseId).filter(Boolean));
+  doc.phases = doc.phases.filter(phase => usedPhaseIds.has(phase.id));
+  doc.phases.forEach((phase, index) => { phase.sequence = index + 1; });
+
   const seenEdges = new Set();
-  outline.edges.slice(0, 70).forEach(edge => {
+  outline.edges.slice(0, 90).forEach(edge => {
     const sourceId = keyToId.get(String(edge.from || ""));
     const targetId = keyToId.get(String(edge.to || ""));
     if (!sourceId || !targetId) throw new Error(`Connection references an unknown node: ${edge.from || "?"} → ${edge.to || "?"}`);
@@ -2215,7 +2306,15 @@ function documentFromAiOutline(outline, reviseCurrent = false) {
 
 async function importAiJson() {
   try {
-    const outline = JSON.parse(els.aiJsonOutput.value);
+    const parsed = JSON.parse(els.aiJsonOutput.value);
+    /* Hand-edited JSON gets the same repair pass the server applies to raw
+       model output (key sanitizing, typo repair, phase contiguity), so a
+       stray typo becomes a warning instead of a dead Import button. */
+    const { outline, warnings } = normalizeAiOutline(parsed);
+    if (warnings.length) {
+      els.aiWarningList.hidden = false;
+      els.aiWarningList.textContent = warnings.join(" ");
+    }
     const revising = els.aiMode.value === "revise";
     const priorPath = app.workspacePath;
     const doc = documentFromAiOutline(outline, revising);
@@ -2225,7 +2324,12 @@ async function importAiJson() {
     updateWorkspacePath(revising ? priorPath : null);
     els.aiDialog.close();
     closeWelcome();
-    toast(`Imported AI JSON: ${doc.title}`, "good");
+    const importedDetail = [
+      `${doc.steps.length} steps`,
+      doc.substeps.length ? `${doc.substeps.length} substeps` : "",
+      doc.phases.length ? `${doc.phases.length} phases` : ""
+    ].filter(Boolean).join(", ");
+    toast(`Imported AI JSON: ${doc.title} (${importedDetail})`, "good");
     studioApi("/api/activity", {
       method: "POST",
       body: JSON.stringify({ type: "imported", path: app.workspacePath, title: doc.title })
@@ -3876,6 +3980,51 @@ function applyCanvasTransform() {
   }
 }
 
+/* --- Canvas interaction fast path -------------------------------------
+   High-frequency gestures (trackpad wheel streams, pointer drags) coalesce
+   their DOM writes to one applyCanvasTransform() per animation frame, and
+   flip the wrapper into `.is-interacting` while a gesture is live. The class
+   promotes the canvas to a compositor layer (cheap motion), suspends scene
+   hover hit-testing and per-shape transitions, and drops text to fast
+   rendering. ~170ms after the last gesture event the class comes off, the
+   layer demotes, pan snaps to whole device pixels, and the browser
+   re-rasterizes the scene crisp at the current zoom — fast while moving,
+   sharp the moment it stops. */
+let canvasTransformQueued = false;
+function scheduleCanvasTransform() {
+  if (canvasTransformQueued) return;
+  canvasTransformQueued = true;
+  requestAnimationFrame(() => {
+    canvasTransformQueued = false;
+    applyCanvasTransform();
+  });
+}
+
+let canvasInteractionIdleTimer = null;
+function pulseCanvasInteraction() {
+  if (els.canvasWrapper) {
+    els.canvasWrapper.classList.remove("is-settled");
+    if (!els.canvasWrapper.classList.contains("is-interacting")) {
+      els.canvasWrapper.classList.add("is-interacting");
+    }
+  }
+  if (canvasInteractionIdleTimer) clearTimeout(canvasInteractionIdleTimer);
+  canvasInteractionIdleTimer = setTimeout(settleCanvasInteraction, 170);
+}
+function settleCanvasInteraction() {
+  canvasInteractionIdleTimer = null;
+  if (!els.canvasWrapper) return;
+  els.canvasWrapper.classList.remove("is-interacting");
+  // Whole-device-pixel resting position: fractional pan offsets soften every
+  // glyph and hairline in the scene once the crisp re-raster happens.
+  const dpr = window.devicePixelRatio || 1;
+  app.panX = Math.round(app.panX * dpr) / dpr;
+  app.panY = Math.round(app.panY * dpr) / dpr;
+  applyCanvasTransform();
+  // One demotion at rest = one crisp re-raster at the current zoom.
+  els.canvasWrapper.classList.add("is-settled");
+}
+
 function fitDiagramToCanvas(options = {}) {
   if (!app.currentSvg || !els.canvasWrapper) return;
 
@@ -4170,6 +4319,23 @@ function beginNodePointer(event, group, id, svg) {
   let dragGeometry = null;
   let dragEdgeIds = null;
 
+  // Pointer events can arrive faster than the display refreshes (120Hz+
+  // trackpads); coalesce the per-move reroute work to one pass per animation
+  // frame so a fast drag never queues more routing than the screen can show.
+  let dragPending = null;
+  let dragFrameQueued = false;
+  const applyDragFrame = () => {
+    dragFrameQueued = false;
+    if (!dragPending) return;
+    const x = Math.max(box.x + 34, Math.min(box.x + box.width - 34, origin.x + dragPending.dx));
+    const y = Math.max(box.y + 30, Math.min(box.y + box.height - 30, origin.y + dragPending.dy));
+    dragPending = null;
+    group.setAttribute("transform", `translate(${x}, ${y})`);
+    app.doc.overrides.positions[id] = { x, y };
+    updateSceneGeometryEntry(dragGeometry, id, x, y);
+    rerouteEdges(svg, { geometry: dragGeometry, onlyEdgeIds: dragEdgeIds });
+    updateLayoutState();
+  };
   const onMove = moveEvent => {
     const point = clientToSvg(svg, moveEvent.clientX, moveEvent.clientY);
     const dx = point.x - startPointer.x;
@@ -4181,13 +4347,12 @@ function beginNodePointer(event, group, id, svg) {
     }
     moved = true;
     els.canvasTip.classList.add("dismissed");
-    const x = Math.max(box.x + 34, Math.min(box.x + box.width - 34, origin.x + dx));
-    const y = Math.max(box.y + 30, Math.min(box.y + box.height - 30, origin.y + dy));
-    group.setAttribute("transform", `translate(${x}, ${y})`);
-    app.doc.overrides.positions[id] = { x, y };
-    updateSceneGeometryEntry(dragGeometry, id, x, y);
-    rerouteEdges(svg, { geometry: dragGeometry, onlyEdgeIds: dragEdgeIds });
-    updateLayoutState();
+    pulseCanvasInteraction();
+    dragPending = { dx, dy };
+    if (!dragFrameQueued) {
+      dragFrameQueued = true;
+      requestAnimationFrame(applyDragFrame);
+    }
   };
 
   const onUp = () => {
@@ -4195,11 +4360,14 @@ function beginNodePointer(event, group, id, svg) {
     window.removeEventListener("pointerup", onUp);
     window.removeEventListener("pointercancel", onUp);
     if (moved) {
+      applyDragFrame(); // land the final coalesced position before settling
       rerouteEdges(svg); // full pass: settle every route against the final position
       pushHistory();
       scheduleSave();
       toast("Manual position saved", "good");
     }
+    if (canvasInteractionIdleTimer) clearTimeout(canvasInteractionIdleTimer);
+    settleCanvasInteraction();
   };
 
   window.addEventListener("pointermove", onMove);
@@ -4529,24 +4697,45 @@ function makeRouteHandleDraggable(handleEl, linkId, handleDirection, initialPoin
 
     const startPointer = clientToSvg(svg, event.clientX, event.clientY);
     const existingOffset = Number(app.doc.overrides.routes[linkId]?.bendOffset || 0);
+    // A bend drag moves exactly one connection: measure the scene once and
+    // reroute only that edge per frame — a full-scene reroute per pointermove
+    // is what made handle drags crawl on 100+ step documents.
+    const dragGeometry = collectSceneGeometry(svg);
+    const onlyThisEdge = new Set([linkId]);
+    let bendFrameQueued = false;
+    let bendPendingOffset = null;
 
     const onMove = (moveEvent) => {
       const point = clientToSvg(svg, moveEvent.clientX, moveEvent.clientY);
       const delta = handleDirection === "x" ? (point.x - startPointer.x) : (point.y - startPointer.y);
-      const newOffset = Math.round(existingOffset + delta);
-
-      app.doc.overrides.routes[linkId] = {
-        ...(app.doc.overrides.routes[linkId] || {}),
-        bendOffset: newOffset
-      };
-
-      rerouteEdges(svg);
+      bendPendingOffset = Math.round(existingOffset + delta);
+      pulseCanvasInteraction();
+      if (bendFrameQueued) return;
+      bendFrameQueued = true;
+      requestAnimationFrame(() => {
+        bendFrameQueued = false;
+        if (bendPendingOffset === null) return;
+        app.doc.overrides.routes[linkId] = {
+          ...(app.doc.overrides.routes[linkId] || {}),
+          bendOffset: bendPendingOffset
+        };
+        bendPendingOffset = null;
+        rerouteEdges(svg, { geometry: dragGeometry, onlyEdgeIds: onlyThisEdge });
+      });
     };
 
     const onUp = () => {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
+      if (bendPendingOffset !== null) {
+        app.doc.overrides.routes[linkId] = {
+          ...(app.doc.overrides.routes[linkId] || {}),
+          bendOffset: bendPendingOffset
+        };
+        bendPendingOffset = null;
+      }
+      rerouteEdges(svg); // full pass so every neighboring route settles
       pushHistory();
       scheduleSave();
       updateLayoutState();
@@ -7138,13 +7327,18 @@ if (els.canvasWrapper) {
     const dy = event.clientY - startPanPointer.y;
     app.panX = startPanPos.x + dx;
     app.panY = startPanPos.y + dy;
-    applyCanvasTransform();
+    pulseCanvasInteraction();
+    scheduleCanvasTransform();
   });
 
   const endCanvasPan = event => {
     if (!isCanvasPanning) return;
     isCanvasPanning = false;
     els.canvasWrapper.classList.remove("is-panning");
+    // A pointer gesture has a definite end — settle to the crisp raster now
+    // instead of waiting out the idle timer (wheel streams still use it).
+    if (canvasInteractionIdleTimer) clearTimeout(canvasInteractionIdleTimer);
+    settleCanvasInteraction();
     try {
       if (event?.pointerId) els.canvasWrapper.releasePointerCapture(event.pointerId);
     } catch {}
@@ -7170,12 +7364,14 @@ if (els.canvasWrapper) {
         app.panX = mouseX - k * (mouseX - app.panX);
         app.panY = mouseY - k * (mouseY - app.panY);
         app.zoomScale = newScale;
-        applyCanvasTransform();
+        pulseCanvasInteraction();
+        scheduleCanvasTransform();
       }
     } else {
       app.panX -= event.deltaX;
       app.panY -= event.deltaY;
-      applyCanvasTransform();
+      pulseCanvasInteraction();
+      scheduleCanvasTransform();
     }
   }, { passive: false });
 
@@ -7202,10 +7398,10 @@ if (els.canvasWrapper) {
 
     const key = event.key.toLowerCase();
     if (["arrowleft", "arrowright", "arrowup", "arrowdown", "+", "=", "-", "0", "f"].includes(key)) {
-      if (key === "arrowleft") { event.preventDefault(); app.panX += 40; applyCanvasTransform(); }
-      else if (key === "arrowright") { event.preventDefault(); app.panX -= 40; applyCanvasTransform(); }
-      else if (key === "arrowup") { event.preventDefault(); app.panY += 40; applyCanvasTransform(); }
-      else if (key === "arrowdown") { event.preventDefault(); app.panY -= 40; applyCanvasTransform(); }
+      if (key === "arrowleft") { event.preventDefault(); app.panX += 40; pulseCanvasInteraction(); scheduleCanvasTransform(); }
+      else if (key === "arrowright") { event.preventDefault(); app.panX -= 40; pulseCanvasInteraction(); scheduleCanvasTransform(); }
+      else if (key === "arrowup") { event.preventDefault(); app.panY += 40; pulseCanvasInteraction(); scheduleCanvasTransform(); }
+      else if (key === "arrowdown") { event.preventDefault(); app.panY -= 40; pulseCanvasInteraction(); scheduleCanvasTransform(); }
       else if (key === "+" || key === "=") { event.preventDefault(); zoomCanvasIn(); }
       else if (key === "-") { event.preventDefault(); zoomCanvasOut(); }
       else if (key === "0") { event.preventDefault(); resetCanvasZoom(); }

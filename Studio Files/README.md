@@ -33,7 +33,10 @@ the tool for that.
    and **Save to Folder** to update `diagrams/`.
 4. Use **Attach source file** when Gemma should build the diagram from a Word,
    PowerPoint, Excel, PDF, text, RTF, or OpenDocument file. Extraction happens
-   locally and the original file is not copied into the workspace.
+   locally and the original file is not copied into the workspace. Long
+   documents are read section-by-section (with live progress in the dialog)
+   before the outline is assembled, so a 30-page guide takes a few minutes but
+   arrives with its real structure intact.
 
 The server binds only to `127.0.0.1`. Its file access is limited to
 `diagrams/*.studio.json`, and its small activity memory stays in the ignored
@@ -55,7 +58,8 @@ rebuild enormous. They are published as Release assets instead.
 ```bash
 npm install
 npm run build     # -> "Mermaid Studio.html"
-npm run verify    # 49 static assertions against the built file
+npm run verify    # 53 static assertions against the built file
+npm run test:ai   # deterministic AI-pipeline tests (no Ollama needed)
 ```
 
 To also build the lightweight variant:
@@ -258,6 +262,28 @@ diagram currently loaded**.
 - Syntax errors in Advanced Mermaid show a banner while the last good preview
   stays intact. Malformed files produce a toast, never data loss.
 
+**Local AI assistant (launcher mode)**
+- Generates a reviewable **outline JSON** — never raw Mermaid — that you inspect
+  and edit before importing. The outline speaks the renderer's full structural
+  language: **phases** (named bands), **main steps** with kinds
+  (start/process/decision/document/system/end), **substeps** (bounded detail
+  pockets under a parent step), labeled **decision branches**, and backward
+  edges that import as return loops.
+- **Long sources are read in sections**: page furniture (repeated
+  headers/footers, classification banners, page numbers) is stripped, the
+  document is split at paragraph boundaries, each section is condensed into
+  structured process notes by the local model, and the final outline is
+  assembled from the merged notes. Short sources keep the fast single call.
+- **Self-repairing**: invalid JSON triggers one corrective retry; duplicate
+  keys, edge typos (bounded edit distance), unknown references, self-loops,
+  interleaved phase membership, and over-budget substeps are repaired or
+  dropped with visible warnings — a generation practically never dead-ends.
+- **Live progress**: the dialog polls the server (`/api/ai/progress`) and
+  narrates multi-minute runs ("Reading section 3 of 4…").
+- Revise mode hands the model your **current diagram in the same outline
+  format** it must produce, so revisions preserve structure instead of
+  paraphrasing it.
+
 **Bundled examples**
 Two worked example processes ship with the app and are selectable from the
 diagram library: a **Product Change Request Process** (intake and drafting →
@@ -283,7 +309,7 @@ council).
 │   └── benchmark-fixture.js   # Canonical 60-step benchmark document (self-checking)
 ├── scripts/
 │   ├── build.mjs                                  # Single-file bundler (esbuild + inlining)
-│   ├── verify-offline.mjs                         # 48-assertion static verification suite
+│   ├── verify-offline.mjs                         # 53-assertion static verification suite
 │   ├── emit-benchmark-fixture.mjs                 # Writes test-fixtures/benchmark-complex.json
 │   ├── emit-product-change-request-process.mjs    # Writes the bundled change-request example
 │   └── emit-capital-project-approval-process.mjs  # Writes the bundled capital-project example
@@ -300,7 +326,7 @@ council).
 
 ### Verification
 
-`npm run verify` runs 48 static assertions against the built artifact: offline
+`npm run verify` runs 53 static assertions against the built artifact: offline
 and CSP integrity, asset inlining, bundled controls, the versioned document
 model, the native scene renderer, Smart Snake and its determinism hook, the
 14-shape catalog, collision repair, 5%–2000% zoom, print/export paths,

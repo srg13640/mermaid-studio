@@ -30,11 +30,13 @@ Everything else is developer material used to build and verify the editor.
 
 The local assistant is deliberately limited to:
 
-- diagram names and basic diagram metadata inside **`diagrams/`**
 - the extracted text of a source file you explicitly attach
 - the current diagram when you explicitly choose to revise it
 - a saved diagram you explicitly select as a reference
-- recent Mermaid Studio activity stored in **`.mermaid-studio/`**
 
-Attached files are read in memory and are not copied into the workspace. It
-does not receive unrestricted access to your Mac or the rest of your files.
+That is the whole prompt. Workspace file listings and recent activity stay on
+disk for the app's own use and are no longer sent to the model at all.
+Attached files are read in memory and are not copied into the workspace. Long
+attachments are read section-by-section (the dialog shows progress), and the
+model returns a phases + steps + substeps outline you review before importing.
+It does not receive unrestricted access to your Mac or the rest of your files.
