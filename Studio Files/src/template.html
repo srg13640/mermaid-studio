@@ -211,6 +211,9 @@
       <button class="tool-button" id="zoom-fit" type="button" title="Fit the full diagram in the canvas">
         <span class="fit-icon" aria-hidden="true">⌗</span><span>Fit</span>
       </button>
+      <button class="tool-button" id="present-btn" type="button" title="Play the briefing walkthrough full screen — define stops in the Present card of the Visual Builder">
+        <span aria-hidden="true">▶</span><span>Present</span>
+      </button>
       <button class="primary export-button" id="export-png" type="button" title="Save a 300 DPI PNG with at least 3000px bounds when the browser pixel budget allows">
         <span aria-hidden="true">↓</span><span>Save PNG</span>
       </button>
@@ -292,6 +295,25 @@
             <div class="vb-inline-group">
               <input id="vb-new-phase-name" placeholder="e.g. 3. Approval &amp; Publishing" autocomplete="off">
               <button type="button" class="tool-button" id="vb-add-phase-btn">➕ Add Phase</button>
+            </div>
+          </div>
+
+          <!-- Section A3: Present / Briefing Stops Card -->
+          <div class="vb-card vb-present-card">
+            <div class="vb-card-header">
+              <div>
+                <strong>🎬 Present — Briefing Stops</strong>
+                <small>Pan &amp; zoom the canvas to frame a view, then capture it as a stop. Present plays your stops in order, full screen.</small>
+              </div>
+            </div>
+            <div class="vb-inline-group">
+              <input id="vb-new-stop-name" placeholder="e.g. Phase 2 — Review Board" autocomplete="off" maxlength="80">
+              <button type="button" class="tool-button" id="vb-capture-stop-btn" title="Save the current canvas view as the next briefing stop">📸 Capture View</button>
+            </div>
+            <div class="vb-stops-list" id="vb-stops-list" role="list" aria-label="Briefing stops in play order"></div>
+            <div class="vb-actions-row">
+              <button type="button" class="tool-button primary-accent" id="vb-present-btn" title="Play the briefing walkthrough full screen">▶ Present</button>
+              <button type="button" class="tool-button" id="vb-export-briefing-btn" title="Save a self-contained briefing web page — the diagram plus this walkthrough, playable anywhere offline without Mermaid Studio">📽️ Export Briefing HTML</button>
             </div>
           </div>
 
@@ -679,6 +701,18 @@
       </div>
     </form>
   </dialog>
+
+  <!-- Present-mode heads-up display: the only chrome visible while presenting. -->
+  <div class="present-hud" id="present-hud" role="toolbar" aria-label="Presentation controls" hidden>
+    <button type="button" id="present-prev-btn" title="Previous stop (Left arrow)" aria-label="Previous stop">‹</button>
+    <div class="present-hud-info" aria-live="polite">
+      <strong id="present-stop-title">Overview</strong>
+      <span id="present-counter">1 / 1</span>
+    </div>
+    <button type="button" id="present-next-btn" title="Next stop (Right arrow or Space)" aria-label="Next stop">›</button>
+    <span class="present-hud-hint" aria-hidden="true">→ next · ← back · Esc end</span>
+    <button type="button" id="present-exit-btn" title="End the presentation (Escape)">✕ End</button>
+  </div>
 
   <div class="sr-only" id="sr-announcer" aria-live="polite" aria-atomic="true"></div>
   <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>

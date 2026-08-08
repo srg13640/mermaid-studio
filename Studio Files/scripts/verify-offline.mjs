@@ -167,6 +167,25 @@ check(
   "content-aware viewport math (sceneCssMapping) and keyboard selection clearing are bundled"
 );
 
+// Present mode & briefing stops (camera walkthrough feature)
+check(
+  html.includes("malformed presentation stop record") && html.includes("malformed presentation block"),
+  "presentation stops are part of the validated Studio document schema"
+);
+check(
+  html.includes("vb-capture-stop-btn") && html.includes("vb-stops-list") && html.includes("Capture View"),
+  "briefing stop editor (capture/reorder/rename/update/delete) is bundled"
+);
+check(
+  html.includes("present-hud") && html.includes("present-btn") && html.includes("is-presenting")
+    && html.includes("present-next-btn") && html.includes("present-prev-btn") && html.includes("present-exit-btn"),
+  "full-screen Present mode (HUD, keyboard walkthrough, chrome hiding) is bundled"
+);
+check(
+  html.includes("Export Briefing HTML") && html.includes("briefing.html"),
+  "self-contained briefing HTML export is bundled"
+);
+
 // The PRODUCT_CONTRACT.md §4 composition contract for the shared complex benchmark
 // fixture, verified against the canonical fixture module itself.
 const { makeBenchmarkDoc } = await import(new URL("../src/benchmark-fixture.js", import.meta.url));

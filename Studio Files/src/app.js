@@ -336,6 +336,11 @@ function ensureNativeDocumentDefaults(doc) {
       backward: routing.backward || DEFAULT_LAYOUT_SPEC.routing.backward
     }
   };
+  // Briefing camera stops (presentation walkthrough). Absent on every pre-feature
+  // save, so a missing block defaults to "no stops" — but a PRESENT block is left
+  // exactly as-is for validateDoc's strict checks: stops are user-authored briefing
+  // content, and silently repairing a malformed list would drop someone's brief.
+  if (doc.presentation == null) doc.presentation = { stops: [] };
   const exportSettings = doc.exportSettings && typeof doc.exportSettings === "object" ? doc.exportSettings : {};
   doc.exportSettings = {
     rasterDpi: Math.max(300, Number(exportSettings.rasterDpi) || DEFAULT_EXPORT_SPEC.rasterDpi),
@@ -374,17 +379,17 @@ function ensureNativeDocumentDefaults(doc) {
 }
 
 function makeDocMeta() {
-  return { nextIds: { step: 1, phase: 1, connection: 1 } };
+  return { nextIds: { step: 1, phase: 1, connection: 1, stop: 1 } };
 }
 
-// Mints a fresh opaque ID for the given entity kind ("step" | "phase" | "connection").
-// IDs are never reused and never recomputed from a label/position/token.
+// Mints a fresh opaque ID for the given entity kind ("step" | "phase" | "connection"
+// | "stop"). IDs are never reused and never recomputed from a label/position/token.
 function mintId(doc, kind) {
   doc.meta = doc.meta || makeDocMeta();
-  doc.meta.nextIds = doc.meta.nextIds || { step: 1, phase: 1, connection: 1 };
+  doc.meta.nextIds = doc.meta.nextIds || { step: 1, phase: 1, connection: 1, stop: 1 };
   const n = doc.meta.nextIds[kind] || 1;
   doc.meta.nextIds[kind] = n + 1;
-  const prefix = kind === "step" ? "nd" : kind === "phase" ? "ph" : "cn";
+  const prefix = kind === "step" ? "nd" : kind === "phase" ? "ph" : kind === "stop" ? "vs" : "cn";
   return `${prefix}_${n}`;
 }
 
@@ -410,6 +415,9 @@ function emptyStudioDocument() {
     overrides: { positions: {}, routes: {} },
     nodeStyles: {},
     badges: {},
+    // Briefing camera stops: ordered named viewport rectangles (SVG userspace)
+    // that Present mode and the briefing HTML export play through in array order.
+    presentation: { stops: [] },
     meta: makeDocMeta(),
     conversionNotice: null,
     // Legacy/text-only mode (PRODUCT_CONTRACT.md §2.4): set when a Mermaid source
@@ -1035,6 +1043,26 @@ function validateDoc(doc) {
     || !doc.badges || typeof doc.badges !== "object" || Array.isArray(doc.badges)) {
     return { valid: false, error: "malformed nodeStyles/badges" };
   }
+  // Briefing stops are validated as strictly as structure: Present mode and the
+  // briefing export dereference stop.view unguarded, and a NaN/zero-size view rect
+  // would produce a non-finite camera transform.
+  if (typeof doc.presentation !== "object" || doc.presentation === null || Array.isArray(doc.presentation)
+    || !Array.isArray(doc.presentation.stops)) {
+    return { valid: false, error: "malformed presentation block (stops must be an array)" };
+  }
+  for (const stop of doc.presentation.stops) {
+    if (!stop || typeof stop !== "object" || typeof stop.id !== "string" || typeof stop.title !== "string") {
+      return { valid: false, error: "malformed presentation stop record" };
+    }
+    const view = stop.view;
+    if (!view || typeof view !== "object"
+      || !Number.isFinite(view.x) || !Number.isFinite(view.y)
+      || !Number.isFinite(view.width) || !Number.isFinite(view.height)
+      || view.width <= 0 || view.height <= 0) {
+      return { valid: false, error: `presentation stop "${stop.id}" has a malformed view rectangle` };
+    }
+    if (!claimId(stop.id)) return { valid: false, error: `duplicate id "${stop.id}"` };
+  }
   return { valid: true };
 }
 
@@ -1055,12 +1083,14 @@ function repairNextIds(doc) {
   ];
   const phaseIdList = Array.isArray(doc.phases) ? doc.phases.map(p => p && p.id) : [];
   const connIdList = Array.isArray(doc.connections) ? doc.connections.map(c => c && c.id) : [];
+  const stopIdList = Array.isArray(doc.presentation?.stops) ? doc.presentation.stops.map(s => s && s.id) : [];
   doc.meta = doc.meta && typeof doc.meta === "object" ? doc.meta : {};
   const current = doc.meta.nextIds && typeof doc.meta.nextIds === "object" ? doc.meta.nextIds : {};
   doc.meta.nextIds = {
     step: Math.max(Number(current.step) || 1, maxOrdinal("nd", stepLikeIds) + 1),
     phase: Math.max(Number(current.phase) || 1, maxOrdinal("ph", phaseIdList) + 1),
-    connection: Math.max(Number(current.connection) || 1, maxOrdinal("cn", connIdList) + 1)
+    connection: Math.max(Number(current.connection) || 1, maxOrdinal("cn", connIdList) + 1),
+    stop: Math.max(Number(current.stop) || 1, maxOrdinal("vs", stopIdList) + 1)
   };
   return doc;
 }
@@ -1408,6 +1438,20 @@ const els = {
   vbAddNodeBtn: document.querySelector("#vb-add-node-btn"),
   vbNewPhaseName: document.querySelector("#vb-new-phase-name"),
   vbAddPhaseBtn: document.querySelector("#vb-add-phase-btn"),
+
+  // Present / briefing stops
+  presentBtn: document.querySelector("#present-btn"),
+  vbNewStopName: document.querySelector("#vb-new-stop-name"),
+  vbCaptureStopBtn: document.querySelector("#vb-capture-stop-btn"),
+  vbStopsList: document.querySelector("#vb-stops-list"),
+  vbPresentBtn: document.querySelector("#vb-present-btn"),
+  vbExportBriefingBtn: document.querySelector("#vb-export-briefing-btn"),
+  presentHud: document.querySelector("#present-hud"),
+  presentPrevBtn: document.querySelector("#present-prev-btn"),
+  presentNextBtn: document.querySelector("#present-next-btn"),
+  presentExitBtn: document.querySelector("#present-exit-btn"),
+  presentStopTitle: document.querySelector("#present-stop-title"),
+  presentCounter: document.querySelector("#present-counter"),
 
   inspector: document.querySelector("#vb-inspector"),
   inspectorActiveContent: document.querySelector("#inspector-active-content"),
@@ -4027,6 +4071,7 @@ function settleCanvasInteraction() {
 
 function fitDiagramToCanvas(options = {}) {
   if (!app.currentSvg || !els.canvasWrapper) return;
+  cancelCameraFlight();
 
   // Refresh the scene viewBox first so Fit covers nodes dragged beyond the last
   // rendered bounds (Studio scenes only; mermaid legacy SVGs own their viewBox).
@@ -4052,6 +4097,7 @@ function fitDiagramToCanvas(options = {}) {
 
 function zoomCanvasIn() {
   if (!els.canvasWrapper) return;
+  cancelCameraFlight();
   const rect = els.canvasWrapper.getBoundingClientRect();
   const mouseX = rect.width / 2;
   const mouseY = rect.height / 2;
@@ -4069,6 +4115,7 @@ function zoomCanvasIn() {
 
 function zoomCanvasOut() {
   if (!els.canvasWrapper) return;
+  cancelCameraFlight();
   const rect = els.canvasWrapper.getBoundingClientRect();
   const mouseX = rect.width / 2;
   const mouseY = rect.height / 2;
@@ -4085,6 +4132,7 @@ function zoomCanvasOut() {
 }
 
 function resetCanvasZoom() {
+  cancelCameraFlight();
   app.zoomScale = 1.0;
   const mapping = sceneCssMapping();
   if (mapping) {
@@ -4097,6 +4145,127 @@ function resetCanvasZoom() {
   }
   applyCanvasTransform();
   toast("Reset zoom to 100%");
+}
+
+/* --- Briefing camera engine -------------------------------------------
+   A briefing stop is a named rectangle in SVG userspace — the exact region of
+   the scene that was visible when the stop was captured. Userspace is the one
+   coordinate system that survives window resizes, Split/Full Canvas toggles,
+   and projector hookups: the camera re-derives concrete pan/zoom values from
+   the live sceneCssMapping() every time a stop is applied, so a stop framed on
+   a laptop shows the same content on any screen. */
+
+// The scene rectangle (SVG userspace) currently visible in the canvas viewport.
+function currentViewportRect() {
+  const mapping = sceneCssMapping();
+  const svg = app.currentSvg;
+  if (!mapping || !svg) return null;
+  const vb = svgViewBox(svg);
+  const z = app.zoomScale;
+  if (!Number.isFinite(z) || z <= 0) return null;
+  // Inverse of the render mapping: css = z * (tx + (u - vb.x) * s) + pan.
+  const userX = cssX => vb.x + ((cssX - app.panX) / z - mapping.tx) / mapping.s;
+  const userY = cssY => vb.y + ((cssY - app.panY) / z - mapping.ty) / mapping.s;
+  const x1 = userX(0);
+  const y1 = userY(0);
+  const x2 = userX(mapping.cw);
+  const y2 = userY(mapping.ch);
+  const rect = { x: x1, y: y1, width: x2 - x1, height: y2 - y1 };
+  if (![rect.x, rect.y, rect.width, rect.height].every(Number.isFinite) || rect.width <= 0 || rect.height <= 0) return null;
+  return rect;
+}
+
+// Pan/zoom values that center the given userspace rect in the viewport ("meet"
+// fit — the whole rect is visible, letterboxed on the shorter axis).
+function viewportForRect(rect) {
+  const mapping = sceneCssMapping();
+  const svg = app.currentSvg;
+  if (!mapping || !svg || !rect || !(rect.width > 0) || !(rect.height > 0)) return null;
+  const vb = svgViewBox(svg);
+  const zoom = Math.max(MIN_CANVAS_ZOOM, Math.min(MAX_CANVAS_ZOOM,
+    Math.min(mapping.cw / (rect.width * mapping.s), mapping.ch / (rect.height * mapping.s))));
+  const cx = rect.x + rect.width / 2;
+  const cy = rect.y + rect.height / 2;
+  return {
+    zoomScale: zoom,
+    panX: mapping.cw / 2 - zoom * (mapping.tx + (cx - vb.x) * mapping.s),
+    panY: mapping.ch / 2 - zoom * (mapping.ty + (cy - vb.y) * mapping.s)
+  };
+}
+
+let cameraFlightFrame = null;
+function cancelCameraFlight() {
+  if (cameraFlightFrame != null) {
+    cancelAnimationFrame(cameraFlightFrame);
+    cameraFlightFrame = null;
+  }
+}
+
+function reducedMotionPreferred() {
+  return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+
+// Animated camera move to a userspace rect: the visible-rect center interpolates
+// linearly while zoom interpolates in log space, so a long flight reads as one
+// smooth pull-back-and-dive instead of a zoom that outruns the pan. Honors
+// reduced motion (and options.animate === false) by jumping directly.
+function flyToRect(rect, options = {}) {
+  const target = viewportForRect(rect);
+  if (!target) return false;
+  cancelCameraFlight();
+  const jump = options.animate === false || reducedMotionPreferred();
+  const from = currentViewportRect();
+  if (jump || !from) {
+    app.zoomScale = target.zoomScale;
+    app.panX = target.panX;
+    app.panY = target.panY;
+    applyCanvasTransform();
+    return true;
+  }
+  const fromCx = from.x + from.width / 2;
+  const fromCy = from.y + from.height / 2;
+  const toCx = rect.x + rect.width / 2;
+  const toCy = rect.y + rect.height / 2;
+  const fromZoom = app.zoomScale;
+  const toZoom = target.zoomScale;
+  // Flight time grows gently with how far the camera travels (in units of the
+  // destination view's own size) and how much the zoom changes, clamped to a
+  // briefing-friendly 480–1200ms.
+  const travel = Math.hypot(toCx - fromCx, toCy - fromCy) / Math.max(1, Math.min(rect.width, rect.height));
+  const zoomHop = Math.abs(Math.log(toZoom / Math.max(1e-6, fromZoom)));
+  const duration = Math.max(480, Math.min(1200, 480 + travel * 260 + zoomHop * 300));
+  const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const start = performance.now();
+  const stepFrame = now => {
+    cameraFlightFrame = null;
+    const t = Math.min(1, (now - start) / duration);
+    const e = ease(t);
+    const zoom = Math.exp(Math.log(fromZoom) + (Math.log(toZoom) - Math.log(fromZoom)) * e);
+    const cx = fromCx + (toCx - fromCx) * e;
+    const cy = fromCy + (toCy - fromCy) * e;
+    const mapping = sceneCssMapping();
+    const svg = app.currentSvg;
+    if (!mapping || !svg) return;
+    const vb = svgViewBox(svg);
+    app.zoomScale = zoom;
+    app.panX = mapping.cw / 2 - zoom * (mapping.tx + (cx - vb.x) * mapping.s);
+    app.panY = mapping.ch / 2 - zoom * (mapping.ty + (cy - vb.y) * mapping.s);
+    if (t < 1) {
+      pulseCanvasInteraction();
+      applyCanvasTransform();
+      cameraFlightFrame = requestAnimationFrame(stepFrame);
+    } else {
+      // Land exactly on the computed target, then settle to the crisp raster.
+      app.zoomScale = toZoom;
+      app.panX = target.panX;
+      app.panY = target.panY;
+      if (canvasInteractionIdleTimer) clearTimeout(canvasInteractionIdleTimer);
+      settleCanvasInteraction();
+    }
+  };
+  pulseCanvasInteraction();
+  cameraFlightFrame = requestAnimationFrame(stepFrame);
+  return true;
 }
 
 // Studio-native scenes tag every node group as g.ms-node; g.node only appears in the
@@ -6283,12 +6452,361 @@ function renderStructureList(steps) {
   });
 }
 
+/* --- Briefing stops (presentation walkthrough) -------------------------
+   Stops are presentation metadata like badges and node styles: they live in the
+   versioned document (so a saved .studio.json replays the same brief anywhere),
+   ride through undo/redo as ordinary history snapshots, and never affect layout,
+   structure, or the Mermaid projection. Array order IS play order. Legacy
+   (text-only) documents may hold stops too — the camera works on any rendered
+   scene, so a mermaid-rendered diagram can still be briefed. */
+
+function presentationStops() {
+  return app.doc.presentation && Array.isArray(app.doc.presentation.stops) ? app.doc.presentation.stops : [];
+}
+
+function findStopById(id) {
+  return presentationStops().find(stop => stop.id === id) || null;
+}
+
+// Two-decimal userspace coordinates: precise enough for any zoom the camera can
+// reach, without turning saved files into 17-significant-digit noise.
+function roundedViewRect(rect) {
+  const r = value => Math.round(value * 100) / 100;
+  return { x: r(rect.x), y: r(rect.y), width: r(rect.width), height: r(rect.height) };
+}
+
+// Stops never touch structure or geometry, so no re-render/projection pass is
+// needed — but every mutation is still one discrete, undoable history entry.
+function commitPresentationChange(message) {
+  pushHistory();
+  scheduleSave();
+  updatePresentationUi();
+  if (message) toast(message, "good");
+}
+
+function captureStopFromView(title) {
+  const rect = currentViewportRect();
+  if (!rect) {
+    toast("There is no rendered diagram to frame yet.", "bad");
+    return null;
+  }
+  if (!app.doc.presentation || !Array.isArray(app.doc.presentation.stops)) {
+    app.doc.presentation = { stops: [] };
+  }
+  const stops = app.doc.presentation.stops;
+  const clean = String(title || "").trim();
+  const stop = {
+    id: mintId(app.doc, "stop"),
+    title: clean || `Stop ${stops.length + 1}`,
+    view: roundedViewRect(rect)
+  };
+  stops.push(stop);
+  commitPresentationChange(`Captured briefing stop "${stop.title}" — it plays ${stops.length === 1 ? "first" : `as stop ${stops.length}`}`);
+  return deepCopy(stop);
+}
+
+function renameStop(id, title) {
+  const stop = findStopById(id);
+  const clean = String(title || "").trim();
+  if (!stop || !clean || clean === stop.title) {
+    updatePresentationUi();
+    return;
+  }
+  stop.title = clean;
+  commitPresentationChange(`Renamed briefing stop to "${clean}"`);
+}
+
+function moveStop(id, dir) {
+  const stops = presentationStops();
+  const index = stops.findIndex(stop => stop.id === id);
+  if (index < 0) return false;
+  const target = index + dir;
+  if (target < 0 || target >= stops.length) {
+    toast(dir < 0 ? "That stop already plays first" : "That stop already plays last", "bad");
+    return false;
+  }
+  [stops[index], stops[target]] = [stops[target], stops[index]];
+  commitPresentationChange(`Moved briefing stop "${stops[target].title}" ${dir < 0 ? "earlier" : "later"} in the walkthrough`);
+  return true;
+}
+
+function updateStopView(id) {
+  const stop = findStopById(id);
+  if (!stop) return;
+  const rect = currentViewportRect();
+  if (!rect) {
+    toast("There is no rendered diagram to frame yet.", "bad");
+    return;
+  }
+  stop.view = roundedViewRect(rect);
+  commitPresentationChange(`Updated briefing stop "${stop.title}" to the current view`);
+}
+
+function deleteStop(id) {
+  const stops = presentationStops();
+  const index = stops.findIndex(stop => stop.id === id);
+  if (index < 0) return;
+  const [removed] = stops.splice(index, 1);
+  commitPresentationChange(`Removed briefing stop "${removed.title}"`);
+}
+
+function goToStop(id, options = {}) {
+  const stop = findStopById(id);
+  if (!stop) return false;
+  const moved = flyToRect(stop.view, options);
+  if (moved) announce(`Moved the canvas to briefing stop: ${stop.title}`);
+  else toast("There is no rendered diagram to move yet.", "bad");
+  return moved;
+}
+
+function updatePresentationUi() {
+  if (!els.vbStopsList) return;
+  const stops = presentationStops();
+  els.vbStopsList.innerHTML = "";
+  if (!stops.length) {
+    const empty = document.createElement("p");
+    empty.className = "vb-stops-empty";
+    empty.textContent = "No stops yet. Pan and zoom the canvas to frame a view, then capture it. Presenting without stops shows a single fitted overview.";
+    els.vbStopsList.appendChild(empty);
+  } else {
+    stops.forEach((stop, index) => els.vbStopsList.appendChild(buildStopRow(stop, index, stops.length)));
+  }
+  if (els.vbPresentBtn) {
+    els.vbPresentBtn.textContent = stops.length ? `▶ Present (${stops.length} stop${stops.length === 1 ? "" : "s"})` : "▶ Present";
+  }
+}
+
+function buildStopRow(stop, index, total) {
+  const row = document.createElement("div");
+  row.className = "vb-stop-row";
+  row.setAttribute("role", "listitem");
+
+  const go = document.createElement("button");
+  go.type = "button";
+  go.className = "vb-stop-go";
+  go.title = `Fly the canvas to "${stop.title}"`;
+  go.textContent = `${index + 1}. ${stop.title}`;
+  go.addEventListener("click", () => goToStop(stop.id));
+  row.appendChild(go);
+
+  const tools = document.createElement("span");
+  tools.className = "vb-stop-tools";
+  const addTool = (label, titleText, handler, disabled = false) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = label;
+    btn.title = titleText;
+    btn.setAttribute("aria-label", titleText);
+    btn.disabled = disabled;
+    btn.addEventListener("click", handler);
+    tools.appendChild(btn);
+    return btn;
+  };
+  addTool("⬆︎", `Play "${stop.title}" earlier`, () => moveStop(stop.id, -1), index === 0);
+  addTool("⬇︎", `Play "${stop.title}" later`, () => moveStop(stop.id, 1), index === total - 1);
+  addTool("📸", `Update "${stop.title}" to the current canvas view`, () => updateStopView(stop.id));
+  addTool("✏️", `Rename "${stop.title}"`, () => beginStopRename(row, go, stop));
+  addTool("🗑", `Remove "${stop.title}" from the walkthrough`, () => deleteStop(stop.id));
+  row.appendChild(tools);
+  return row;
+}
+
+// In-place rename: the go-button swaps for a text input; Enter or blur commits,
+// Escape restores. Mirrors the structure list's rename affordance.
+function beginStopRename(row, goButton, stop) {
+  const input = document.createElement("input");
+  input.type = "text";
+  input.value = stop.title;
+  input.maxLength = 80;
+  input.className = "vb-stop-rename";
+  input.setAttribute("aria-label", "Briefing stop name");
+  let finished = false;
+  const finish = commit => {
+    if (finished) return;
+    finished = true;
+    if (commit) renameStop(stop.id, input.value);
+    else updatePresentationUi();
+  };
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter") { event.preventDefault(); finish(true); }
+    else if (event.key === "Escape") { event.preventDefault(); finish(false); }
+  });
+  input.addEventListener("blur", () => finish(true));
+  row.replaceChild(input, goButton);
+  input.focus();
+  input.select();
+}
+
+/* --- Present mode ------------------------------------------------------
+   A full-screen briefing walkthrough over the live scene: every panel, toolbar,
+   and tip hides (body.is-presenting), the canvas fills the viewport, and the
+   camera flies stop-to-stop under keyboard/HUD control. Present never mutates
+   the document — it is a pure viewport mode, and the pre-presentation pan/zoom
+   is restored exactly on exit. */
+
+let presentState = null; // { index, stops, return:{zoomScale,panX,panY}, usedFullscreen }
+let presentResizeTimer = null;
+
+function isPresenting() {
+  return Boolean(presentState);
+}
+
+// The playlist presented: the document's stops, or — so Present always works,
+// even before any stop is captured — one fitted overview of the whole scene.
+function presentPlaylist() {
+  const stops = presentationStops().map(stop => deepCopy(stop));
+  if (stops.length) return stops;
+  const svg = app.currentSvg;
+  if (!svg) return [];
+  const vb = svgViewBox(svg);
+  if (!vb.width || !vb.height) return [];
+  return [{ id: "overview", title: app.title || "Overview", view: { x: vb.x, y: vb.y, width: vb.width, height: vb.height } }];
+}
+
+// Hiding the editor panel resizes the canvas wrapper (its grid transition
+// animates), so camera targets must be computed on settled geometry — the same
+// polling pattern the Split View ⇄ Full Canvas toggle uses, and setTimeout for
+// the same reason (frame callbacks may be throttled in background/headless).
+function settleWrapperThen(done) {
+  let prevWidth = -1;
+  let prevHeight = -1;
+  const settle = remaining => {
+    const w = els.canvasWrapper ? els.canvasWrapper.clientWidth : 0;
+    const h = els.canvasWrapper ? els.canvasWrapper.clientHeight : 0;
+    if ((w !== prevWidth || h !== prevHeight) && remaining > 0) {
+      prevWidth = w;
+      prevHeight = h;
+      window.setTimeout(() => settle(remaining - 1), 40);
+      return;
+    }
+    done();
+  };
+  window.setTimeout(() => settle(12), 0);
+}
+
+function enterPresentMode() {
+  if (isPresenting()) return;
+  const playlist = presentPlaylist();
+  if (!playlist.length) {
+    toast("There is no rendered diagram to present yet.", "bad");
+    return;
+  }
+  commitPendingHistory();
+  cancelCameraFlight();
+  presentState = {
+    index: -1,
+    stops: playlist,
+    return: { zoomScale: app.zoomScale, panX: app.panX, panY: app.panY },
+    usedFullscreen: false
+  };
+  document.body.classList.add("is-presenting");
+  if (els.presentHud) els.presentHud.hidden = false;
+  // Fullscreen is best-effort projection polish; the walkthrough is identical
+  // without it (denied promise, no API, or iframe restrictions all degrade
+  // silently to the in-window full-canvas stage).
+  try {
+    if (document.documentElement.requestFullscreen) {
+      presentState.usedFullscreen = true;
+      const request = document.documentElement.requestFullscreen();
+      if (request && request.catch) request.catch(() => { if (presentState) presentState.usedFullscreen = false; });
+    }
+  } catch {}
+  document.addEventListener("keydown", onPresentKeydown, true);
+  document.addEventListener("fullscreenchange", onPresentFullscreenChange);
+  window.addEventListener("resize", onPresentResize);
+  settleWrapperThen(() => showPresentStop(0, {}));
+}
+
+function exitPresentMode() {
+  if (!presentState) return;
+  const state = presentState;
+  presentState = null;
+  cancelCameraFlight();
+  clearTimeout(presentResizeTimer);
+  document.removeEventListener("keydown", onPresentKeydown, true);
+  document.removeEventListener("fullscreenchange", onPresentFullscreenChange);
+  window.removeEventListener("resize", onPresentResize);
+  document.body.classList.remove("is-presenting");
+  if (els.presentHud) els.presentHud.hidden = true;
+  if (state.usedFullscreen && document.fullscreenElement) {
+    try { document.exitFullscreen(); } catch {}
+  }
+  // Return to the exact pre-presentation viewport once the panels are back.
+  settleWrapperThen(() => {
+    app.zoomScale = state.return.zoomScale;
+    app.panX = state.return.panX;
+    app.panY = state.return.panY;
+    applyCanvasTransform();
+  });
+  announce("Presentation ended");
+  if (els.presentBtn) els.presentBtn.focus();
+}
+
+function showPresentStop(index, options = {}) {
+  if (!presentState) return;
+  const total = presentState.stops.length;
+  const clamped = Math.max(0, Math.min(total - 1, index));
+  presentState.index = clamped;
+  const stop = presentState.stops[clamped];
+  if (els.presentStopTitle) els.presentStopTitle.textContent = stop.title;
+  if (els.presentCounter) els.presentCounter.textContent = `${clamped + 1} / ${total}`;
+  if (els.presentPrevBtn) els.presentPrevBtn.disabled = clamped === 0;
+  if (els.presentNextBtn) els.presentNextBtn.disabled = clamped === total - 1;
+  flyToRect(stop.view, options);
+  announce(`Stop ${clamped + 1} of ${total}: ${stop.title}`);
+}
+
+function presentNext(options = {}) {
+  if (presentState) showPresentStop(presentState.index + 1, options);
+}
+
+function presentPrev(options = {}) {
+  if (presentState) showPresentStop(presentState.index - 1, options);
+}
+
+function onPresentKeydown(event) {
+  if (!presentState) return;
+  // A focused HUD button owns Enter/Space (its native click already advances).
+  const onHudButton = event.target instanceof Element && event.target.closest("#present-hud button");
+  const key = event.key;
+  let handled = true;
+  if (key === "Escape") exitPresentMode();
+  else if ((key === "ArrowRight" || key === "ArrowDown" || key === "PageDown" || ((key === " " || key === "Enter") && !onHudButton))) presentNext();
+  else if (key === "ArrowLeft" || key === "ArrowUp" || key === "PageUp") presentPrev();
+  else if (key === "Home") showPresentStop(0);
+  else if (key === "End") showPresentStop(presentState.stops.length - 1);
+  else handled = false;
+  if (handled) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+}
+
+// Esc inside real fullscreen can exit fullscreen without delivering a keydown;
+// treat losing the fullscreen we requested as ending the presentation.
+function onPresentFullscreenChange() {
+  if (presentState && presentState.usedFullscreen && !document.fullscreenElement) exitPresentMode();
+}
+
+// Projector hookups and window resizes reframe the active stop on the new
+// geometry (debounced past the resize storm), so the framing never drifts.
+function onPresentResize() {
+  clearTimeout(presentResizeTimer);
+  presentResizeTimer = setTimeout(() => {
+    if (presentState && presentState.index >= 0) showPresentStop(presentState.index, { animate: false });
+  }, 160);
+}
+
 function updateVisualBuilderUi() {
   const steps = orderedMainSteps();
   const substepTotal = (app.doc.substeps || []).length;
   const edges = parseEdges();
 
   els.vbStepCount.textContent = String(steps.length + substepTotal);
+
+  // Briefing stops render alongside structure so undo/redo, file open, and
+  // library switches always refresh the walkthrough list too.
+  updatePresentationUi();
 
   // Visible option labels use sequence numbers and titles — never internal IDs.
   const selectedConnectFrom = els.vbConnectFrom.value;
@@ -6938,6 +7456,223 @@ function printPdf() {
   }
 }
 
+/* --- Briefing HTML export ----------------------------------------------
+   A self-contained, offline briefing web page: the full exported SVG scene
+   (fonts embedded by exportSvgMarkup) plus the walkthrough stops and a minimal
+   viewer — keyboard/HUD stop navigation with the same animated camera, free
+   pan/zoom, no editing. It carries the same no-network CSP posture as the app
+   itself, so the file can be emailed or put on a share drive and simply opened. */
+
+function briefingPlaylist(box) {
+  const stops = presentationStops().map(stop => deepCopy(stop));
+  if (stops.length) return stops;
+  return [{ id: "overview", title: app.title || "Overview", view: { x: box.x, y: box.y, width: box.width, height: box.height } }];
+}
+
+function buildBriefingHtml() {
+  const { markup, box } = exportSvgMarkup();
+  const stops = briefingPlaylist(box);
+  const title = app.title || "Process Diagram";
+  // <-escaping keeps any label text (or a literal script-close tag) from
+  // terminating the inline data block. The viewer's own script tags are built
+  // through a runtime join (below) so the minified app bundle never carries a
+  // literal script tag inside a string: build.mjs only escapes the closing
+  // form, the verify suite locates the app's real script tag by searching the
+  // built HTML, and esbuild constant-folds any literal-only concatenation.
+  const scriptTag = ["scr", "ipt"].join("");
+  const data = JSON.stringify({
+    title,
+    box: { x: box.x, y: box.y, width: box.width, height: box.height },
+    stops
+  }).replace(/</g, "\\u003c");
+  const esc = value => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>${esc(title)} — Briefing</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body { background: #F7F8FB; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #stage { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; }
+  #stage.dragging { cursor: grabbing; }
+  #scene { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+  #scene svg { display: block; }
+  .hud {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 10;
+    display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+    background: rgba(23,31,51,0.92); color: #eef2fa;
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(10,16,30,0.4);
+    opacity: 0.35; transition: opacity .18s ease;
+  }
+  .hud:hover, .hud:focus-within { opacity: 1; }
+  .hud button {
+    height: 30px; min-width: 30px; padding: 0 9px; display: grid; place-items: center;
+    font-size: 15px; color: #eef2fa; background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18); border-radius: 8px; cursor: pointer;
+  }
+  .hud button:hover:not(:disabled) { background: rgba(255,255,255,0.22); }
+  .hud button:disabled { opacity: .35; cursor: default; }
+  .hud button:focus-visible { outline: 2px solid #9cc0ff; outline-offset: 1px; }
+  .hud-info { display: grid; gap: 1px; min-width: 130px; max-width: 48vw; text-align: center; }
+  .hud-info strong { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hud-info span { font-size: 10px; color: #b7c3da; }
+  .hud-hint { font-size: 10px; color: #93a1bd; white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .hud { transition: none; } }
+</style>
+</head>
+<body>
+<div id="stage" aria-label="Process diagram briefing. Use the left and right arrow keys to move between stops."><div id="scene">${markup}</div></div>
+<div class="hud" role="toolbar" aria-label="Briefing controls">
+  <button type="button" id="prev" title="Previous stop (Left arrow)" aria-label="Previous stop">‹</button>
+  <div class="hud-info" aria-live="polite"><strong id="stop-title"></strong><span id="counter"></span></div>
+  <button type="button" id="next" title="Next stop (Right arrow or Space)" aria-label="Next stop">›</button>
+  <span class="hud-hint" aria-hidden="true">→ next · ← back · drag to pan · Ctrl+scroll to zoom · 0 reframe</span>
+</div>
+<${scriptTag}>
+"use strict";
+const DATA = ${data};
+const BOX = DATA.box;
+const STOPS = DATA.stops;
+const scene = document.getElementById("scene");
+const stage = document.getElementById("stage");
+const stopTitle = document.getElementById("stop-title");
+const counter = document.getElementById("counter");
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+let z = 1, px = 0, py = 0, index = 0, flight = null;
+const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function apply() { scene.style.transform = "translate(" + px + "px, " + py + "px) scale(" + z + ")"; }
+function cameraFor(rect) {
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const zoom = Math.min(vw / rect.width, vh / rect.height);
+  return {
+    z: zoom,
+    px: vw / 2 - zoom * (rect.x + rect.width / 2 - BOX.x),
+    py: vh / 2 - zoom * (rect.y + rect.height / 2 - BOX.y)
+  };
+}
+function visibleRect() {
+  const vw = window.innerWidth, vh = window.innerHeight;
+  return { x: BOX.x + (0 - px) / z, y: BOX.y + (0 - py) / z, width: vw / z, height: vh / z };
+}
+function cancelFlight() { if (flight != null) { cancelAnimationFrame(flight); flight = null; } }
+function flyTo(rect, animate) {
+  cancelFlight();
+  const target = cameraFor(rect);
+  if (animate === false || reduced) { z = target.z; px = target.px; py = target.py; apply(); return; }
+  const from = visibleRect();
+  const fromCx = from.x + from.width / 2, fromCy = from.y + from.height / 2;
+  const toCx = rect.x + rect.width / 2, toCy = rect.y + rect.height / 2;
+  const fromZ = z, toZ = target.z;
+  const travel = Math.hypot(toCx - fromCx, toCy - fromCy) / Math.max(1, Math.min(rect.width, rect.height));
+  const zoomHop = Math.abs(Math.log(toZ / Math.max(1e-6, fromZ)));
+  const duration = Math.max(480, Math.min(1200, 480 + travel * 260 + zoomHop * 300));
+  const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const start = performance.now();
+  const stepFrame = now => {
+    flight = null;
+    const t = Math.min(1, (now - start) / duration);
+    const e = ease(t);
+    z = Math.exp(Math.log(fromZ) + (Math.log(toZ) - Math.log(fromZ)) * e);
+    const cx = fromCx + (toCx - fromCx) * e;
+    const cy = fromCy + (toCy - fromCy) * e;
+    px = window.innerWidth / 2 - z * (cx - BOX.x);
+    py = window.innerHeight / 2 - z * (cy - BOX.y);
+    apply();
+    if (t < 1) flight = requestAnimationFrame(stepFrame);
+    else { z = toZ; px = target.px; py = target.py; apply(); }
+  };
+  flight = requestAnimationFrame(stepFrame);
+}
+function show(i, animate) {
+  index = Math.max(0, Math.min(STOPS.length - 1, i));
+  const stop = STOPS[index];
+  stopTitle.textContent = stop.title;
+  counter.textContent = (index + 1) + " / " + STOPS.length;
+  prevBtn.disabled = index === 0;
+  nextBtn.disabled = index === STOPS.length - 1;
+  flyTo(stop.view, animate);
+}
+prevBtn.addEventListener("click", () => show(index - 1));
+nextBtn.addEventListener("click", () => show(index + 1));
+document.addEventListener("keydown", event => {
+  const key = event.key;
+  const onButton = event.target instanceof Element && event.target.closest(".hud button");
+  let handled = true;
+  if (key === "ArrowRight" || key === "ArrowDown" || key === "PageDown" || ((key === " " || key === "Enter") && !onButton)) show(index + 1);
+  else if (key === "ArrowLeft" || key === "ArrowUp" || key === "PageUp") show(index - 1);
+  else if (key === "Home") show(0);
+  else if (key === "End") show(STOPS.length - 1);
+  else if (key === "0") show(index, false);
+  else handled = false;
+  if (handled) event.preventDefault();
+});
+let dragging = false, sx = 0, sy = 0, spx = 0, spy = 0;
+stage.addEventListener("pointerdown", event => {
+  if (event.button !== 0 || (event.target instanceof Element && event.target.closest(".hud"))) return;
+  cancelFlight();
+  dragging = true;
+  stage.classList.add("dragging");
+  try { stage.setPointerCapture(event.pointerId); } catch {}
+  sx = event.clientX; sy = event.clientY; spx = px; spy = py;
+});
+stage.addEventListener("pointermove", event => {
+  if (!dragging) return;
+  px = spx + (event.clientX - sx);
+  py = spy + (event.clientY - sy);
+  apply();
+});
+const endDrag = () => { dragging = false; stage.classList.remove("dragging"); };
+stage.addEventListener("pointerup", endDrag);
+stage.addEventListener("pointercancel", endDrag);
+stage.addEventListener("wheel", event => {
+  event.preventDefault();
+  cancelFlight();
+  if (event.ctrlKey || event.metaKey) {
+    const factor = event.deltaY < 0 ? 1.12 : 1 / 1.12;
+    const next = Math.max(0.02, Math.min(24, z * factor));
+    const k = next / z;
+    px = event.clientX - k * (event.clientX - px);
+    py = event.clientY - k * (event.clientY - py);
+    z = next;
+  } else {
+    px -= event.deltaX;
+    py -= event.deltaY;
+  }
+  apply();
+}, { passive: false });
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => show(index, false), 160);
+});
+show(0, false);
+</${scriptTag}>
+</body>
+</html>
+`;
+}
+
+function exportBriefingHtml() {
+  try {
+    const html = buildBriefingHtml();
+    const name = filename("briefing.html");
+    downloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), name);
+    const stopCount = presentationStops().length;
+    toast(`Saved ${name} — ${stopCount || "1 overview"} stop${stopCount === 1 ? "" : "s"}, plays offline in any browser`, "good");
+  } catch (error) {
+    toast(error.message || "Briefing export failed", "bad");
+  }
+}
+
 function syncControlsFromState() {
   els.title.value = app.title;
   els.fontFamily.value = app.fontFamily;
@@ -7313,6 +8048,7 @@ if (els.canvasWrapper) {
     }
 
     isCanvasPanning = true;
+    cancelCameraFlight();
     els.canvasWrapper.classList.add("is-panning");
     try {
       els.canvasWrapper.setPointerCapture(event.pointerId);
@@ -7350,6 +8086,7 @@ if (els.canvasWrapper) {
   /* Pointer-Centered Zoom & Wheel Pan */
   els.canvasWrapper.addEventListener("wheel", event => {
     event.preventDefault();
+    cancelCameraFlight();
     const rect = els.canvasWrapper.getBoundingClientRect();
     const mouseX = event.clientX - rect.left;
     const mouseY = event.clientY - rect.top;
@@ -7726,6 +8463,31 @@ if (els.vbNewPhaseName) {
   });
 }
 
+/* Present / briefing stop controls */
+if (els.vbCaptureStopBtn) {
+  els.vbCaptureStopBtn.addEventListener("click", () => {
+    const captured = captureStopFromView(els.vbNewStopName ? els.vbNewStopName.value : "");
+    if (captured && els.vbNewStopName) {
+      els.vbNewStopName.value = "";
+      els.vbNewStopName.focus();
+    }
+  });
+}
+if (els.vbNewStopName) {
+  els.vbNewStopName.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      els.vbCaptureStopBtn.click();
+    }
+  });
+}
+if (els.presentBtn) els.presentBtn.addEventListener("click", enterPresentMode);
+if (els.vbPresentBtn) els.vbPresentBtn.addEventListener("click", enterPresentMode);
+if (els.vbExportBriefingBtn) els.vbExportBriefingBtn.addEventListener("click", exportBriefingHtml);
+if (els.presentPrevBtn) els.presentPrevBtn.addEventListener("click", () => presentPrev());
+if (els.presentNextBtn) els.presentNextBtn.addEventListener("click", () => presentNext());
+if (els.presentExitBtn) els.presentExitBtn.addEventListener("click", exitPresentMode);
+
 /* Inspector Actions */
 els.inspectorLabel.addEventListener("change", () => {
   if (app.selected.size === 1) {
@@ -7962,6 +8724,16 @@ window.__MERMAID_STUDIO_TEST__ = {
     pushHistory();
     return deepCopy(app.doc);
   },
+  // Loads any raw document through the real validation gate (undoable), the
+  // arbitrary-document sibling of loadBenchmark().
+  loadDocument: raw => {
+    const result = coerceToStudioDocument(deepCopy(raw));
+    if (!result.ok) throw new Error(result.error);
+    commitPendingHistory();
+    restoreSnapshot(result.doc);
+    pushHistory();
+    return deepCopy(app.doc);
+  },
   getNodeIds: () => getNodeGroups().map(nodeIdForGroup),
   parseEdges: () => parseEdges(),
   select: id => toggleNodeSelection(id, false),
@@ -8013,5 +8785,23 @@ window.__MERMAID_STUDIO_TEST__ = {
   requestMermaidExport: () => requestMermaidExport(),
   getMermaidExportText: () => mermaidExportText(),
   getMermaidExportLosses: () => mermaidExportLosses(),
-  exportSvgMarkup
+  exportSvgMarkup,
+  // Present mode & briefing stops. Camera hooks default to animate:false so
+  // assertions read final pan/zoom values without waiting out a flight.
+  getPresentation: () => deepCopy(app.doc.presentation),
+  getViewportRect: () => currentViewportRect(),
+  captureStopFromView: title => captureStopFromView(title),
+  renameStop: (id, title) => renameStop(id, title),
+  moveStop: (id, dir) => moveStop(id, dir),
+  updateStopView: id => updateStopView(id),
+  deleteStop: id => deleteStop(id),
+  goToStop: (id, options) => goToStop(id, options || { animate: false }),
+  enterPresentMode: () => enterPresentMode(),
+  exitPresentMode: () => exitPresentMode(),
+  isPresenting: () => isPresenting(),
+  getPresentIndex: () => (presentState ? presentState.index : -1),
+  showPresentStop: (index, options) => showPresentStop(index, options || { animate: false }),
+  presentNext: options => presentNext(options || { animate: false }),
+  presentPrev: options => presentPrev(options || { animate: false }),
+  buildBriefingHtml: () => buildBriefingHtml()
 };

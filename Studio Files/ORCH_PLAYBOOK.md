@@ -12,13 +12,13 @@ This playbook defines developer procedures, automated verification checks, inter
 ```bash
 npm run build
 ```
-*Output*: Generates `Mermaid Studio.html` (4.47 MB) in the project root.
+*Output*: Generates `Mermaid Studio.html` (4.63 MB) in the project root.
 
 ### 2. Run Offline Verification Suite
 ```bash
 npm run verify
 ```
-*Output*: Runs the 53-assertion static suite in `scripts/verify-offline.mjs` — offline/CSP/asset integrity, bundled controls, the Studio document model, Studio scene, Smart Snake + determinism hook, arrangement menu, structure controls, legacy mode, import/export gates, accessibility hardening, and the PRODUCT_CONTRACT §4 benchmark composition (re-derived structurally from `src/benchmark-fixture.js`).
+*Output*: Runs the 57-assertion static suite in `scripts/verify-offline.mjs` — offline/CSP/asset integrity, bundled controls, the Studio document model, Studio scene, Smart Snake + determinism hook, arrangement menu, structure controls, legacy mode, import/export gates, accessibility hardening, Present mode/briefing stops, and the PRODUCT_CONTRACT §4 benchmark composition (re-derived structurally from `src/benchmark-fixture.js`).
 
 ### 3. Combined Build & Verify
 ```bash
@@ -66,6 +66,8 @@ To prevent gesture fixes from contradicting each other, event handling must foll
 | **Arrange Menu** (`#arrange-menu` details popover) | Click summary / option (`[data-arrange]`) | Sets `doc.layoutMode` (Smart Snake / Vertical / Horizontal / Freeform); recomputes coordinates only — never sequence, grouping, or connections. Disabled ("Text only") for legacy documents. |
 | **Structure List** (`#vb-steps-list` rows: phase heads, steps, substeps) | Click / `Enter` / `ArrowUp`/`ArrowDown` | Selects the element / moves focus between rows. Row ⬆︎/⬇︎ buttons reorder (a discrete undo entry); same-slot drops are true no-ops. |
 | **Structure List** row | Row Drag | Reorders steps/substeps relative to the drop target (structural edit, one undo entry). |
+| **Present card** (`.vb-present-card`: `#vb-capture-stop-btn`, `#vb-stops-list` rows) | Click 📸 Capture View / stop name / ⬆︎ ⬇︎ / 📸 / ✏️ / 🗑 | Captures the current viewport as a briefing stop (`doc.presentation.stops`, opaque `vs_…` ID) / flies the camera to the stop / reorders play order / re-captures the stop from the current view / renames inline (Enter commits, Escape cancels) / deletes. Every mutation is one discrete undo entry; none touches structure or layout. |
+| **Present mode** (`body.is-presenting`, entered via `#present-btn` or the card's ▶ Present) | `ArrowRight`/`ArrowDown`/`PageDown`/`Space`/`Enter` · `ArrowLeft`/`ArrowUp`/`PageUp` · `Home`/`End` · `Escape` | Next stop · previous stop · first/last stop · end presentation. Keys are handled at document capture phase; a focused HUD button keeps its native Enter/Space click. All workspace chrome hides; free pan/zoom still works between flights (gestures cancel an in-progress flight); exit restores the exact prior viewport. |
 | **Form Controls & Toolbars** | Click / Input / Focus | Executes control action. Canvas panning and keyboard navigation are **ignored**. |
 | **Advanced Mermaid editor** (CodeMirror) | Type / Selection / Scroll | Edits Mermaid text (legacy/import surface); the canvas shows a `mermaid.render` preview while the text differs from the document's projection. Nothing touches the document until **Apply Mermaid to Diagram** (Studio: confirm with loss list; legacy: **Convert to Studio Diagram**, refused with named blockers until fully convertible). Canvas panning and keyboard shortcuts are **ignored**. |
 
@@ -122,3 +124,14 @@ View-state stability: toggling **Split View ⇄ Full Canvas** never re-fits or r
 4. On a focused node: `Enter` selects (announced via the polite live region), arrow keys nudge 8px with live rerouting. On a focused hit path: `Enter` selects with source/target names announced. On a focused route handle: arrows (Shift = 40px) adjust the bend; `aria-valuenow` tracks it.
 5. `Escape` clears the selection and announces "Selection cleared."
 6. Enable OS reduced-motion — verify animations/transitions are suppressed.
+
+### Sequence 7: Present Mode & Briefing Export
+
+1. Load the benchmark (`window.__MERMAID_STUDIO_TEST__.loadBenchmark()`) or any multi-phase diagram. Zoom into Phase 1 so its steps read comfortably, then in the **🎬 Present — Briefing Stops** card type "Phase 1" and click **📸 Capture View** — verify the stop appears as "1. Phase 1" and the input clears.
+2. Fit the whole diagram (⌗ Fit) and capture a second stop named "Overview". Click stop 1's name — verify the camera flies smoothly to the Phase 1 framing (instant jump with OS reduced-motion enabled).
+3. Reorder with ⬆︎ — verify "Overview" now plays first and one Undo reverses exactly that reorder. Rename via ✏️ (Enter commits, Escape cancels) and re-capture a stop via its row 📸 after panning elsewhere — verify each is a single undo step.
+4. Click **▶ Present** — verify every toolbar/panel hides, the browser enters fullscreen (or degrades silently), the first stop frames itself after a camera flight, and the bottom HUD shows the stop title and "1 / 2".
+5. Walk with →/Space/PageDown and back with ←/PageUp; jump with Home/End — verify the HUD counter tracks and prev/next disable at the ends. Resize the window mid-presentation — verify the active stop reframes.
+6. Press Escape — verify presentation ends, all chrome returns, and the canvas restores the exact pre-presentation pan/zoom. Verify presenting a diagram with zero stops shows a single fitted "1 / 1" overview.
+7. **💾 Save File**, reload the app, re-open the file — verify the stops list round-trips intact (order, titles, framing). Hand-edit a saved stop's `view.width` to `0` and re-open — verify a clear rejection toast and the current diagram untouched.
+8. Click **📽️ Export Briefing HTML** and open the downloaded `<name>.briefing.html` from disk (no network) — verify the diagram renders with fonts, arrow keys walk the same stops with animated flights, drag pans, Ctrl/Cmd+scroll zooms, `0` reframes the active stop, and the HUD mirrors the in-app presentation.
